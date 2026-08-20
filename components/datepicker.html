@@ -1,0 +1,67 @@
+<!-- BusinessNext DS component: datepicker (Datepicker) — group forms.
+     React: Datepicker  ·  skill: use-datepicker
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="datepicker" data-ds-component="Datepicker" data-ds-react="Datepicker" data-ds-skill="use-datepicker">
+  <header><h2>Datepicker</h2><span class="tag">.cal</span><span class="tag react">Datepicker</span><span class="tag skill">use-datepicker</span></header>
+  <p class="note">Today carries a brand outline, the selection a brand fill. Form B is the range picker — the in-between days use <code>--brand-50</code> with square corners so the run reads as one span.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Single date">
+      <div class="vh"><span class="form">A</span>Single date</div>
+      <div class="preview">
+        <div class="field" style="max-width:200px;margin-bottom:var(--spacing-12)">
+          <label>Close date <span class="req">*</span></label>
+          <div class="inp-grp"><input class="inp" value="28 Aug 2026"><span class="post plain"><i class="ri-calendar-line"></i></span></div>
+        </div>
+        <div class="cal">
+          <div class="hd"><i class="ri-arrow-left-s-line"></i><b>August 2026</b><i class="ri-arrow-right-s-line"></i></div>
+          <div class="grid">
+            <span class="dow">M</span><span class="dow">T</span><span class="dow">W</span><span class="dow">T</span><span class="dow">F</span><span class="dow">S</span><span class="dow">S</span>
+            <span class="d mut">27</span><span class="d mut">28</span><span class="d mut">29</span><span class="d mut">30</span><span class="d mut">31</span><span class="d">1</span><span class="d">2</span>
+            <span class="d">3</span><span class="d">4</span><span class="d">5</span><span class="d">6</span><span class="d">7</span><span class="d">8</span><span class="d">9</span>
+            <span class="d">10</span><span class="d">11</span><span class="d">12</span><span class="d">13</span><span class="d">14</span><span class="d">15</span><span class="d">16</span>
+            <span class="d">17</span><span class="d">18</span><span class="d">19</span><span class="d today">20</span><span class="d">21</span><span class="d">22</span><span class="d">23</span>
+            <span class="d">24</span><span class="d">25</span><span class="d">26</span><span class="d">27</span><span class="d on">28</span><span class="d">29</span><span class="d">30</span>
+            <span class="d">31</span><span class="d mut">1</span><span class="d mut">2</span><span class="d mut">3</span><span class="d mut">4</span><span class="d mut">5</span><span class="d mut">6</span>
+          </div>
+          <div class="ft"><button class="btn btn-sm btn-text">Today</button><button class="btn btn-sm btn-brand">Apply</button></div>
+        </div>
+      </div>
+      <template class="react">&lt;Datepicker label="Close date" required value={date} onChange={setDate}
+  format="DD MMM YYYY" /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Range with presets">
+      <div class="vh"><span class="form">B</span>Range with presets</div>
+      <div class="preview">
+        <div class="field" style="max-width:260px;margin-bottom:var(--spacing-12)">
+          <label>Reporting period</label>
+          <div class="inp-grp"><span class="pre plain"><i class="ri-calendar-2-line"></i></span><input class="inp" value="10 Aug – 20 Aug 2026"></div>
+        </div>
+        <div class="row" style="align-items:flex-start">
+          <div class="cal">
+            <div class="hd"><i class="ri-arrow-left-s-line"></i><b>August 2026</b><i class="ri-arrow-right-s-line"></i></div>
+            <div class="grid">
+              <span class="dow">M</span><span class="dow">T</span><span class="dow">W</span><span class="dow">T</span><span class="dow">F</span><span class="dow">S</span><span class="dow">S</span>
+              <span class="d mut">27</span><span class="d mut">28</span><span class="d mut">29</span><span class="d mut">30</span><span class="d mut">31</span><span class="d">1</span><span class="d">2</span>
+              <span class="d">3</span><span class="d">4</span><span class="d">5</span><span class="d">6</span><span class="d">7</span><span class="d">8</span><span class="d">9</span>
+              <span class="d on">10</span><span class="d rng">11</span><span class="d rng">12</span><span class="d rng">13</span><span class="d rng">14</span><span class="d rng">15</span><span class="d rng">16</span>
+              <span class="d rng">17</span><span class="d rng">18</span><span class="d rng">19</span><span class="d on">20</span><span class="d">21</span><span class="d">22</span><span class="d">23</span>
+              <span class="d">24</span><span class="d">25</span><span class="d">26</span><span class="d">27</span><span class="d">28</span><span class="d">29</span><span class="d">30</span>
+            </div>
+          </div>
+          <div class="dropdown" style="min-width:150px">
+            <div class="hd">Presets</div>
+            <div class="it">Today</div>
+            <div class="it">Last 7 days</div>
+            <div class="it on">Last 10 days</div>
+            <div class="it">This month</div>
+            <div class="it">This quarter</div>
+            <div class="it">Custom…</div>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Datepicker mode="range" value={[from,to]} onChange={setRange}
+  presets={[{label:'Last 7 days', value:last7}]} /&gt;</template>
+    </article>
+  </div>
+</section>

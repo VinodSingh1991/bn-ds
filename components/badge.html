@@ -1,0 +1,70 @@
+<!-- BusinessNext DS component: badge (Badge) — group data.
+     React: Badge  ·  skill: use-badge
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="badge" data-ds-component="Badge" data-ds-react="Badge" data-ds-skill="use-badge">
+  <header><h2>Badge</h2><span class="tag">.badge · .dot-badge</span><span class="tag react">Badge</span><span class="tag skill">use-badge</span></header>
+  <p class="note">Soft badges for status inside dense grids, solid for counts and alerts. A dot badge is the lightest form — use it when the label already says everything.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Status badges">
+      <div class="vh"><span class="form">A</span>Status badges</div>
+      <div class="preview">
+        <div class="lbl">Soft</div>
+        <div class="row">
+          <span class="badge soft">Draft</span>
+          <span class="badge soft-success">Approved</span>
+          <span class="badge soft-warning">Pending</span>
+          <span class="badge soft-error">Rejected</span>
+          <span class="badge soft-info">In review</span>
+          <span class="badge outline">Archived</span>
+        </div>
+        <div class="lbl">Solid</div>
+        <div class="row">
+          <span class="badge">Brand</span>
+          <span class="badge sq" style="background:var(--theme-secondary)">Square</span>
+          <span class="badge lg" style="background:var(--success)">Large</span>
+          <span class="badge" style="background:var(--warning)"><i class="ri-time-line"></i> SLA 2h</span>
+        </div>
+        <div class="lbl">Dot</div>
+        <div class="row">
+          <span class="dot-badge"><i style="background:var(--open)"></i>Open</span>
+          <span class="dot-badge"><i style="background:var(--inprogress)"></i>In progress</span>
+          <span class="dot-badge"><i style="background:var(--closed)"></i>Closed</span>
+          <span class="dot-badge"><i style="background:var(--followup)"></i>Follow-up</span>
+          <span class="dot-badge"><i style="background:var(--light-silver)"></i>Inactive</span>
+        </div>
+      </div>
+      <template class="react">&lt;Badge variant="soft" tone="success"&gt;Approved&lt;/Badge&gt;
+&lt;Badge variant="dot" tone="inprogress"&gt;In progress&lt;/Badge&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Counts &amp; overlays">
+      <div class="vh"><span class="form">B</span>Counts &amp; overlays</div>
+      <div class="preview">
+        <div class="lbl">Counts</div>
+        <div class="row">
+          <span class="badge count">3</span>
+          <span class="badge count" style="background:var(--error)">12</span>
+          <span class="badge count soft">99+</span>
+          <span class="badge count outline">0</span>
+        </div>
+        <div class="lbl">On an icon or avatar</div>
+        <div class="row" style="gap:var(--spacing-20)">
+          <span class="badge-wrap"><i class="ri-notification-3-line" style="font-size:22px;color:var(--text-primary)"></i><span class="badge count" style="background:var(--error)">7</span></span>
+          <span class="badge-wrap"><i class="ri-mail-line" style="font-size:22px;color:var(--text-primary)"></i><span class="badge count">3</span></span>
+          <span class="badge-wrap"><span class="avatar">VS</span><span class="badge count" style="background:var(--success)"><i class="ri-check-line"></i></span></span>
+          <span class="presence"><span class="avatar">AR</span></span>
+          <span class="presence away"><span class="avatar">RM</span></span>
+          <span class="presence off"><span class="avatar">DP</span></span>
+        </div>
+        <div class="lbl">In a tab or nav item</div>
+        <div class="tabs">
+          <span class="trg active">Inbox <span class="cnt">12</span></span>
+          <span class="trg">Assigned <span class="cnt">4</span></span>
+          <span class="trg">Closed</span>
+        </div>
+      </div>
+      <template class="react">&lt;Badge count={7} tone="error"&gt;&lt;Icon name="notification-3-line" /&gt;&lt;/Badge&gt;
+&lt;Avtar presence="online"&gt;AR&lt;/Avtar&gt;</template>
+    </article>
+  </div>
+</section>

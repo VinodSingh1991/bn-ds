@@ -1,0 +1,56 @@
+<!-- BusinessNext DS component: fileupload (File upload) — group forms.
+     React: FileUpload  ·  skill: use-file-upload
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="fileupload" data-ds-component="File upload" data-ds-react="FileUpload" data-ds-skill="use-file-upload">
+  <header><h2>File upload</h2><span class="tag">.drop · .file-row</span><span class="tag react">FileUpload</span><span class="tag skill">use-file-upload</span></header>
+  <p class="note">State the accepted types and size limit before the user picks, not after the failure.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Dropzone">
+      <div class="vh"><span class="form">A</span>Dropzone</div>
+      <div class="preview">
+        <div class="drop">
+          <i class="ri-upload-cloud-2-line ic"></i>
+          <b>Drop files here or browse</b>
+          PDF, DOCX, XLSX or PNG · up to 10 MB each
+        </div>
+        <div class="lbl">Compact button trigger</div>
+        <div class="row">
+          <button class="btn btn-sm btn-secondary"><i class="ri-attachment-2"></i> Attach file</button>
+          <span class="hint">No file selected</span>
+        </div>
+      </div>
+      <template class="react">&lt;FileUpload accept=".pdf,.docx,.xlsx,.png" maxSize={10 * 1024 * 1024}
+  multiple onChange={setFiles} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Upload list with progress">
+      <div class="vh"><span class="form">B</span>Upload list with progress</div>
+      <div class="preview">
+        <div class="col" style="gap:.5rem">
+          <div class="file-row">
+            <span class="ic"><i class="ri-file-pdf-2-line"></i></span>
+            <span class="body"><span class="nm">Acme — commercial proposal v3.pdf</span><span class="sz">2.4 MB · uploaded</span></span>
+            <i class="ri-check-line" style="color:var(--success)"></i>
+            <i class="ri-close-line x"></i>
+          </div>
+          <div class="file-row">
+            <span class="ic"><i class="ri-file-excel-2-line"></i></span>
+            <span class="body">
+              <span class="nm">Pricing model FY27.xlsx</span>
+              <span class="prog" style="margin-top:.25rem"><i style="width:64%"></i></span>
+              <span class="sz">1.1 MB of 1.7 MB · 64%</span>
+            </span>
+            <i class="ri-close-line x"></i>
+          </div>
+          <div class="file-row" style="border-color:var(--error-border);background:var(--error-bg)">
+            <span class="ic" style="background:var(--white);color:var(--error)"><i class="ri-file-warning-line"></i></span>
+            <span class="body"><span class="nm">site-walkthrough.mov</span><span class="sz" style="color:var(--error)">Rejected — 240 MB exceeds the 10 MB limit</span></span>
+            <i class="ri-close-line x"></i>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;FileUpload.List items={files} onRemove={remove}
+  renderStatus={f =&gt; f.error ?? &lt;ProgressBar value={f.percent} /&gt;} /&gt;</template>
+    </article>
+  </div>
+</section>

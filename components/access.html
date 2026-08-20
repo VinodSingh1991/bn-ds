@@ -1,0 +1,57 @@
+<!-- BusinessNext DS component: access (Access) — group data.
+     React: Access  ·  skill: use-access
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="access" data-ds-component="Access" data-ds-react="Access" data-ds-skill="use-access">
+  <header><h2>Access</h2><span class="tag">.acl</span><span class="tag react">Access</span><span class="tag skill">use-access</span></header>
+  <p class="note">Who can see or do what. When permission is denied, say why and who to ask — never render a dead control with no explanation.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Share list">
+      <div class="vh"><span class="form">A</span>Share list</div>
+      <div class="preview">
+        <div class="col" style="gap:.5rem">
+          <div class="acl">
+            <span class="avatar sm brand">VS</span>
+            <span class="who"><b>V. Singh</b><span>vinod.singh@businessnext.com</span></span>
+            <span class="badge soft">Owner</span>
+          </div>
+          <div class="acl">
+            <span class="avatar sm" style="background:var(--info)">AR</span>
+            <span class="who"><b>A. Rao</b><span>Relationship manager</span></span>
+            <span class="select-face" style="width:auto;height:1.75rem;font-size:var(--font-10)">Can edit <i class="ri-arrow-down-s-line caret"></i></span>
+          </div>
+          <div class="acl">
+            <span class="avatar sm sq" style="background:var(--purple)"><i class="ri-team-line"></i></span>
+            <span class="who"><b>Credit team</b><span>12 members</span></span>
+            <span class="select-face" style="width:auto;height:1.75rem;font-size:var(--font-10)">Can view <i class="ri-arrow-down-s-line caret"></i></span>
+          </div>
+          <button class="btn btn-sm btn-secondary" style="align-self:flex-start"><i class="ri-user-add-line"></i> Add people or teams</button>
+        </div>
+      </div>
+      <template class="react">&lt;Access.List entries={acl} onRoleChange={setRole} onAdd={invite} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Denied state">
+      <div class="vh"><span class="form">B</span>Denied state</div>
+      <div class="preview">
+        <div class="empty">
+          <i class="ri-lock-2-line ic"></i>
+          <b>You don't have access to this record</b>
+          <p>Financial details are restricted to the owning team and the credit desk.</p>
+          <div class="row" style="justify-content:center">
+            <button class="btn btn-sm btn-brand"><i class="ri-mail-send-line"></i> Request access</button>
+            <button class="btn btn-sm btn-secondary">Back to list</button>
+          </div>
+        </div>
+        <div class="lbl">Inline field-level restriction</div>
+        <div class="field" style="max-width:260px">
+          <label>Credit limit</label>
+          <div class="select-face" style="background:var(--near-white);color:var(--mid-gray);pointer-events:none">Restricted <i class="ri-lock-line caret"></i></div>
+          <span class="hint">Ask the credit desk to unmask this field</span>
+        </div>
+      </div>
+      <template class="react">&lt;Access require="finance.read" fallback={&lt;AccessDenied /&gt;}&gt;
+  &lt;CreditLimit value={limit} /&gt;
+&lt;/Access&gt;</template>
+    </article>
+  </div>
+</section>

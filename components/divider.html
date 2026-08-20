@@ -1,0 +1,44 @@
+<!-- BusinessNext DS component: divider (Divider) — group layout.
+     React: Divider  ·  skill: use-divider
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="divider" data-ds-component="Divider" data-ds-react="Divider" data-ds-skill="use-divider">
+  <header><h2>Divider</h2><span class="tag">.div-h · .div-v · .div-txt</span><span class="tag react">Divider</span><span class="tag skill">use-divider</span></header>
+  <p class="note">A divider separates; it does not decorate. Use the labelled form only when the label names the group that follows.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Horizontal">
+      <div class="vh"><span class="form">A</span>Horizontal</div>
+      <div class="preview">
+        <div style="font-size:var(--font-12);color:var(--text-secondary)">Section one</div>
+        <hr class="div-h" style="margin:var(--spacing-12) 0">
+        <div style="font-size:var(--font-12);color:var(--text-secondary)">Section two</div>
+        <hr class="div-h dashed" style="margin:var(--spacing-12) 0">
+        <div class="div-txt" style="margin:var(--spacing-16) 0">Contact details</div>
+        <div style="font-size:var(--font-12);color:var(--text-secondary)">Section three</div>
+      </div>
+      <template class="react">&lt;Divider /&gt;
+&lt;Divider variant="dashed" /&gt;
+&lt;Divider&gt;Contact details&lt;/Divider&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Vertical / inline">
+      <div class="vh"><span class="form">B</span>Vertical / inline</div>
+      <div class="preview">
+        <div class="row" style="font-size:var(--font-12);color:var(--text-secondary)">
+          <span>248 records</span><span class="div-v"></span>
+          <span>4 selected</span><span class="div-v"></span>
+          <span>Updated 4 min ago</span><span class="div-v"></span>
+          <a href="#" style="color:var(--link)">Reset filters</a>
+        </div>
+        <div class="lbl">In a toolbar</div>
+        <div class="row">
+          <button class="btn btn-sm btn-text btn-circle"><i class="ri-bold"></i></button>
+          <button class="btn btn-sm btn-text btn-circle"><i class="ri-italic"></i></button>
+          <span class="div-v" style="min-height:1.5rem"></span>
+          <button class="btn btn-sm btn-text btn-circle"><i class="ri-list-unordered"></i></button>
+          <button class="btn btn-sm btn-text btn-circle"><i class="ri-link"></i></button>
+        </div>
+      </div>
+      <template class="react">&lt;Divider direction="vertical" /&gt;</template>
+    </article>
+  </div>
+</section>

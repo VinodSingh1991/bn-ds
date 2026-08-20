@@ -1,0 +1,61 @@
+<!-- BusinessNext DS component: page-header (Page header) — group shell.
+     React: PageHeader  ·  skill: use-page-header
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="page-header" data-ds-component="Page header" data-ds-react="PageHeader" data-ds-skill="use-page-header">
+  <header><h2>Page header</h2><span class="tag">.bn-page-header</span><span class="tag react">PageHeader</span><span class="tag skill">use-page-header</span></header>
+  <p class="note">Form A is the single-line list header. Form B is the stacked record header carrying breadcrumb, key/value meta and the primary action set.</p>
+  <div class="variants wide">
+    <article class="variant" data-ds-form="A" data-ds-variant="Single line — list page">
+      <div class="vh"><span class="form">A</span>Single line — list page</div>
+      <div class="preview flush">
+        <div class="bn-page-header">
+          <span class="back"><i class="ri-arrow-left-s-line"></i></span>
+          <span class="title">Opportunities</span>
+          <span class="sep"></span>
+          <span class="desc">248 records · updated 4 min ago</span>
+          <span class="right">
+            <button class="btn btn-sm btn-secondary"><i class="ri-filter-3-line"></i> Filter</button>
+            <button class="btn btn-sm btn-secondary"><i class="ri-download-2-line"></i> Export</button>
+            <button class="btn btn-sm btn-brand"><i class="ri-add-line"></i> New opportunity</button>
+          </span>
+        </div>
+      </div>
+      <template class="react">&lt;PageHeader title="Opportunities" description="248 records"
+  onBack={goBack}
+  actions={[&lt;Button size="small" variant="brand"&gt;New&lt;/Button&gt;]} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Stacked — record page">
+      <div class="vh"><span class="form">B</span>Stacked — record page</div>
+      <div class="preview flush">
+        <div class="bn-page-header stacked">
+          <nav class="bn-crumb"><a href="#">Sales</a><i class="ri-arrow-right-s-line sep"></i><a href="#">Accounts</a><i class="ri-arrow-right-s-line sep"></i><span class="cur">Acme Corporation</span></nav>
+          <div class="row">
+            <span class="avatar lg brand">AC</span>
+            <div style="min-width:0">
+              <div class="title">Acme Corporation</div>
+              <div class="desc">Enterprise · Manufacturing · Mumbai</div>
+            </div>
+            <span class="badge soft-success">Active</span>
+            <span class="right">
+              <button class="btn btn-sm btn-secondary"><i class="ri-phone-line"></i> Call</button>
+              <button class="btn btn-sm btn-secondary"><i class="ri-mail-line"></i> Email</button>
+              <button class="btn btn-sm btn-brand"><i class="ri-edit-line"></i> Edit</button>
+              <button class="btn btn-sm btn-text btn-circle"><i class="ri-more-2-fill"></i></button>
+            </span>
+          </div>
+          <div class="meta">
+            <span>Owner <b>V. Singh</b></span>
+            <span>Revenue <b>₹ 42.6 Cr</b></span>
+            <span>Open deals <b>7</b></span>
+            <span>Last contact <b>12 Aug 2026</b></span>
+            <span>Health <b style="color:var(--success)">Good</b></span>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;PageHeader variant="stacked" title="Acme Corporation"
+  breadcrumb={crumbs} avatar={&lt;Avtar size="lg"&gt;AC&lt;/Avtar&gt;}
+  meta={[{label:'Owner',value:'V. Singh'}]} actions={actions} /&gt;</template>
+    </article>
+  </div>
+</section>

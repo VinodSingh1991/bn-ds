@@ -1,0 +1,47 @@
+<!-- BusinessNext DS component: image-gallery (Image gallery) — group data.
+     React: ImageGallary  ·  skill: use-image-gallery
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="image-gallery" data-ds-component="Image gallery" data-ds-react="ImageGallary" data-ds-skill="use-image-gallery">
+  <header><h2>Image gallery</h2><span class="tag">.gallery</span><span class="tag react">ImageGallary</span><span class="tag skill">use-image-gallery</span></header>
+  <p class="note">Square thumbnails so a mixed set of aspect ratios still reads as a grid. The selected thumb gets a brand ring, not a border colour change.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Thumbnail grid">
+      <div class="vh"><span class="form">A</span>Thumbnail grid</div>
+      <div class="preview">
+        <div class="gallery">
+          <span class="th on"><i class="ri-image-line"></i></span>
+          <span class="th"><i class="ri-image-line"></i></span>
+          <span class="th"><i class="ri-file-pdf-2-line"></i></span>
+          <span class="th"><i class="ri-image-line"></i></span>
+          <span class="th"><i class="ri-video-line"></i></span>
+          <span class="th" style="background:var(--off-white);color:var(--text-secondary);font-size:var(--font-12)">+7</span>
+        </div>
+      </div>
+      <template class="react">&lt;ImageGallary items={media} selected={idx} onSelect={setIdx} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Viewer with filmstrip">
+      <div class="vh"><span class="form">B</span>Viewer with filmstrip</div>
+      <div class="preview">
+        <div style="background:var(--theme-secondary);border-radius:var(--radius-lg);padding:var(--spacing-12);text-align:center">
+          <div style="height:120px;display:grid;place-items:center;color:var(--brand-secondary-500);font-size:34px"><i class="ri-image-line"></i></div>
+          <div class="row" style="justify-content:center;gap:var(--spacing-8)">
+            <button class="btn btn-sm btn-text btn-circle" style="color:#fff"><i class="ri-arrow-left-s-line"></i></button>
+            <span style="color:var(--light-silver);font-size:var(--font-10);align-self:center">2 / 13</span>
+            <button class="btn btn-sm btn-text btn-circle" style="color:#fff"><i class="ri-arrow-right-s-line"></i></button>
+            <span class="div-v" style="background:var(--dark-gray)"></span>
+            <button class="btn btn-sm btn-text btn-circle" style="color:#fff"><i class="ri-zoom-in-line"></i></button>
+            <button class="btn btn-sm btn-text btn-circle" style="color:#fff"><i class="ri-download-2-line"></i></button>
+          </div>
+        </div>
+        <div class="gallery" style="margin-top:.5rem;grid-template-columns:repeat(auto-fill,minmax(56px,1fr))">
+          <span class="th"><i class="ri-image-line"></i></span>
+          <span class="th on"><i class="ri-image-line"></i></span>
+          <span class="th"><i class="ri-image-line"></i></span>
+          <span class="th"><i class="ri-image-line"></i></span>
+        </div>
+      </div>
+      <template class="react">&lt;ImageGallary variant="viewer" items={media} showFilmstrip /&gt;</template>
+    </article>
+  </div>
+</section>

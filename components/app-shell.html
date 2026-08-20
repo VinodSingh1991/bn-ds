@@ -1,0 +1,115 @@
+<!-- BusinessNext DS component: app-shell (Full app shell) — group shell.
+     React: composition  ·  skill: use-design-system
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="app-shell" data-ds-component="Full app shell" data-ds-react="composition" data-ds-skill="use-design-system">
+  <header><h2>Full app shell</h2><span class="tag">composition</span></header>
+  <p class="note">The two page skeletons everything else drops into. Form A is the dashboard shell (rail + floating white canvas). Form B is the record shell (labelled nav + detail canvas + right side panel).</p>
+  <div class="variants wide">
+    <article class="variant" data-ds-form="A" data-ds-variant="Dashboard shell">
+      <div class="vh"><span class="form">A</span>Dashboard shell</div>
+      <div class="preview flush">
+        <div style="border-radius:var(--radius-lg);overflow:hidden">
+          <div class="app-header">
+            <span class="ic"><i class="ri-menu-line"></i></span>
+            <span class="logo">Business<span>Next<sup>&reg;</sup></span></span>
+            <span class="search"><i class="ri-search-line"></i> Search</span>
+            <span class="actions">
+              <span class="ic"><i class="ri-notification-3-line"></i><span class="dot"></span></span>
+              <span class="ic"><i class="ri-apps-2-line"></i></span>
+              <span class="avatar">VS</span>
+            </span>
+          </div>
+          <div style="display:flex;background:var(--app-body-bg)">
+            <div class="side-rail">
+              <span class="item active"><i class="ri-dashboard-line"></i></span>
+              <span class="item"><i class="ri-briefcase-line"></i></span>
+              <span class="item"><i class="ri-user-star-line"></i></span>
+              <span class="item"><i class="ri-building-2-line"></i></span>
+              <span class="item"><i class="ri-customer-service-2-line"></i></span>
+              <span class="item"><i class="ri-bar-chart-box-line"></i></span>
+            </div>
+            <div class="app-canvas">
+              <div class="canvas-bar">
+                <div class="tabs" style="border:0;flex:1">
+                  <span class="trg active">My Portfolio</span><span class="trg">Performance</span><span class="trg">Service</span>
+                </div>
+                <button class="btn btn-sm btn-secondary btn-oval"><i class="ri-edit-line"></i> Edit dashboard</button>
+                <button class="btn btn-sm btn-secondary btn-oval" style="margin-inline-start:.5rem"><i class="ri-lightbulb-line"></i> Insights</button>
+              </div>
+              <div class="chip-row">
+                <span class="chip active">This quarter</span><span class="chip">Region: West</span><span class="chip">Segment: Enterprise</span>
+              </div>
+              <div class="auto-grid" style="padding:var(--spacing-16)">
+                <div class="stat-card accent"><div class="cap"><span class="ic"><i class="ri-funds-line"></i></span> Pipeline value</div><div class="val">₹ 42.6 Cr</div><div class="trend up"><i class="ri-arrow-up-line"></i> 12.4% vs last quarter</div></div>
+                <div class="stat-card"><div class="cap"><span class="ic"><i class="ri-briefcase-line"></i></span> Open deals</div><div class="val">148</div><div class="trend down"><i class="ri-arrow-down-line"></i> 3.1% vs last quarter</div></div>
+                <div class="stat-card"><div class="cap"><span class="ic"><i class="ri-percent-line"></i></span> Win rate</div><div class="val">38%</div><div class="trend up"><i class="ri-arrow-up-line"></i> 2.0 pts</div></div>
+                <div class="stat-card"><div class="cap"><span class="ic"><i class="ri-time-line"></i></span> Avg cycle</div><div class="val">31 d</div><div class="trend up"><i class="ri-arrow-down-line"></i> 4 d faster</div></div>
+              </div>
+              <div class="app-footer">
+                <span>&copy; 2026 BusinessNext</span><span class="links"><a href="#">Privacy</a><span class="sep"></span><a href="#">Support</a></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <template class="react">// header + rail + .app-canvas sheet, cards in an .auto-grid
+&lt;Div className="app-header"&gt;…&lt;/Div&gt;
+&lt;Div display="flex" bg="appBodyBg"&gt;
+  &lt;Div className="side-rail"&gt;…&lt;/Div&gt;
+  &lt;Div className="app-canvas"&gt;&lt;Row&gt;&lt;Col span={3}&gt;&lt;Card /&gt;&lt;/Col&gt;&lt;/Row&gt;&lt;/Div&gt;
+&lt;/Div&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Record shell with side panel">
+      <div class="vh"><span class="form">B</span>Record shell with side panel</div>
+      <div class="preview flush">
+        <div style="border-radius:var(--radius-lg);overflow:hidden">
+          <div class="app-header condensed">
+            <span class="ic"><i class="ri-arrow-left-line"></i></span>
+            <span class="crumb">Accounts <i class="ri-arrow-right-s-line"></i> <b>Acme Corporation</b></span>
+            <span class="actions" style="margin-inline-start:auto"><span class="ic"><i class="ri-star-line"></i></span><span class="ic"><i class="ri-more-2-fill"></i></span></span>
+          </div>
+          <div style="display:flex;background:var(--app-body-bg);align-items:stretch">
+            <div class="side-nav" style="width:200px">
+              <div class="grp">Sales</div>
+              <div class="item"><i class="ri-briefcase-line"></i> Opportunities</div>
+              <div class="item active"><i class="ri-building-2-line"></i> Accounts</div>
+              <div class="item"><i class="ri-user-star-line"></i> Leads</div>
+            </div>
+            <div class="app-canvas">
+              <div class="ribbon" style="margin:var(--spacing-12)">
+                <span class="stg done">Qualified</span><span class="stg done">Proposal</span><span class="stg on">Negotiation</span><span class="stg">Closed won</span>
+              </div>
+              <div class="tabs" style="padding:0 var(--spacing-16)">
+                <span class="trg active">Summary</span><span class="trg">Activities <span class="cnt">18</span></span><span class="trg">Contacts</span>
+              </div>
+              <div style="padding:var(--spacing-16)">
+                <dl class="kv">
+                  <dt>Account owner</dt><dd>V. Singh</dd>
+                  <dt>Industry</dt><dd>Manufacturing</dd>
+                  <dt>Annual revenue</dt><dd>₹ 42.6 Cr</dd>
+                  <dt>Relationship since</dt><dd>Mar 2019</dd>
+                </dl>
+              </div>
+            </div>
+            <div class="side-panel" style="max-width:280px;margin:var(--spacing-12) var(--spacing-12) var(--spacing-12) 0;border-radius:var(--radius-card)">
+              <div class="hd"><i class="ri-history-line"></i> Recent activity <i class="ri-close-line" style="margin-inline-start:auto;color:var(--mid-gray)"></i></div>
+              <div class="bd">
+                <div class="timeline">
+                  <div class="ev done"><b>Proposal sent</b><span class="t">Today, 10:24</span></div>
+                  <div class="ev done"><b>Call — 22 min</b><span class="t">Yesterday, 16:05</span></div>
+                  <div class="ev"><b>Follow-up due</b><span class="t">21 Aug</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Div display="flex"&gt;
+  &lt;Div className="side-nav" /&gt;
+  &lt;Div className="app-canvas"&gt;&lt;FlowRibbon stages={stages} /&gt;&lt;Tab items={tabs} /&gt;&lt;/Div&gt;
+  &lt;Div className="side-panel" /&gt;
+&lt;/Div&gt;</template>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,52 @@
+<!-- BusinessNext DS component: popover (Popover) — group feedback.
+     React: Popover  ·  skill: use-popover
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="popover" data-ds-component="Popover" data-ds-react="Popover" data-ds-skill="use-popover">
+  <header><h2>Popover</h2><span class="tag">.popover</span><span class="tag react">Popover</span><span class="tag skill">use-popover</span></header>
+  <p class="note">A popover is interactive — it can hold controls. A tooltip cannot. If it has a button in it, it is a popover.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Preview card">
+      <div class="vh"><span class="form">A</span>Preview card</div>
+      <div class="preview">
+        <div class="popover">
+          <div class="hd"><span class="avatar sm brand">AC</span> Acme Corporation</div>
+          <div class="bd">
+            <dl class="kv">
+              <dt>Owner</dt><dd>V. Singh</dd>
+              <dt>Open deals</dt><dd>7</dd>
+              <dt>Revenue</dt><dd>₹ 42.6 Cr</dd>
+              <dt>Health</dt><dd><span class="dot-badge"><i style="background:var(--closed)"></i>Good</span></dd>
+            </dl>
+          </div>
+          <div class="ft"><button class="btn btn-sm btn-text">Open record</button></div>
+        </div>
+      </div>
+      <template class="react">&lt;Popover title="Acme Corporation" content={&lt;AccountPreview /&gt;}
+  trigger="hover" placement="right"&gt;
+  &lt;Text className="cell-link"&gt;Acme Corporation&lt;/Text&gt;
+&lt;/Popover&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Inline edit / confirm">
+      <div class="vh"><span class="form">B</span>Inline edit / confirm</div>
+      <div class="preview">
+        <div class="popover" style="min-width:260px">
+          <div class="hd"><i class="ri-edit-line"></i> Update stage</div>
+          <div class="bd">
+            <div class="field"><label>Stage</label><div class="select-face">Closed won <i class="ri-arrow-down-s-line caret"></i></div></div>
+            <div class="field" style="margin-top:var(--spacing-8)"><label>Actual value</label><div class="inp-grp"><span class="pre">₹</span><input class="inp" value="12,40,000"></div></div>
+          </div>
+          <div class="ft"><button class="btn btn-sm btn-text">Cancel</button><button class="btn btn-sm btn-brand">Save</button></div>
+        </div>
+        <div class="lbl">Confirm popover</div>
+        <div class="popover" style="min-width:220px">
+          <div class="bd" style="display:flex;gap:.5rem"><i class="ri-question-line" style="color:var(--warning);font-size:16px"></i> Remove this attachment?</div>
+          <div class="ft"><button class="btn btn-sm btn-text">No</button><button class="btn btn-sm btn-error">Remove</button></div>
+        </div>
+      </div>
+      <template class="react">&lt;Popover trigger="click" content={&lt;StageEditor /&gt;}&gt;
+  &lt;Button size="small" variant="text" icon="edit-line" /&gt;
+&lt;/Popover&gt;</template>
+    </article>
+  </div>
+</section>

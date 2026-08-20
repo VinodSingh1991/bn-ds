@@ -1,0 +1,58 @@
+<!-- BusinessNext DS component: loader (Loader) — group feedback.
+     React: Loader Â· AgenticLoader  ·  skill: use-loader
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="loader" data-ds-component="Loader" data-ds-react="Loader · AgenticLoader" data-ds-skill="use-loader">
+  <header><h2>Loader</h2><span class="tag">.spinner · .dots</span><span class="tag react">Loader · AgenticLoader</span><span class="tag skill">use-loader · use-agentic-loader</span></header>
+  <p class="note">Spinners for waits under a couple of seconds; skeletons for anything longer where the shape is known. Never both at once.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Spinners">
+      <div class="vh"><span class="form">A</span>Spinners</div>
+      <div class="preview">
+        <div class="row" style="gap:var(--spacing-20);align-items:center">
+          <span class="spinner sm"></span>
+          <span class="spinner"></span>
+          <span class="spinner lg"></span>
+          <span class="dots"><i></i><i></i><i></i></span>
+        </div>
+        <div class="lbl">Inline &amp; overlay</div>
+        <div class="col">
+          <span class="row" style="gap:.5rem;font-size:var(--font-12);color:var(--text-secondary)"><span class="spinner sm"></span> Loading opportunities…</span>
+          <div class="overlay-load"><span class="spinner"></span><span>Recalculating pipeline…</span></div>
+        </div>
+        <div class="lbl">Agentic / streaming</div>
+        <div class="agentic"><span class="glow"></span> Assistant is analysing 248 records…</div>
+      </div>
+      <template class="react">&lt;Loader size="small" /&gt;
+&lt;Loader overlay label="Recalculating pipeline…" /&gt;
+&lt;AgenticLoader label="Assistant is analysing 248 records…" /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Skeletons">
+      <div class="vh"><span class="form">B</span>Skeletons</div>
+      <div class="preview">
+        <div class="lbl">Card skeleton</div>
+        <div class="acid-card"><div class="acid-card-body">
+          <div class="row" style="gap:.6rem;margin-bottom:var(--spacing-12)">
+            <span class="skl skl-circle"></span>
+            <span style="flex:1"><span class="skl skl-line w40" style="display:block"></span><span class="skl skl-line w60" style="display:block"></span></span>
+          </div>
+          <span class="skl skl-line" style="display:block"></span>
+          <span class="skl skl-line w80" style="display:block"></span>
+          <span class="skl skl-line w60" style="display:block;margin-bottom:0"></span>
+        </div></div>
+        <div class="lbl">Table skeleton</div>
+        <div class="col" style="gap:.4rem">
+          <span class="skl skl-line" style="height:1.5rem;margin:0"></span>
+          <span class="skl skl-line w80" style="margin:0"></span>
+          <span class="skl skl-line" style="margin:0"></span>
+          <span class="skl skl-line w60" style="margin:0"></span>
+        </div>
+        <div class="lbl">Chart / block</div>
+        <span class="skl skl-block" style="display:block"></span>
+      </div>
+      <template class="react">&lt;SkeletonLoader variant="card" /&gt;
+&lt;SkeletonLoader variant="table" rows={4} /&gt;
+&lt;SkeletonLoader variant="block" height={120} /&gt;</template>
+    </article>
+  </div>
+</section>

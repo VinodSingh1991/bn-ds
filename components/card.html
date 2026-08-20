@@ -1,0 +1,78 @@
+<!-- BusinessNext DS component: card (Card) — group layout.
+     React: Card  ·  skill: use-card
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="card" data-ds-component="Card" data-ds-react="Card" data-ds-skill="use-card">
+  <header><h2>Card</h2><span class="tag">.acid-card · .stat-card</span><span class="tag react">Card</span><span class="tag skill">use-card</span></header>
+  <p class="note">The card is the primary content container: <code>--radius-card</code>, 1px <code>--card-border</code>, white. Form A is the framed card with header/body/footer. Form B is the metric tile — no header chrome, the number is the content.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Framed — header / body / footer">
+      <div class="vh"><span class="form">A</span>Framed — header / body / footer</div>
+      <div class="preview canvas">
+        <div class="acid-card">
+          <div class="acid-card-header">
+            <span class="t">Portfolio overview<span class="sub">Updated 4 minutes ago</span></span>
+            <span class="act"><i class="ri-refresh-line"></i></span>
+            <span class="act"><i class="ri-fullscreen-line"></i></span>
+            <span class="act"><i class="ri-more-2-fill"></i></span>
+          </div>
+          <div class="acid-card-body">
+            <div class="row" style="justify-content:space-between"><span>Rank w.r.t. CTG</span><span><b style="color:var(--text-primary);font-size:var(--font-16)">1</b> <span style="color:var(--error)"><i class="ri-arrow-down-line"></i>5%</span></span></div>
+            <div class="div-h" style="margin:.5rem 0"></div>
+            <div class="row" style="justify-content:space-between"><span>Total eligible customers</span><span><b style="color:var(--text-primary);font-size:var(--font-16)">90</b> <span style="color:var(--success)"><i class="ri-arrow-up-line"></i>5%</span></span></div>
+            <div class="div-h" style="margin:.5rem 0"></div>
+            <div class="row" style="justify-content:space-between"><span>Potential customers</span><span><b style="color:var(--text-primary);font-size:var(--font-16)">5.6k</b> <span style="color:var(--error)"><i class="ri-arrow-down-line"></i>5%</span></span></div>
+          </div>
+          <div class="acid-card-footer">
+            <button class="btn btn-sm btn-text">Dismiss</button>
+            <button class="btn btn-sm btn-brand">View report</button>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Card
+  title="Portfolio overview" subTitle="Updated 4 minutes ago"
+  actions={[&lt;Icon name="refresh-line" /&gt;, &lt;Icon name="more-2-fill" /&gt;]}
+  footer={&lt;Button variant="brand" size="small"&gt;View report&lt;/Button&gt;}&gt;
+  {rows}
+&lt;/Card&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Metric &amp; record tiles">
+      <div class="vh"><span class="form">B</span>Metric &amp; record tiles</div>
+      <div class="preview canvas">
+        <div class="row" style="align-items:stretch">
+          <div class="stat-card accent" style="flex:1;min-width:170px">
+            <div class="cap"><span class="ic"><i class="ri-funds-line"></i></span> Pipeline value</div>
+            <div class="val">₹ 42.6 Cr</div>
+            <div class="trend up"><i class="ri-arrow-up-line"></i> 12.4% QoQ</div>
+            <div class="prog" style="margin-top:.35rem"><i style="width:72%"></i></div>
+          </div>
+          <div class="stat-card" style="flex:1;min-width:170px">
+            <div class="cap"><span class="ic"><i class="ri-percent-line"></i></span> Win rate</div>
+            <div class="val">38%</div>
+            <div class="trend down"><i class="ri-arrow-down-line"></i> 1.2 pts</div>
+            <div class="prog" style="margin-top:.35rem"><i class="warning" style="width:38%"></i></div>
+          </div>
+        </div>
+        <div class="lbl">Record card</div>
+        <div class="rec-card">
+          <span class="avatar lg brand">AC</span>
+          <div class="body">
+            <div class="nm">Acme Corporation</div>
+            <div class="sub">Enterprise · Manufacturing · Mumbai</div>
+            <div class="foot">
+              <span><i class="ri-user-line"></i> V. Singh</span>
+              <span><i class="ri-briefcase-line"></i> 7 open deals</span>
+              <span class="dot-badge"><i style="background:var(--closed)"></i>Healthy</span>
+            </div>
+          </div>
+          <button class="btn btn-sm btn-text btn-circle"><i class="ri-more-2-fill"></i></button>
+        </div>
+      </div>
+      <template class="react">&lt;Card variant="stat" accent&gt;
+  &lt;Text fontSize="font12" color="textSecondary"&gt;Pipeline value&lt;/Text&gt;
+  &lt;Title fontSize="font24"&gt;₹ 42.6 Cr&lt;/Title&gt;
+  &lt;Text color="success"&gt;+12.4% QoQ&lt;/Text&gt;
+&lt;/Card&gt;</template>
+    </article>
+  </div>
+</section>

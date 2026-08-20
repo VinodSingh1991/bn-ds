@@ -1,0 +1,52 @@
+<!-- BusinessNext DS component: switch (Switch) — group forms.
+     React: Switch  ·  skill: use-switch
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="switch" data-ds-component="Switch" data-ds-react="Switch" data-ds-skill="use-switch">
+  <header><h2>Switch</h2><span class="tag">.sw-toggle</span><span class="tag react">Switch</span><span class="tag skill">use-switch</span></header>
+  <p class="note">A switch applies immediately — no Save. If the change needs confirming, use a checkbox in a form instead.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Sizes &amp; states">
+      <div class="vh"><span class="form">A</span>Sizes &amp; states</div>
+      <div class="preview">
+        <div class="col" style="gap:.6rem">
+          <label class="sw-label"><span class="sw-toggle on"></span> On — <code>--success</code></label>
+          <label class="sw-label"><span class="sw-toggle"></span> Off — <code>--light-gray</code></label>
+          <label class="sw-label"><span class="sw-toggle sm on"></span> Small, on</label>
+          <label class="sw-label"><span class="sw-toggle sm"></span> Small, off</label>
+          <label class="sw-label" style="color:var(--disabled)"><span class="sw-toggle disabled on"></span> Disabled — enforced by policy</label>
+        </div>
+      </div>
+      <template class="react">&lt;Switch checked={on} onChange={setOn} /&gt;
+&lt;Switch size="small" checked /&gt;
+&lt;Switch checked disabled /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Settings rows">
+      <div class="vh"><span class="form">B</span>Settings rows</div>
+      <div class="preview">
+        <div class="acid-card flat">
+          <div class="acid-card-body" style="padding:0">
+            <div class="row" style="justify-content:space-between;padding:var(--spacing-12) var(--spacing-16);border-bottom:1px solid var(--card-border)">
+              <span><b style="color:var(--text-primary);font-weight:500">Auto-assign leads</b><br><span style="font-size:var(--font-10)">Round-robin within the owning team</span></span>
+              <span class="sw-toggle on"></span>
+            </div>
+            <div class="row" style="justify-content:space-between;padding:var(--spacing-12) var(--spacing-16);border-bottom:1px solid var(--card-border)">
+              <span><b style="color:var(--text-primary);font-weight:500">Duplicate detection</b><br><span style="font-size:var(--font-10)">Warn on matching phone or email</span></span>
+              <span class="sw-toggle on"></span>
+            </div>
+            <div class="row" style="justify-content:space-between;padding:var(--spacing-12) var(--spacing-16)">
+              <span><b style="color:var(--text-primary);font-weight:500">Weekend SLA clock</b><br><span style="font-size:var(--font-10)">Count Saturdays and Sundays</span></span>
+              <span class="sw-toggle"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Card&gt;
+  {settings.map(s =&gt; (
+    &lt;Div key={s.key} display="flex" justifyContent="space-between" p={12}&gt;
+      &lt;Text&gt;{s.label}&lt;/Text&gt;&lt;Switch checked={s.on} onChange={toggle(s.key)} /&gt;
+    &lt;/Div&gt;))}
+&lt;/Card&gt;</template>
+    </article>
+  </div>
+</section>

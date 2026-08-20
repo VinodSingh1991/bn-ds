@@ -1,0 +1,51 @@
+<!-- BusinessNext DS component: select (Select) — group forms.
+     React: Select Â· SelectNative  ·  skill: use-select
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="select" data-ds-component="Select" data-ds-react="Select · SelectNative" data-ds-skill="use-select">
+  <header><h2>Select</h2><span class="tag">.select-face</span><span class="tag react">Select · SelectNative</span><span class="tag skill">use-select</span></header>
+  <p class="note">Form A is the closed control in its states. Form B is the open menu with search and grouping — use search past roughly 10 options.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Closed states">
+      <div class="vh"><span class="form">A</span>Closed states</div>
+      <div class="preview">
+        <div class="row" style="align-items:flex-start">
+          <div class="field"><label>Placeholder</label><div class="select-face"><span class="ph">Select a stage</span><i class="ri-arrow-down-s-line caret"></i></div></div>
+          <div class="field"><label>Selected</label><div class="select-face">Negotiation <i class="ri-arrow-down-s-line caret"></i></div></div>
+        </div>
+        <div class="row" style="align-items:flex-start;margin-top:var(--spacing-12)">
+          <div class="field"><label>With leading marker</label><div class="select-face"><span class="dot-badge"><i style="background:var(--inprogress)"></i>In progress</span><i class="ri-arrow-down-s-line caret"></i></div></div>
+          <div class="field"><label>Native fallback</label><select class="inp"><option>Open</option><option>In progress</option><option>Closed</option></select></div>
+        </div>
+        <div class="row" style="align-items:flex-start;margin-top:var(--spacing-12)">
+          <div class="field"><label>Disabled</label><div class="select-face" style="background:var(--near-white);color:var(--mid-gray);pointer-events:none">Locked by workflow <i class="ri-lock-line caret"></i></div></div>
+          <div class="field"><label>Error</label><div class="select-face" style="border-color:var(--error)"><span class="ph">Select an owner</span><i class="ri-arrow-down-s-line caret"></i></div><span class="err-msg"><i class="ri-error-warning-line"></i> Owner is required</span></div>
+        </div>
+      </div>
+      <template class="react">&lt;Select label="Stage" placeholder="Select a stage" options={stages} /&gt;
+&lt;SelectNative label="Status" options={statuses} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Open menu with search">
+      <div class="vh"><span class="form">B</span>Open menu with search</div>
+      <div class="preview">
+        <div class="field" style="max-width:280px">
+          <label>Owner</label>
+          <div class="select-face open">A. Rao <i class="ri-arrow-up-s-line caret"></i></div>
+          <div class="dropdown" style="margin-top:.25rem">
+            <div class="srch"><i class="ri-search-line"></i> ra</div>
+            <div class="hd">Suggested</div>
+            <div class="it on"><span class="avatar xs">AR</span> A. Rao <i class="ri-check-line" style="margin-inline-start:auto;color:var(--theme-brand)"></i></div>
+            <div class="it"><span class="avatar xs">RM</span> R. Mehta</div>
+            <div class="div"></div>
+            <div class="hd">All users</div>
+            <div class="it"><span class="avatar xs">VS</span> V. Singh</div>
+            <div class="it"><span class="avatar xs">SK</span> S. Kulkarni</div>
+            <div class="it" style="color:var(--mid-gray);pointer-events:none"><span class="avatar xs" style="background:var(--light-silver)">DP</span> D. Patel — inactive</div>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Select label="Owner" showSearch groupBy="section"
+  options={users} optionRender={u =&gt; &lt;&gt;&lt;Avtar size="xs"&gt;{u.initials}&lt;/Avtar&gt;{u.name}&lt;/&gt;} /&gt;</template>
+    </article>
+  </div>
+</section>

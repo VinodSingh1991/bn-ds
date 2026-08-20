@@ -1,0 +1,38 @@
+<!-- BusinessNext DS component: container (Container / Box / Center) — group layout.
+     React: Container Â· Box Â· Center  ·  skill: use-container
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="container" data-ds-component="Container / Box / Center" data-ds-react="Container · Box · Center" data-ds-skill="use-container">
+  <header><h2>Container · Box · Center</h2><span class="tag react">Container · Box · Center · Space</span><span class="tag skill">use-container · use-box · use-center</span></header>
+  <p class="note">The unstyled primitives. Reach for a utility class before a style prop, and a style prop before inline CSS.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Page container widths">
+      <div class="vh"><span class="form">A</span>Page container widths</div>
+      <div class="preview canvas">
+        <div style="max-width:1320px;background:var(--white);border-radius:var(--radius-card);padding:var(--spacing-12);font-size:var(--font-10);color:var(--text-secondary);margin-bottom:var(--spacing-8)">max-width 1320px — dashboards and grids</div>
+        <div style="max-width:960px;background:var(--white);border-radius:var(--radius-card);padding:var(--spacing-12);font-size:var(--font-10);color:var(--text-secondary);margin-bottom:var(--spacing-8)">max-width 960px — record detail</div>
+        <div style="max-width:640px;background:var(--white);border-radius:var(--radius-card);padding:var(--spacing-12);font-size:var(--font-10);color:var(--text-secondary)">max-width 640px — single-column forms, wizards</div>
+      </div>
+      <template class="react">&lt;Container maxWidth={960} px={16}&gt;{children}&lt;/Container&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Center &amp; stack">
+      <div class="vh"><span class="form">B</span>Center &amp; stack</div>
+      <div class="preview">
+        <div style="display:grid;place-items:center;min-height:120px;border:1px dashed var(--light-gray);border-radius:var(--radius-lg);text-align:center">
+          <div>
+            <span class="spinner"></span>
+            <div style="font-size:var(--font-12);color:var(--text-secondary);margin-top:.5rem">Center — both axes</div>
+          </div>
+        </div>
+        <div class="lbl">Stack with consistent gap</div>
+        <div class="col" style="gap:var(--spacing-8);font-size:var(--font-12);color:var(--text-secondary)">
+          <div style="background:var(--off-white);border-radius:var(--radius);padding:.4rem .6rem">Item one</div>
+          <div style="background:var(--off-white);border-radius:var(--radius);padding:.4rem .6rem">Item two</div>
+          <div style="background:var(--off-white);border-radius:var(--radius);padding:.4rem .6rem">Item three</div>
+        </div>
+      </div>
+      <template class="react">&lt;Center minHeight={120}&gt;&lt;Loader /&gt;&lt;/Center&gt;
+&lt;Space direction="vertical" size={8}&gt;{items}&lt;/Space&gt;</template>
+    </article>
+  </div>
+</section>

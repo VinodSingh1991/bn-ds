@@ -1,0 +1,64 @@
+<!-- BusinessNext DS component: transfer-list (Transfer list) — group forms.
+     React: TransferList  ·  skill: use-transfer-list
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="transfer-list" data-ds-component="Transfer list" data-ds-react="TransferList" data-ds-skill="use-transfer-list">
+  <header><h2>Transfer list</h2><span class="tag">.transfer</span><span class="tag react">TransferList</span><span class="tag skill">use-transfer-list</span></header>
+  <p class="note">Use it when the selected set has meaningful order or is large enough that a checkbox list stops being readable.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Two panes">
+      <div class="vh"><span class="form">A</span>Two panes</div>
+      <div class="preview">
+        <div class="transfer">
+          <div class="pane">
+            <div class="hd"><span>Available</span><span>18</span></div>
+            <div class="it"><input type="checkbox" style="accent-color:var(--checkboxBg)"> Account name</div>
+            <div class="it"><input type="checkbox" checked style="accent-color:var(--checkboxBg)"> Industry</div>
+            <div class="it"><input type="checkbox" style="accent-color:var(--checkboxBg)"> Region</div>
+            <div class="it"><input type="checkbox" checked style="accent-color:var(--checkboxBg)"> Credit rating</div>
+            <div class="it"><input type="checkbox" style="accent-color:var(--checkboxBg)"> Last contact</div>
+          </div>
+          <div class="mid">
+            <button class="btn btn-sm btn-secondary btn-circle"><i class="ri-arrow-right-line"></i></button>
+            <button class="btn btn-sm btn-secondary btn-circle"><i class="ri-arrow-left-line"></i></button>
+          </div>
+          <div class="pane">
+            <div class="hd"><span>Selected</span><span>4</span></div>
+            <div class="it"><i class="ri-draggable" style="color:var(--light-silver)"></i> Owner</div>
+            <div class="it"><i class="ri-draggable" style="color:var(--light-silver)"></i> Stage</div>
+            <div class="it"><i class="ri-draggable" style="color:var(--light-silver)"></i> Value</div>
+            <div class="it"><i class="ri-draggable" style="color:var(--light-silver)"></i> Close date</div>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;TransferList source={available} target={selected}
+  onChange={setSelected} titles={['Available','Selected']} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Searchable, reorderable">
+      <div class="vh"><span class="form">B</span>Searchable, reorderable</div>
+      <div class="preview">
+        <div class="transfer">
+          <div class="pane">
+            <div class="hd"><span>All columns</span><span>18</span></div>
+            <div class="srch" style="margin:.25rem .4rem;border:1px solid var(--light-gray);border-radius:var(--radius);display:flex;align-items:center;gap:.3rem;padding:.15rem .4rem;color:var(--mid-gray);font-size:var(--font-10)"><i class="ri-search-line"></i> cred</div>
+            <div class="it"><input type="checkbox" style="accent-color:var(--checkboxBg)"> Credit rating</div>
+            <div class="it"><input type="checkbox" style="accent-color:var(--checkboxBg)"> Credit limit</div>
+            <div class="it"><input type="checkbox" style="accent-color:var(--checkboxBg)"> Credit utilised</div>
+          </div>
+          <div class="mid">
+            <button class="btn btn-sm btn-secondary btn-circle"><i class="ri-arrow-right-double-line"></i></button>
+            <button class="btn btn-sm btn-secondary btn-circle"><i class="ri-arrow-left-double-line"></i></button>
+          </div>
+          <div class="pane">
+            <div class="hd"><span>Grid order</span><span>4</span></div>
+            <div class="it"><i class="ri-draggable" style="color:var(--light-silver)"></i> Owner <i class="ri-close-line" style="margin-inline-start:auto;color:var(--mid-gray)"></i></div>
+            <div class="it"><i class="ri-draggable" style="color:var(--light-silver)"></i> Stage <i class="ri-close-line" style="margin-inline-start:auto;color:var(--mid-gray)"></i></div>
+            <div class="it"><i class="ri-draggable" style="color:var(--light-silver)"></i> Value <i class="ri-close-line" style="margin-inline-start:auto;color:var(--mid-gray)"></i></div>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;TransferList showSearch sortable
+  source={all} target={order} onChange={setOrder} /&gt;</template>
+    </article>
+  </div>
+</section>

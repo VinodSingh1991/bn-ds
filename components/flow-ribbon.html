@@ -1,0 +1,45 @@
+<!-- BusinessNext DS component: flow-ribbon (Flow ribbon) — group data.
+     React: FlowRibbon  ·  skill: use-flow-ribbon
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="flow-ribbon" data-ds-component="Flow ribbon" data-ds-react="FlowRibbon" data-ds-skill="use-flow-ribbon">
+  <header><h2>Flow ribbon</h2><span class="tag">.ribbon</span><span class="tag react">FlowRibbon</span><span class="tag skill">use-flow-ribbon</span></header>
+  <p class="note">The stage pipeline on a record. Completed stages are success, the current stage is brand, the rest are neutral — three states, no more.</p>
+  <div class="variants wide">
+    <article class="variant" data-ds-form="A" data-ds-variant="Sales pipeline">
+      <div class="vh"><span class="form">A</span>Sales pipeline</div>
+      <div class="preview">
+        <div class="ribbon">
+          <span class="stg done">Lead</span>
+          <span class="stg done">Qualified</span>
+          <span class="stg done">Proposal</span>
+          <span class="stg on">Negotiation</span>
+          <span class="stg">Closed won</span>
+        </div>
+      </div>
+      <template class="react">&lt;FlowRibbon stages={stages} current="negotiation" /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Service workflow with meta">
+      <div class="vh"><span class="form">B</span>Service workflow with meta</div>
+      <div class="preview">
+        <div class="ribbon">
+          <span class="stg done">Logged</span>
+          <span class="stg done">Triaged</span>
+          <span class="stg on">With engineering</span>
+          <span class="stg">Customer verify</span>
+          <span class="stg">Resolved</span>
+        </div>
+        <div class="row" style="justify-content:space-between;margin-top:var(--spacing-12);font-size:var(--font-12)">
+          <span class="row" style="gap:var(--spacing-16)">
+            <span>Age <b>4d 6h</b></span>
+            <span>Owner <b>R. Mehta</b></span>
+            <span>Priority <span class="badge soft-error">P1</span></span>
+          </span>
+          <span class="badge soft-warning"><i class="ri-time-line"></i> SLA breaches in 2h</span>
+        </div>
+      </div>
+      <template class="react">&lt;FlowRibbon stages={workflow} current="engineering"
+  footer={&lt;SlaMeta ticket={ticket} /&gt;} /&gt;</template>
+    </article>
+  </div>
+</section>

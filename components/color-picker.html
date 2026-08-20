@@ -1,0 +1,51 @@
+<!-- BusinessNext DS component: color-picker (Color picker) — group forms.
+     React: ColorPicker  ·  skill: use-color-picker
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="color-picker" data-ds-component="Color picker" data-ds-react="ColorPicker" data-ds-skill="use-color-picker">
+  <header><h2>Color picker</h2><span class="tag">.color-grid · .color-face</span><span class="tag react">ColorPicker</span><span class="tag skill">use-color-picker</span></header>
+  <p class="note">Offer the theme palette first; free hex entry second. A user picking an arbitrary colour usually means a missing token.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Token swatches">
+      <div class="vh"><span class="form">A</span>Token swatches</div>
+      <div class="preview">
+        <div class="field">
+          <label>Stage colour</label>
+          <div class="color-grid">
+            <span class="c on" style="background:var(--theme-brand)"></span>
+            <span class="c" style="background:var(--theme-secondary)"></span>
+            <span class="c" style="background:var(--success)"></span>
+            <span class="c" style="background:var(--warning)"></span>
+            <span class="c" style="background:var(--error)"></span>
+            <span class="c" style="background:var(--info)"></span>
+            <span class="c" style="background:var(--lime)"></span>
+            <span class="c" style="background:var(--purple)"></span>
+            <span class="c" style="background:var(--orange)"></span>
+            <span class="c" style="background:var(--cold)"></span>
+          </div>
+          <span class="hint">Palette values map to design tokens, so themes stay consistent</span>
+        </div>
+      </div>
+      <template class="react">&lt;ColorPicker value={color} onChange={setColor} palette="theme" /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Field with hex entry">
+      <div class="vh"><span class="form">B</span>Field with hex entry</div>
+      <div class="preview">
+        <div class="row" style="align-items:flex-end">
+          <div class="field" style="max-width:170px">
+            <label>Brand colour</label>
+            <div class="inp-grp"><span class="pre plain"><span class="color-face" style="border:0;padding:0"><span class="sw" style="background:var(--theme-brand)"></span></span></span><input class="inp" value="#d73875"></div>
+          </div>
+          <span class="color-face"><span class="sw" style="background:var(--lime)"></span> #d0de47</span>
+          <span class="color-face"><span class="sw" style="background:var(--theme-secondary)"></span> #060808</span>
+        </div>
+        <div class="lbl">Contrast check</div>
+        <div class="row">
+          <span style="background:var(--theme-brand);color:#fff;padding:.35rem .8rem;border-radius:var(--radius);font-size:var(--font-12)">White on brand — 4.8:1 ✓</span>
+          <span style="background:var(--lime);color:var(--text-primary);padding:.35rem .8rem;border-radius:var(--radius);font-size:var(--font-12)">Primary on lime — 9.1:1 ✓</span>
+        </div>
+      </div>
+      <template class="react">&lt;ColorPicker value={hex} onChange={setHex} allowCustom showContrast /&gt;</template>
+    </article>
+  </div>
+</section>

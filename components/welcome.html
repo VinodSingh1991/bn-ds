@@ -1,0 +1,49 @@
+<!-- BusinessNext DS component: welcome (Welcome) — group feedback.
+     React: Welcome  ·  skill: use-welcome
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="welcome" data-ds-component="Welcome" data-ds-react="Welcome" data-ds-skill="use-welcome">
+  <header><h2>Welcome</h2><span class="tag">.welcome</span><span class="tag react">Welcome</span><span class="tag skill">use-welcome</span></header>
+  <p class="note">The top-of-dashboard greeting or onboarding banner. Dark for first login, light for a recurring in-app nudge.</p>
+  <div class="variants wide">
+    <article class="variant" data-ds-form="A" data-ds-variant="Dark hero">
+      <div class="vh"><span class="form">A</span>Dark hero</div>
+      <div class="preview canvas">
+        <div class="welcome">
+          <span class="avatar xl" style="background:rgba(255,255,255,.12)"><i class="ri-hand-heart-line"></i></span>
+          <div>
+            <h3>Good morning, Vinod</h3>
+            <p>You have 12 items in your inbox, 3 opportunities closing this week and one SLA at risk.</p>
+          </div>
+          <div class="right">
+            <button class="btn btn-lime">Review my day</button>
+            <button class="btn btn-text" style="color:#fff">Dismiss</button>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Welcome variant="hero" name="Vinod"
+  summary="12 inbox items · 3 closing this week"
+  actions={[&lt;Button variant="lime"&gt;Review my day&lt;/Button&gt;]} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Light nudge">
+      <div class="vh"><span class="form">B</span>Light nudge</div>
+      <div class="preview canvas">
+        <div class="welcome light">
+          <span class="avatar xl lime"><i class="ri-magic-line"></i></span>
+          <div>
+            <h3>Finish setting up your pipeline</h3>
+            <p>Two steps left — connect your calendar and pick the stages your team actually uses.</p>
+            <div class="steps" style="margin-top:var(--spacing-8)">
+              <span class="st done"><span class="n"><i class="ri-check-line"></i></span> Profile</span><span class="bar"></span>
+              <span class="st on"><span class="n">2</span> Calendar</span><span class="bar"></span>
+              <span class="st"><span class="n">3</span> Stages</span>
+            </div>
+          </div>
+          <div class="right"><button class="btn btn-brand">Continue setup</button></div>
+        </div>
+      </div>
+      <template class="react">&lt;Welcome variant="light" title="Finish setting up your pipeline"
+  steps={setupSteps} current={1} /&gt;</template>
+    </article>
+  </div>
+</section>

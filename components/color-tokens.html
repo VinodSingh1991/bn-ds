@@ -1,0 +1,72 @@
+<!-- BusinessNext DS component: color-tokens (Color tokens) — group foundations.
+     React: var(--*)  ·  skill: use-design-tokens
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="color-tokens" data-ds-component="Color tokens" data-ds-react="var(--*)" data-ds-skill="use-design-tokens">
+  <header><h2>Color</h2><span class="tag react">var(--*)</span><span class="tag skill">use-design-tokens</span></header>
+  <p class="note">theme18 is a magenta brand on a near-black secondary. Never write a hex in product code — reference the variable. Form A is the palette; form B is how the palette maps onto meaning.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Brand ramps">
+      <div class="vh"><span class="form">A</span>Brand ramps</div>
+      <div class="preview">
+        <div class="lbl">Brand</div>
+        <div class="swatches">
+          <div class="sw"><div class="chip" style="background:var(--theme-brand)"></div><div class="meta"><b>--theme-brand</b><span>#d73875</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--brand-50)"></div><div class="meta"><b>--brand-50</b><span>#f9e6ee</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--brand-100)"></div><div class="meta"><b>--brand-100</b><span>#f5c2d7</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--brand-300)"></div><div class="meta"><b>--brand-300</b><span>#ed77a1</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--brand-500)"></div><div class="meta"><b>--brand-500</b><span>#ea4978</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--brand-700)"></div><div class="meta"><b>--brand-700</b><span>#c33d6e</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--brand-900)"></div><div class="meta"><b>--brand-900</b><span>#8c2c5f</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--brand-hover)"></div><div class="meta"><b>--brand-hover</b><span>#b7255d</span></div></div>
+        </div>
+        <div class="lbl">Secondary / neutral</div>
+        <div class="swatches">
+          <div class="sw"><div class="chip" style="background:var(--theme-secondary)"></div><div class="meta"><b>--theme-secondary</b><span>#060808</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--brand-secondary-800)"></div><div class="meta"><b>--brand-secondary-800</b><span>#292a2a</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--brand-secondary-700)"></div><div class="meta"><b>--brand-secondary-700</b><span>#464848</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--brand-secondary-400)"></div><div class="meta"><b>--brand-secondary-400</b><span>#a0a3a2</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--light-gray)"></div><div class="meta"><b>--light-gray</b><span>#dbdcdd</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--app-body-bg)"></div><div class="meta"><b>--app-body-bg</b><span>#ededed</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--lime)"></div><div class="meta"><b>--lime</b><span>#d0de47</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--white);box-shadow:inset 0 0 0 1px var(--card-border)"></div><div class="meta"><b>--white</b><span>#fff</span></div></div>
+        </div>
+      </div>
+      <template class="react">// theme18 tokens reach React as var(--*) strings
+&lt;Box bg="brand" color="white" /&gt;          // theme.colors.brand = var(--theme-brand)
+&lt;Text color="textSecondary"&gt;Caption&lt;/Text&gt;  // var(--text-secondary)</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Semantic + lifecycle">
+      <div class="vh"><span class="form">B</span>Semantic + lifecycle</div>
+      <div class="preview">
+        <div class="lbl">Status</div>
+        <div class="swatches">
+          <div class="sw"><div class="chip" style="background:var(--success)"></div><div class="meta"><b>--success</b><span>#5cb96f</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--error)"></div><div class="meta"><b>--error</b><span>#da1e28</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--warning)"></div><div class="meta"><b>--warning</b><span>#ea9522</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--info)"></div><div class="meta"><b>--info</b><span>#0054b6</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--disabled)"></div><div class="meta"><b>--disabled</b><span>#a1a1a1</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--link)"></div><div class="meta"><b>--link</b><span>#0054b6</span></div></div>
+        </div>
+        <div class="lbl">Record lifecycle</div>
+        <div class="swatches">
+          <div class="sw"><div class="chip" style="background:var(--open)"></div><div class="meta"><b>--open</b><span>#e64d40</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--inprogress)"></div><div class="meta"><b>--inprogress</b><span>#f0a547</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--closed)"></div><div class="meta"><b>--closed</b><span>#65c76d</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--followup)"></div><div class="meta"><b>--followup</b><span>#75afd9</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--hot)"></div><div class="meta"><b>--hot</b><span>#5977aa</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--cold)"></div><div class="meta"><b>--cold</b><span>#a0ced8</span></div></div>
+        </div>
+        <div class="lbl">Text on surface</div>
+        <div class="row" style="font-size:var(--font-14)">
+          <span style="color:var(--text-regular)">--text-regular</span>
+          <span style="color:var(--text-primary)">--text-primary</span>
+          <span style="color:var(--text-secondary)">--text-secondary</span>
+          <span style="color:var(--link);text-decoration:underline">--link</span>
+        </div>
+      </div>
+      <template class="react">&lt;Badge bg="success"&gt;Closed&lt;/Badge&gt;
+&lt;Text color="error"&gt;Validation failed&lt;/Text&gt;</template>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,59 @@
+<!-- BusinessNext DS component: grid-system (Grid system) — group layout.
+     React: Row / Col  ·  skill: use-grid
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="grid-system" data-ds-component="Grid system" data-ds-react="Row / Col" data-ds-skill="use-grid">
+  <header><h2>Grid system</h2><span class="tag">.bn-row · .bn-col-N</span><span class="tag react">Row · Col</span><span class="tag skill">use-grid</span></header>
+  <p class="note">Form A is the explicit 12-column grid for forms and fixed layouts. Form B is the auto-fit grid for dashboards where the card count varies — prefer B whenever the content is a list of equivalent tiles.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="12 column">
+      <div class="vh"><span class="form">A</span>12 column</div>
+      <div class="preview">
+        <div class="bn-row">
+          <div class="bn-col-12"><div class="demo-cell">12</div></div>
+        </div>
+        <div class="bn-row">
+          <div class="bn-col-6"><div class="demo-cell">6</div></div>
+          <div class="bn-col-6"><div class="demo-cell">6</div></div>
+        </div>
+        <div class="bn-row">
+          <div class="bn-col-4"><div class="demo-cell">4</div></div>
+          <div class="bn-col-4"><div class="demo-cell">4</div></div>
+          <div class="bn-col-4"><div class="demo-cell">4</div></div>
+        </div>
+        <div class="bn-row">
+          <div class="bn-col-3"><div class="demo-cell">3</div></div>
+          <div class="bn-col-3"><div class="demo-cell">3</div></div>
+          <div class="bn-col-3"><div class="demo-cell">3</div></div>
+          <div class="bn-col-3"><div class="demo-cell">3</div></div>
+        </div>
+        <div class="bn-row">
+          <div class="bn-col-8"><div class="demo-cell">8 — main</div></div>
+          <div class="bn-col-4"><div class="demo-cell">4 — aside</div></div>
+        </div>
+      </div>
+      <template class="react">&lt;Row&gt;
+  &lt;Col span={8}&gt;&lt;Card /&gt;&lt;/Col&gt;
+  &lt;Col span={4}&gt;&lt;Card /&gt;&lt;/Col&gt;
+&lt;/Row&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Auto-fit dashboard grid">
+      <div class="vh"><span class="form">B</span>Auto-fit dashboard grid</div>
+      <div class="preview canvas">
+        <div class="auto-grid">
+          <div class="stat-card"><div class="cap">Leads today</div><div class="val">37</div></div>
+          <div class="stat-card"><div class="cap">Conversion</div><div class="val">12.8%</div></div>
+          <div class="stat-card"><div class="cap">Avg deal</div><div class="val">₹ 2.9 L</div></div>
+          <div class="stat-card"><div class="cap">Open tickets</div><div class="val">14</div></div>
+          <div class="stat-card"><div class="cap">CSAT</div><div class="val">4.5</div></div>
+        </div>
+        <div style="font-size:var(--font-10);color:var(--text-secondary);padding-top:var(--spacing-12)">
+          <code>grid-template-columns:repeat(auto-fit,minmax(220px,1fr))</code> — reflows without breakpoints.
+        </div>
+      </div>
+      <template class="react">&lt;Box display="grid" gridTemplateColumns="repeat(auto-fit,minmax(220px,1fr))" gridGap={16}&gt;
+  {tiles.map(t =&gt; &lt;Card key={t.id} /&gt;)}
+&lt;/Box&gt;</template>
+    </article>
+  </div>
+</section>

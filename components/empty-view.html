@@ -1,0 +1,51 @@
+<!-- BusinessNext DS component: empty-view (Empty state) — group feedback.
+     React: EmptyView  ·  skill: use-empty-state
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="empty-view" data-ds-component="Empty state" data-ds-react="EmptyView" data-ds-skill="use-empty-state">
+  <header><h2>Empty state</h2><span class="tag">.empty</span><span class="tag react">EmptyView</span><span class="tag skill">use-empty-state</span></header>
+  <p class="note">Every empty state names what is missing and offers the next action. "No data" on its own is a bug, not a state.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="First-run / no records">
+      <div class="vh"><span class="form">A</span>First-run / no records</div>
+      <div class="preview">
+        <div class="empty">
+          <i class="ri-briefcase-line ic"></i>
+          <b>No opportunities yet</b>
+          <p>Create the first opportunity for this account, or import an existing pipeline.</p>
+          <div class="row" style="justify-content:center">
+            <button class="btn btn-sm btn-brand"><i class="ri-add-line"></i> New opportunity</button>
+            <button class="btn btn-sm btn-secondary"><i class="ri-upload-2-line"></i> Import</button>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;EmptyView icon="briefcase-line" title="No opportunities yet"
+  description="Create the first one, or import an existing pipeline."
+  actions={[&lt;Button variant="brand"&gt;New opportunity&lt;/Button&gt;]} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="No results &amp; error">
+      <div class="vh"><span class="form">B</span>No results &amp; error</div>
+      <div class="preview">
+        <div class="empty">
+          <i class="ri-search-eye-line ic"></i>
+          <b>No records match these filters</b>
+          <p>3 filters are applied. Try widening the date range or clearing the stage filter.</p>
+          <div class="row" style="justify-content:center">
+            <button class="btn btn-sm btn-secondary">Reset filters</button>
+          </div>
+        </div>
+        <div class="lbl">Load failure</div>
+        <div class="empty inline" style="border:1px solid var(--error-border);background:var(--error-bg);border-radius:var(--radius-lg)">
+          <i class="ri-wifi-off-line ic" style="color:var(--error)"></i>
+          <div>
+            <b>Could not load opportunities</b>
+            <p>The service did not respond. Your filters are preserved.</p>
+          </div>
+          <button class="btn btn-sm btn-secondary" style="margin-inline-start:auto"><i class="ri-refresh-line"></i> Retry</button>
+        </div>
+      </div>
+      <template class="react">&lt;EmptyView variant="noResults" appliedFilters={3} onReset={reset} /&gt;
+&lt;EmptyView variant="error" onRetry={refetch} /&gt;</template>
+    </article>
+  </div>
+</section>

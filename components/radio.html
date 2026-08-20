@@ -1,0 +1,52 @@
+<!-- BusinessNext DS component: radio (Radio) — group forms.
+     React: Radio  ·  skill: use-radio
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="radio" data-ds-component="Radio" data-ds-react="Radio" data-ds-skill="use-radio">
+  <header><h2>Radio</h2><span class="tag">.chk input[type=radio]</span><span class="tag react">Radio</span><span class="tag skill">use-radio</span></header>
+  <p class="note">Radios for one-of-many where all options should stay visible; a Select when the list is long. Always pre-select a sensible default.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Inline group">
+      <div class="vh"><span class="form">A</span>Inline group</div>
+      <div class="preview">
+        <div class="field">
+          <label>Contact preference <span class="req">*</span></label>
+          <div class="row" style="gap:var(--spacing-16)">
+            <label class="chk"><input type="radio" name="cp" checked> Email</label>
+            <label class="chk"><input type="radio" name="cp"> Phone</label>
+            <label class="chk"><input type="radio" name="cp"> WhatsApp</label>
+            <label class="chk disabled"><input type="radio" name="cp" disabled> Post</label>
+          </div>
+        </div>
+        <div class="field" style="margin-top:var(--spacing-16)">
+          <label>Stacked</label>
+          <div class="col" style="gap:.4rem">
+            <label class="chk"><input type="radio" name="pr" checked> Standard — settles in 2 business days</label>
+            <label class="chk"><input type="radio" name="pr"> Priority — same day, fee applies</label>
+            <label class="chk"><input type="radio" name="pr"> Scheduled — pick a date</label>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Radio.Group name="cp" value={pref} onChange={setPref}&gt;
+  &lt;Radio value="email"&gt;Email&lt;/Radio&gt;
+  &lt;Radio value="phone"&gt;Phone&lt;/Radio&gt;
+&lt;/Radio.Group&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Card choice">
+      <div class="vh"><span class="form">B</span>Card choice</div>
+      <div class="preview">
+        <div class="row" style="align-items:stretch">
+          <label class="chk-card on"><input type="radio" name="pl" checked style="accent-color:var(--radioButtonBg);margin-top:.15rem">
+            <span><b>Growth</b><span>₹ 4,999 / user / year · up to 50 users</span></span></label>
+          <label class="chk-card"><input type="radio" name="pl" style="accent-color:var(--radioButtonBg);margin-top:.15rem">
+            <span><b>Enterprise</b><span>Custom pricing · unlimited users, SSO</span></span></label>
+        </div>
+        <div class="lbl">As a button group</div>
+        <div class="tabs-btn">
+          <span class="trg active">Monthly</span><span class="trg">Quarterly</span><span class="trg">Annual — save 15%</span>
+        </div>
+      </div>
+      <template class="react">&lt;Radio.Group variant="card" value={plan} onChange={setPlan} options={plans} /&gt;</template>
+    </article>
+  </div>
+</section>

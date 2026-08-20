@@ -1,0 +1,67 @@
+<!-- BusinessNext DS component: progress-bar (Progress) — group data.
+     React: ProgressBar  ·  skill: use-progress-bar
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="progress-bar" data-ds-component="Progress" data-ds-react="ProgressBar" data-ds-skill="use-progress-bar">
+  <header><h2>Progress</h2><span class="tag">.prog · .steps</span><span class="tag react">ProgressBar</span><span class="tag skill">use-progress-bar</span></header>
+  <p class="note">Determinate progress always shows a number. Form B is the step indicator for multi-page flows — the current step is brand, completed steps are success.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Bars &amp; rings">
+      <div class="vh"><span class="form">A</span>Bars &amp; rings</div>
+      <div class="preview">
+        <div class="lbl">Linear</div>
+        <div class="col" style="gap:.6rem">
+          <div><div class="prog-label"><span>Quota attainment</span><span>72%</span></div><div class="prog"><i style="width:72%"></i></div></div>
+          <div><div class="prog-label"><span>Data quality</span><span>91%</span></div><div class="prog"><i class="success" style="width:91%"></i></div></div>
+          <div><div class="prog-label"><span>Storage used</span><span>84%</span></div><div class="prog lg"><i class="warning" style="width:84%"></i></div></div>
+          <div><div class="prog-label"><span>SLA breaches</span><span>12%</span></div><div class="prog"><i class="error" style="width:12%"></i></div></div>
+        </div>
+        <div class="lbl">Stacked composition</div>
+        <div class="prog-multi">
+          <i style="width:46%;background:var(--success)"></i>
+          <i style="width:28%;background:var(--warning)"></i>
+          <i style="width:14%;background:var(--error)"></i>
+        </div>
+        <div class="row" style="margin-top:.4rem;font-size:var(--font-10);color:var(--text-secondary)">
+          <span class="dot-badge"><i style="background:var(--success)"></i>Won 46%</span>
+          <span class="dot-badge"><i style="background:var(--warning)"></i>Open 28%</span>
+          <span class="dot-badge"><i style="background:var(--error)"></i>Lost 14%</span>
+        </div>
+        <div class="lbl">Ring</div>
+        <div class="row" style="gap:var(--spacing-16)">
+          <span class="prog-ring" style="background:conic-gradient(var(--theme-brand) 72%, var(--near-white) 0)"><span style="background:var(--white);width:48px;height:48px;border-radius:50%;display:grid;place-items:center">72%</span></span>
+          <span class="prog-ring" style="background:conic-gradient(var(--success) 91%, var(--near-white) 0)"><span style="background:var(--white);width:48px;height:48px;border-radius:50%;display:grid;place-items:center">91%</span></span>
+          <span class="spinner lg"></span>
+        </div>
+      </div>
+      <template class="react">&lt;ProgressBar value={72} showValue label="Quota attainment" /&gt;
+&lt;ProgressBar variant="ring" value={91} tone="success" /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Step indicator">
+      <div class="vh"><span class="form">B</span>Step indicator</div>
+      <div class="preview">
+        <div class="steps">
+          <span class="st done"><span class="n"><i class="ri-check-line"></i></span> Customer</span>
+          <span class="bar"></span>
+          <span class="st done"><span class="n"><i class="ri-check-line"></i></span> Product</span>
+          <span class="bar"></span>
+          <span class="st on"><span class="n">3</span> Pricing</span>
+          <span class="bar"></span>
+          <span class="st"><span class="n">4</span> Approval</span>
+          <span class="bar"></span>
+          <span class="st"><span class="n">5</span> Review</span>
+        </div>
+        <div class="lbl">Vertical</div>
+        <div class="timeline">
+          <div class="ev done"><b>Customer verified</b><span class="t">KYC matched — 20 Aug, 09:14</span></div>
+          <div class="ev done"><b>Product selected</b><span class="t">Working capital — 20 Aug, 09:22</span></div>
+          <div class="ev"><b>Pricing in progress</b><span class="t">Awaiting rate desk</span></div>
+          <div class="ev"><b>Approval</b><span class="t">Not started</span></div>
+        </div>
+      </div>
+      <template class="react">&lt;Steps current={2} items={[
+  {title:'Customer'},{title:'Product'},{title:'Pricing'},{title:'Approval'}
+]} /&gt;</template>
+    </article>
+  </div>
+</section>

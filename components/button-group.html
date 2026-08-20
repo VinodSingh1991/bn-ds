@@ -1,0 +1,58 @@
+<!-- BusinessNext DS component: button-group (Button group) — group forms.
+     React: ButtonGroup  ·  skill: use-button-group
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="button-group" data-ds-component="Button group" data-ds-react="ButtonGroup" data-ds-skill="use-button-group">
+  <header><h2>Button group</h2><span class="tag">.btn-group</span><span class="tag react">ButtonGroup</span><span class="tag skill">use-button-group</span></header>
+  <p class="note">Form A is a joined action bar. Form B is the segmented control — a mutually exclusive view switch, which is a selection, not an action.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Joined actions">
+      <div class="vh"><span class="form">A</span>Joined actions</div>
+      <div class="preview">
+        <div class="btn-group">
+          <button class="btn btn-secondary btn-sm"><i class="ri-arrow-left-s-line"></i></button>
+          <button class="btn btn-secondary btn-sm">Previous</button>
+          <button class="btn btn-secondary btn-sm">Next</button>
+          <button class="btn btn-secondary btn-sm"><i class="ri-arrow-right-s-line"></i></button>
+        </div>
+        <div class="lbl">With a toggled member</div>
+        <div class="btn-group">
+          <button class="btn btn-secondary btn-sm on"><i class="ri-align-left"></i></button>
+          <button class="btn btn-secondary btn-sm"><i class="ri-align-center"></i></button>
+          <button class="btn btn-secondary btn-sm"><i class="ri-align-right"></i></button>
+        </div>
+        <div class="lbl">Split action</div>
+        <div class="btn-group">
+          <button class="btn btn-brand btn-sm"><i class="ri-save-line"></i> Save</button>
+          <button class="btn btn-brand btn-sm"><i class="ri-arrow-down-s-line"></i></button>
+        </div>
+      </div>
+      <template class="react">&lt;ButtonGroup&gt;
+  &lt;Button variant="secondary" size="small"&gt;Previous&lt;/Button&gt;
+  &lt;Button variant="secondary" size="small"&gt;Next&lt;/Button&gt;
+&lt;/ButtonGroup&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Segmented view switch">
+      <div class="vh"><span class="form">B</span>Segmented view switch</div>
+      <div class="preview">
+        <div class="btn-group seg">
+          <button class="btn on"><i class="ri-table-line"></i> Table</button>
+          <button class="btn"><i class="ri-layout-column-line"></i> Kanban</button>
+          <button class="btn"><i class="ri-calendar-line"></i> Calendar</button>
+        </div>
+        <div class="lbl">Compact / icon only</div>
+        <div class="btn-group seg">
+          <button class="btn btn-circle on"><i class="ri-list-check"></i></button>
+          <button class="btn btn-circle"><i class="ri-grid-line"></i></button>
+          <button class="btn btn-circle"><i class="ri-map-pin-line"></i></button>
+        </div>
+        <div class="lbl">Period selector</div>
+        <div class="btn-group seg">
+          <button class="btn">D</button><button class="btn">W</button><button class="btn on">M</button><button class="btn">Q</button><button class="btn">Y</button>
+        </div>
+      </div>
+      <template class="react">&lt;ButtonGroup variant="segmented" value={view} onChange={setView}
+  options={[{value:'table',label:'Table',icon:'table-line'}]} /&gt;</template>
+    </article>
+  </div>
+</section>

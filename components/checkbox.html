@@ -1,0 +1,52 @@
+<!-- BusinessNext DS component: checkbox (Checkbox) — group forms.
+     React: Checkbox  ·  skill: use-checkbox
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="checkbox" data-ds-component="Checkbox" data-ds-react="Checkbox" data-ds-skill="use-checkbox">
+  <header><h2>Checkbox</h2><span class="tag">.chk · .chk-card</span><span class="tag react">Checkbox</span><span class="tag skill">use-checkbox</span></header>
+  <p class="note">Fill is <code>--checkboxBg</code> (<code>--success</code> in theme18). Form B is the card checkbox for choices that need a description.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Inline list">
+      <div class="vh"><span class="form">A</span>Inline list</div>
+      <div class="preview">
+        <div class="col" style="gap:.4rem">
+          <label class="chk"><input type="checkbox" checked> Checked</label>
+          <label class="chk"><input type="checkbox"> Unchecked</label>
+          <label class="chk"><input type="checkbox" id="ind"> Indeterminate — some children selected</label>
+          <label class="chk disabled"><input type="checkbox" checked disabled> Disabled &amp; checked</label>
+          <label class="chk disabled"><input type="checkbox" disabled> Disabled</label>
+        </div>
+        <div class="lbl">Select-all header</div>
+        <div class="col" style="gap:.4rem;border:1px solid var(--card-border);border-radius:var(--radius-lg);padding:var(--spacing-12)">
+          <label class="chk" style="font-weight:500"><input type="checkbox" id="ind2"> Select all (4 of 12)</label>
+          <div class="div-h"></div>
+          <label class="chk" style="padding-inline-start:1.25rem"><input type="checkbox" checked> Acme Corporation</label>
+          <label class="chk" style="padding-inline-start:1.25rem"><input type="checkbox" checked> Globex Ltd</label>
+          <label class="chk" style="padding-inline-start:1.25rem"><input type="checkbox"> Initech</label>
+        </div>
+      </div>
+      <template class="react">&lt;Checkbox checked onChange={fn}&gt;Checked&lt;/Checkbox&gt;
+&lt;Checkbox indeterminate&gt;Select all&lt;/Checkbox&gt;
+&lt;Checkbox disabled checked&gt;Locked&lt;/Checkbox&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Card choice">
+      <div class="vh"><span class="form">B</span>Card choice</div>
+      <div class="preview">
+        <div class="row" style="align-items:stretch">
+          <label class="chk-card on"><input type="checkbox" checked style="accent-color:var(--checkboxBg);margin-top:.15rem">
+            <span><b>Email digest</b><span>One summary at 9:00 every weekday</span></span></label>
+          <label class="chk-card"><input type="checkbox" style="accent-color:var(--checkboxBg);margin-top:.15rem">
+            <span><b>Push alerts</b><span>Immediate, on assignment and escalation</span></span></label>
+        </div>
+        <div class="row" style="align-items:stretch;margin-top:var(--spacing-12)">
+          <label class="chk-card"><input type="checkbox" style="accent-color:var(--checkboxBg);margin-top:.15rem">
+            <span><b>SMS</b><span>Critical SLA breaches only</span></span></label>
+          <label class="chk-card"><input type="checkbox" style="accent-color:var(--checkboxBg);margin-top:.15rem">
+            <span><b>Webhook</b><span>Post events to your own endpoint</span></span></label>
+        </div>
+      </div>
+      <template class="react">&lt;Checkbox variant="card" checked
+  title="Email digest" description="One summary at 9:00 every weekday" /&gt;</template>
+    </article>
+  </div>
+</section>

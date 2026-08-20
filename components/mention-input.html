@@ -1,0 +1,48 @@
+<!-- BusinessNext DS component: mention-input (Mention input) — group forms.
+     React: MentionInput  ·  skill: use-mention-input
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="mention-input" data-ds-component="Mention input" data-ds-react="MentionInput" data-ds-skill="use-mention-input">
+  <header><h2>Mention input</h2><span class="tag">.mention</span><span class="tag react">MentionInput</span><span class="tag skill">use-mention-input</span></header>
+  <p class="note">A mention is a reference, not styled text — keep the chip treatment so it stays visibly distinct from what the user typed.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Composer with mentions">
+      <div class="vh"><span class="form">A</span>Composer with mentions</div>
+      <div class="preview">
+        <div class="field">
+          <label>Internal note</label>
+          <div class="mention"><span class="m">@A. Rao</span> can you confirm the revised pricing with <span class="m">@Legal</span> before Thursday? Reference <span class="m">#SR-9921</span>.</div>
+          <div class="row" style="justify-content:space-between;margin-top:.5rem">
+            <span class="row" style="gap:.25rem">
+              <button class="btn btn-sm btn-text btn-circle"><i class="ri-at-line"></i></button>
+              <button class="btn btn-sm btn-text btn-circle"><i class="ri-attachment-2"></i></button>
+              <button class="btn btn-sm btn-text btn-circle"><i class="ri-emotion-line"></i></button>
+            </span>
+            <button class="btn btn-sm btn-brand">Post note</button>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;MentionInput value={note} onChange={setNote}
+  triggers={{'@': users, '#': records}} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Suggestion menu open">
+      <div class="vh"><span class="form">B</span>Suggestion menu open</div>
+      <div class="preview">
+        <div class="field">
+          <label>Internal note</label>
+          <div class="mention">Looping in @ra</div>
+          <div class="dropdown" style="margin-top:.25rem;max-width:260px">
+            <div class="hd">People</div>
+            <div class="it on"><span class="avatar xs">AR</span> A. Rao <span class="k">Sales</span></div>
+            <div class="it"><span class="avatar xs">RM</span> R. Mehta <span class="k">Credit</span></div>
+            <div class="div"></div>
+            <div class="hd">Teams</div>
+            <div class="it"><span class="avatar xs sq" style="background:var(--info)"><i class="ri-team-line"></i></span> Rates desk</div>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;MentionInput suggestionRender={u =&gt; (
+  &lt;&gt;&lt;Avtar size="xs"&gt;{u.initials}&lt;/Avtar&gt;{u.name}&lt;/&gt;)} /&gt;</template>
+    </article>
+  </div>
+</section>

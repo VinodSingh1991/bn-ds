@@ -1,0 +1,55 @@
+<!-- BusinessNext DS component: breadcrumb (Breadcrumb) — group shell.
+     React: Breadcrum  ·  skill: use-breadcrumb
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="breadcrumb" data-ds-component="Breadcrumb" data-ds-react="Breadcrum" data-ds-skill="use-breadcrumb">
+  <header><h2>Breadcrumb</h2><span class="tag">.bn-crumb</span><span class="tag react">Breadcrum</span><span class="tag skill">use-breadcrumb</span></header>
+  <p class="note">Last node is the current page: not a link, weight 500. Collapse the middle with an ellipsis rather than wrapping to a second line.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Chevron trail">
+      <div class="vh"><span class="form">A</span>Chevron trail</div>
+      <div class="preview">
+        <nav class="bn-crumb">
+          <a href="#"><i class="ri-home-4-line"></i></a>
+          <i class="ri-arrow-right-s-line sep"></i>
+          <a href="#">Sales</a>
+          <i class="ri-arrow-right-s-line sep"></i>
+          <a href="#">Accounts</a>
+          <i class="ri-arrow-right-s-line sep"></i>
+          <span class="cur">Acme Corporation</span>
+        </nav>
+        <div class="lbl">Collapsed</div>
+        <nav class="bn-crumb">
+          <a href="#"><i class="ri-home-4-line"></i></a>
+          <i class="ri-arrow-right-s-line sep"></i>
+          <a href="#">…</a>
+          <i class="ri-arrow-right-s-line sep"></i>
+          <span class="cur">Opportunity #4417</span>
+        </nav>
+      </div>
+      <template class="react">&lt;Breadcrum
+  items={[{label:'Sales',href:'#'},{label:'Accounts',href:'#'},{label:'Acme Corporation'}]}
+  separator="arrow-right-s-line" /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Pill trail">
+      <div class="vh"><span class="form">B</span>Pill trail</div>
+      <div class="preview">
+        <nav class="bn-crumb pill">
+          <a href="#">Sales</a>
+          <a href="#">Accounts</a>
+          <a href="#">Acme Corporation</a>
+          <span class="cur">Opportunity #4417</span>
+        </nav>
+        <div class="lbl">With trailing action</div>
+        <div class="row">
+          <nav class="bn-crumb pill">
+            <a href="#">Service</a>
+            <span class="cur">Ticket SR-9921</span>
+          </nav>
+          <span class="badge soft-warning">SLA 2h left</span>
+        </div>
+      </div>
+      <template class="react">&lt;Breadcrum variant="pill" items={items} /&gt;</template>
+    </article>
+  </div>
+</section>

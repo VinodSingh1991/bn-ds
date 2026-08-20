@@ -1,0 +1,55 @@
+<!-- BusinessNext DS component: app-header (Header) — group shell.
+     React: Box / Div  ·  skill: use-box
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="app-header" data-ds-component="Header" data-ds-react="Box / Div" data-ds-skill="use-box">
+  <header><h2>Header</h2><span class="tag">.app-header</span><span class="tag react">Box</span></header>
+  <p class="note">Global chrome on <code>--header-bg</code>. Form A is the primary 4rem bar with the centred pill search. Form B is the 3rem condensed bar used inside record/detail pages where vertical space matters.</p>
+  <div class="variants wide">
+    <article class="variant" data-ds-form="A" data-ds-variant="Global — 4rem with pill search">
+      <div class="vh"><span class="form">A</span>Global — 4rem with pill search</div>
+      <div class="preview flush">
+        <div class="app-header">
+          <span class="ic"><i class="ri-menu-line"></i></span>
+          <span class="logo">Business<span>Next<sup>&reg;</sup></span></span>
+          <span class="search"><i class="ri-search-line"></i> Search accounts, leads, tickets…</span>
+          <span class="actions">
+            <span class="switch"><span class="on">CRM</span><span>Studio</span></span>
+            <span class="ic home"><i class="ri-home-5-line"></i></span>
+            <span class="ic"><i class="ri-add-circle-line"></i></span>
+            <span class="ic"><i class="ri-notification-3-line"></i><span class="dot"></span></span>
+            <span class="ic"><i class="ri-apps-2-line"></i></span>
+            <span class="ic"><i class="ri-question-line"></i></span>
+            <span class="avatar">VS</span>
+          </span>
+        </div>
+      </div>
+      <template class="react">&lt;Div className="app-header"&gt;
+  &lt;Div className="ic"&gt;&lt;Icon name="menu-line" /&gt;&lt;/Div&gt;
+  &lt;Div className="logo"&gt;Business&lt;span&gt;Next&lt;/span&gt;&lt;/Div&gt;
+  &lt;Div className="search"&gt;&lt;Icon name="search-line" /&gt; Search…&lt;/Div&gt;
+  &lt;Div className="actions"&gt;&lt;Avtar size="sm"&gt;VS&lt;/Avtar&gt;&lt;/Div&gt;
+&lt;/Div&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Condensed — 3rem contextual">
+      <div class="vh"><span class="form">B</span>Condensed — 3rem contextual</div>
+      <div class="preview flush">
+        <div class="app-header condensed">
+          <span class="ic"><i class="ri-arrow-left-line"></i></span>
+          <span class="crumb">Accounts <i class="ri-arrow-right-s-line"></i> <b>Acme Corporation</b></span>
+          <span class="actions" style="margin-inline-start:auto">
+            <span class="ic"><i class="ri-star-line"></i></span>
+            <span class="ic"><i class="ri-share-forward-line"></i></span>
+            <span class="ic"><i class="ri-more-2-fill"></i></span>
+            <button class="btn btn-sm btn-brand" style="margin-inline-start:.5rem"><i class="ri-edit-line"></i> Edit</button>
+          </span>
+        </div>
+      </div>
+      <template class="react">&lt;Div className="app-header condensed"&gt;
+  &lt;Div className="ic"&gt;&lt;Icon name="arrow-left-line" /&gt;&lt;/Div&gt;
+  &lt;Div className="crumb"&gt;Accounts &lt;b&gt;Acme Corporation&lt;/b&gt;&lt;/Div&gt;
+  &lt;Button size="small" variant="brand"&gt;Edit&lt;/Button&gt;
+&lt;/Div&gt;</template>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,48 @@
+<!-- BusinessNext DS component: spacing-radius (Spacing &amp; radius) — group foundations.
+     React: Space / Box  ·  skill: use-space
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="spacing-radius" data-ds-component="Spacing &amp; radius" data-ds-react="Space / Box" data-ds-skill="use-space">
+  <header><h2>Spacing &amp; radius</h2><span class="tag react">Space · Box</span><span class="tag skill">use-space · use-css-utilities</span></header>
+  <p class="note">Spacing is a rem scale on a 4px rhythm. Radius is intentionally coarse: <code>--radius</code> for inputs, <code>--radius-lg</code> for buttons and panels, <code>--radius-card</code> for cards and dialogs, <code>--radius-pill</code> for chips and search.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Spacing scale">
+      <div class="vh"><span class="form">A</span>Spacing scale</div>
+      <div class="preview">
+        <div class="sp-row"><span class="tok">--spacing-4 · .25rem</span><span class="bar" style="width:4px"></span></div>
+        <div class="sp-row"><span class="tok">--spacing-8 · .5rem</span><span class="bar" style="width:8px"></span></div>
+        <div class="sp-row"><span class="tok">--spacing-12 · .75rem</span><span class="bar" style="width:12px"></span></div>
+        <div class="sp-row"><span class="tok">--spacing-16 · 1rem</span><span class="bar" style="width:16px"></span></div>
+        <div class="sp-row"><span class="tok">--spacing-20 · 1.25rem</span><span class="bar" style="width:20px"></span></div>
+        <div class="sp-row"><span class="tok">--spacing-24 · 1.5rem</span><span class="bar" style="width:24px"></span></div>
+        <div class="sp-row"><span class="tok">--spacing-32 · 2rem</span><span class="bar" style="width:32px"></span></div>
+        <div class="sp-row"><span class="tok">--spacing-48 · 3rem</span><span class="bar" style="width:48px"></span></div>
+        <div class="sp-row"><span class="tok">--spacing-64 · 4rem</span><span class="bar" style="width:64px"></span></div>
+      </div>
+      <template class="react">&lt;Box p={16} mb={24} /&gt;            // numeric = space scale index
+&lt;Space size="16" direction="vertical" /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Radius &amp; elevation pairing">
+      <div class="vh"><span class="form">B</span>Radius &amp; elevation pairing</div>
+      <div class="preview">
+        <div class="row">
+          <div style="width:88px;height:64px;background:var(--brand-50);border:1px solid var(--brand-200);border-radius:var(--radius-sm);display:grid;place-items:center;font-size:var(--font-10);color:var(--brand-900);text-align:center">--radius-sm<br>.2rem</div>
+          <div style="width:88px;height:64px;background:var(--brand-50);border:1px solid var(--brand-200);border-radius:var(--radius);display:grid;place-items:center;font-size:var(--font-10);color:var(--brand-900);text-align:center">--radius<br>inputs</div>
+          <div style="width:88px;height:64px;background:var(--brand-50);border:1px solid var(--brand-200);border-radius:var(--radius-lg);display:grid;place-items:center;font-size:var(--font-10);color:var(--brand-900);text-align:center">--radius-lg<br>buttons</div>
+          <div style="width:88px;height:64px;background:var(--brand-50);border:1px solid var(--brand-200);border-radius:var(--radius-card);display:grid;place-items:center;font-size:var(--font-10);color:var(--brand-900);text-align:center">--radius-card<br>cards</div>
+          <div style="width:88px;height:40px;background:var(--brand-50);border:1px solid var(--brand-200);border-radius:var(--radius-pill);display:grid;place-items:center;font-size:var(--font-10);color:var(--brand-900)">--radius-pill</div>
+          <div style="width:64px;height:64px;background:var(--brand-50);border:1px solid var(--brand-200);border-radius:var(--radius-circle);display:grid;place-items:center;font-size:var(--font-10);color:var(--brand-900);text-align:center">circle</div>
+        </div>
+        <div class="lbl">Elevation</div>
+        <div class="row">
+          <div style="width:96px;height:56px;background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-6);display:grid;place-items:center;font-size:var(--font-10);color:var(--text-secondary)">--shadow-6</div>
+          <div style="width:96px;height:56px;background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-4);display:grid;place-items:center;font-size:var(--font-10);color:var(--text-secondary)">--shadow-4</div>
+          <div style="width:96px;height:56px;background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-popover);display:grid;place-items:center;font-size:var(--font-10);color:var(--text-secondary)">popover</div>
+          <div style="width:96px;height:56px;background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-dropdown);display:grid;place-items:center;font-size:var(--font-10);color:var(--text-secondary)">dropdown</div>
+          <div style="width:96px;height:56px;background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-5);display:grid;place-items:center;font-size:var(--font-10);color:var(--text-secondary)">--shadow-5</div>
+        </div>
+      </div>
+      <template class="react">&lt;Card borderRadius="radiusCard" boxShadow="shadow4" /&gt;</template>
+    </article>
+  </div>
+</section>

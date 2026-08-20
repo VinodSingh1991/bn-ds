@@ -1,0 +1,53 @@
+<!-- BusinessNext DS component: slider (Slider) — group forms.
+     React: Slider  ·  skill: use-slider
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="slider" data-ds-component="Slider" data-ds-react="Slider" data-ds-skill="use-slider">
+  <header><h2>Slider</h2><span class="tag">.sld</span><span class="tag react">Slider</span><span class="tag skill">use-slider</span></header>
+  <p class="note">Always show the current value as text — a thumb position alone is not readable.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Single value">
+      <div class="vh"><span class="form">A</span>Single value</div>
+      <div class="preview">
+        <div class="field">
+          <label>Win probability</label>
+          <div class="sld-wrap"><input class="sld" type="range" min="0" max="100" value="72"><span class="val">72%</span></div>
+        </div>
+        <div class="field" style="margin-top:var(--spacing-16)">
+          <label>Discount</label>
+          <div class="sld-wrap"><input class="sld" type="range" min="0" max="30" value="8"><span class="val">8%</span></div>
+          <span class="hint">Above 15% needs regional approval</span>
+        </div>
+        <div class="field" style="margin-top:var(--spacing-16)">
+          <label>Stepped — 0 / 25 / 50 / 75 / 100</label>
+          <div class="sld-wrap"><input class="sld" type="range" min="0" max="100" step="25" value="50"><span class="val">50</span></div>
+        </div>
+      </div>
+      <template class="react">&lt;Slider label="Win probability" min={0} max={100} value={p}
+  onChange={setP} showValue suffix="%" /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Range (two knobs)">
+      <div class="vh"><span class="form">B</span>Range (two knobs)</div>
+      <div class="preview">
+        <div class="field">
+          <label>Deal size</label>
+          <div class="prog-label"><span>₹ 2 L</span><span>₹ 25 L</span></div>
+          <div class="rng-track">
+            <div class="fill" style="inset-inline-start:12%;width:52%"></div>
+            <div class="knob" style="inset-inline-start:12%"></div>
+            <div class="knob" style="inset-inline-start:64%"></div>
+          </div>
+          <div class="row" style="justify-content:space-between;margin-top:.5rem">
+            <span class="hint">Min</span><span class="hint">Max</span>
+          </div>
+          <div class="row" style="gap:.5rem">
+            <input class="inp inp-sm" value="₹ 2,00,000" style="max-width:120px">
+            <input class="inp inp-sm" value="₹ 25,00,000" style="max-width:120px">
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;RangeSlider label="Deal size" min={0} max={4000000}
+  value={[min,max]} onChange={setRange} /&gt;</template>
+    </article>
+  </div>
+</section>

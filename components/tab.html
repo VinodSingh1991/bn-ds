@@ -1,0 +1,55 @@
+<!-- BusinessNext DS component: tab (Tabs) — group shell.
+     React: Tab  ·  skill: use-tab
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="tab" data-ds-component="Tabs" data-ds-react="Tab" data-ds-skill="use-tab">
+  <header><h2>Tabs</h2><span class="tag">.tabs · .tabs-btn</span><span class="tag react">Tab</span><span class="tag skill">use-tab</span></header>
+  <p class="note">Form A (underline) is for switching the main content of a page. Form B (button/pill) is for filtering a data set in place — never mix the two meanings on one screen.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Underline — page sections">
+      <div class="vh"><span class="form">A</span>Underline — page sections</div>
+      <div class="preview">
+        <div class="tabs">
+          <span class="trg active">Summary</span>
+          <span class="trg">Activities <span class="cnt">18</span></span>
+          <span class="trg">Opportunities <span class="cnt">7</span></span>
+          <span class="trg">Tickets</span>
+          <span class="trg">Documents</span>
+          <span class="trg disabled">Audit</span>
+        </div>
+        <div style="padding:var(--spacing-16) 0;font-size:var(--font-12);color:var(--text-secondary)">Panel content for the active tab.</div>
+        <div class="lbl">On dark chrome</div>
+        <div class="tabs-dark">
+          <span class="trg active">Designer</span><span class="trg">Preview</span><span class="trg">Settings</span>
+        </div>
+      </div>
+      <template class="react">&lt;Tab defaultActiveKey="summary" variant="line" items={[
+  {key:'summary', label:'Summary', children:&lt;Summary /&gt;},
+  {key:'activities', label:'Activities', count:18},
+]} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Pill / button — in-place filter">
+      <div class="vh"><span class="form">B</span>Pill / button — in-place filter</div>
+      <div class="preview">
+        <div class="tabs-btn">
+          <span class="trg active">All <span class="cnt">248</span></span>
+          <span class="trg">Open</span>
+          <span class="trg">Won</span>
+          <span class="trg">Lost</span>
+        </div>
+        <div class="lbl">Oval</div>
+        <div class="tabs-btn">
+          <span class="trg oval active"><i class="ri-list-check-2"></i> My records</span>
+          <span class="trg oval">Team</span>
+          <span class="trg oval">Region</span>
+        </div>
+        <div class="lbl">Segmented control</div>
+        <div class="btn-group seg">
+          <button class="btn on">Table</button><button class="btn">Kanban</button><button class="btn">Calendar</button>
+        </div>
+      </div>
+      <template class="react">&lt;Tab variant="button" shape="oval" activeKey={filter}
+  onChange={setFilter} items={filters} /&gt;</template>
+    </article>
+  </div>
+</section>

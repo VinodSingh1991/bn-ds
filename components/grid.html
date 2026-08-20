@@ -1,0 +1,65 @@
+<!-- BusinessNext DS component: grid (Data grid views) — group data.
+     React: Grid  ·  skill: use-grid
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="grid" data-ds-component="Data grid views" data-ds-react="Grid" data-ds-skill="use-grid">
+  <header><h2>Data grid views</h2><span class="tag react">Grid</span><span class="tag skill">use-grid</span></header>
+  <p class="note">The same record set in the two alternate views a list page offers beside the table: card list and kanban board.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Card list">
+      <div class="vh"><span class="form">A</span>Card list</div>
+      <div class="preview canvas">
+        <div class="col">
+          <div class="rec-card">
+            <span class="avatar lg brand">AC</span>
+            <div class="body">
+              <div class="nm">Working capital renewal</div>
+              <div class="sub">Acme Corporation · ₹ 12,40,000</div>
+              <div class="foot"><span><i class="ri-user-line"></i> V. Singh</span><span><i class="ri-calendar-line"></i> 28 Aug</span><span class="badge soft-warning">Negotiation</span></div>
+            </div>
+            <button class="btn btn-sm btn-text btn-circle"><i class="ri-more-2-fill"></i></button>
+          </div>
+          <div class="rec-card">
+            <span class="avatar lg" style="background:var(--info)">GL</span>
+            <div class="body">
+              <div class="nm">Trade finance line</div>
+              <div class="sub">Globex Ltd · ₹ 8,10,000</div>
+              <div class="foot"><span><i class="ri-user-line"></i> A. Rao</span><span><i class="ri-calendar-line"></i> 04 Sep</span><span class="badge soft-info">Proposal</span></div>
+            </div>
+            <button class="btn btn-sm btn-text btn-circle"><i class="ri-more-2-fill"></i></button>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Grid view="card" dataSource={rows}
+  renderCard={r =&gt; &lt;RecordCard record={r} /&gt;} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Kanban board">
+      <div class="vh"><span class="form">B</span>Kanban board</div>
+      <div class="preview canvas">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--spacing-8)">
+          <div>
+            <div class="row" style="justify-content:space-between;padding:0 .25rem .35rem;font-size:var(--font-10);text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary)"><span>Qualified</span><span class="badge count outline">3</span></div>
+            <div class="col" style="gap:.4rem">
+              <div class="acid-card flat"><div class="acid-card-body" style="padding:.6rem"><b style="color:var(--text-primary);font-size:var(--font-12)">Forex hedging</b><div>Hooli India</div><div class="row" style="justify-content:space-between;margin-top:.35rem"><span class="avatar xs">SK</span><span>₹ 4.75 L</span></div></div></div>
+              <div class="acid-card flat"><div class="acid-card-body" style="padding:.6rem"><b style="color:var(--text-primary);font-size:var(--font-12)">Merchant POS</b><div>Soylent Corp</div><div class="row" style="justify-content:space-between;margin-top:.35rem"><span class="avatar xs">VS</span><span>₹ 1.90 L</span></div></div></div>
+            </div>
+          </div>
+          <div>
+            <div class="row" style="justify-content:space-between;padding:0 .25rem .35rem;font-size:var(--font-10);text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary)"><span>Proposal</span><span class="badge count outline">2</span></div>
+            <div class="col" style="gap:.4rem">
+              <div class="acid-card flat"><div class="acid-card-body" style="padding:.6rem"><b style="color:var(--text-primary);font-size:var(--font-12)">Trade finance line</b><div>Globex Ltd</div><div class="row" style="justify-content:space-between;margin-top:.35rem"><span class="avatar xs">AR</span><span>₹ 8.10 L</span></div></div></div>
+            </div>
+          </div>
+          <div>
+            <div class="row" style="justify-content:space-between;padding:0 .25rem .35rem;font-size:var(--font-10);text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary)"><span>Negotiation</span><span class="badge count">1</span></div>
+            <div class="col" style="gap:.4rem">
+              <div class="acid-card flat" style="border-inline-start:3px solid var(--theme-brand)"><div class="acid-card-body" style="padding:.6rem"><b style="color:var(--text-primary);font-size:var(--font-12)">Working capital renewal</b><div>Acme Corporation</div><div class="row" style="justify-content:space-between;margin-top:.35rem"><span class="avatar xs">VS</span><span>₹ 12.40 L</span></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Grid view="kanban" groupBy="stage" columns={stages}
+  dataSource={rows} onCardDrop={move} /&gt;</template>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,48 @@
+<!-- BusinessNext DS component: calendar (Calendar) — group data.
+     React: Calendar  ·  skill: use-calendar
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="calendar" data-ds-component="Calendar" data-ds-react="Calendar" data-ds-skill="use-calendar">
+  <header><h2>Calendar</h2><span class="tag">.cal-week</span><span class="tag react">Calendar</span><span class="tag skill">use-calendar</span></header>
+  <p class="note">Form A is the month grid with event dots for a dense overview. Form B is the week/agenda grid where events carry a coloured leading edge by type.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Month with event dots">
+      <div class="vh"><span class="form">A</span>Month with event dots</div>
+      <div class="preview">
+        <div class="cal" style="width:100%;max-width:340px">
+          <div class="hd"><i class="ri-arrow-left-s-line"></i><b>August 2026</b><i class="ri-arrow-right-s-line"></i></div>
+          <div class="grid">
+            <span class="dow">M</span><span class="dow">T</span><span class="dow">W</span><span class="dow">T</span><span class="dow">F</span><span class="dow">S</span><span class="dow">S</span>
+            <span class="d mut">27</span><span class="d mut">28</span><span class="d mut">29</span><span class="d mut">30</span><span class="d mut">31</span><span class="d">1</span><span class="d">2</span>
+            <span class="d">3</span><span class="d">4</span><span class="d">5</span><span class="d">6</span><span class="d">7</span><span class="d">8</span><span class="d">9</span>
+            <span class="d">10</span><span class="d">11</span><span class="d">12</span><span class="d">13</span><span class="d">14</span><span class="d">15</span><span class="d">16</span>
+            <span class="d">17</span><span class="d">18</span><span class="d">19</span><span class="d today">20</span><span class="d">21</span><span class="d">22</span><span class="d">23</span>
+            <span class="d">24</span><span class="d">25</span><span class="d">26</span><span class="d">27</span><span class="d on">28</span><span class="d">29</span><span class="d">30</span>
+          </div>
+          <div class="ft" style="justify-content:flex-start;gap:var(--spacing-12);font-size:var(--font-10);color:var(--text-secondary)">
+            <span class="dot-badge"><i style="background:var(--theme-brand)"></i>Meetings</span>
+            <span class="dot-badge"><i style="background:var(--warning)"></i>Follow-ups</span>
+            <span class="dot-badge"><i style="background:var(--success)"></i>Closures</span>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Calendar mode="month" value={date} events={events}
+  onSelect={setDate} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Week agenda">
+      <div class="vh"><span class="form">B</span>Week agenda</div>
+      <div class="preview">
+        <div class="cal-week">
+          <div class="hd"><div></div><div>Mon 17</div><div>Tue 18</div><div>Wed 19</div><div>Thu 20</div><div>Fri 21</div></div>
+          <div class="bdy">
+            <div>09:00</div><div></div><div><span class="ev">Acme — review</span></div><div></div><div></div><div></div>
+            <div>10:00</div><div><span class="ev warm">Follow-up: Hooli</span></div><div></div><div></div><div><span class="ev">Rate desk sync</span></div><div></div>
+            <div>11:00</div><div></div><div></div><div><span class="ev">Globex proposal</span></div><div></div><div><span class="ev warm">Credit review</span></div>
+            <div>12:00</div><div></div><div></div><div></div><div></div><div></div>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Calendar mode="week" events={events} onEventClick={open} /&gt;</template>
+    </article>
+  </div>
+</section>

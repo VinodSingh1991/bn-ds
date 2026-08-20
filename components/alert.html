@@ -1,0 +1,42 @@
+<!-- BusinessNext DS component: alert (Alert) — group feedback.
+     React: Alert  ·  skill: use-alert
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="alert" data-ds-component="Alert" data-ds-react="Alert" data-ds-skill="use-alert">
+  <header><h2>Alert</h2><span class="tag">.alert</span><span class="tag react">Alert</span><span class="tag skill">use-alert</span></header>
+  <p class="note">Soft alerts sit inside content; filled alerts are for page-level banners you cannot miss. Always pair the colour with an icon and text — colour alone fails colour-blind users.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Soft, inline">
+      <div class="vh"><span class="form">A</span>Soft, inline</div>
+      <div class="preview">
+        <div class="col">
+          <div class="alert success"><i class="ri-checkbox-circle-line"></i><div class="bd"><b>Opportunity saved</b>Version 3 is now the active proposal.</div><i class="ri-close-line x"></i></div>
+          <div class="alert info"><i class="ri-information-line"></i><div class="bd"><b>Rate desk review pending</b>Pricing is provisional until the desk confirms.</div><i class="ri-close-line x"></i></div>
+          <div class="alert warning"><i class="ri-alert-line"></i><div class="bd"><b>SLA breaches in 2 hours</b>Reassign or escalate to keep the commitment.</div><i class="ri-close-line x"></i></div>
+          <div class="alert error"><i class="ri-error-warning-line"></i><div class="bd"><b>Could not submit for approval</b>Owner and close date are required.</div><i class="ri-close-line x"></i></div>
+          <div class="alert info" style="align-items:center"><i class="ri-lightbulb-line"></i><div class="bd">Compact single-line alert without a title.</div></div>
+        </div>
+      </div>
+      <template class="react">&lt;Alert tone="success" title="Opportunity saved" closable&gt;
+  Version 3 is now the active proposal.
+&lt;/Alert&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Filled banner &amp; bar">
+      <div class="vh"><span class="form">B</span>Filled banner &amp; bar</div>
+      <div class="preview">
+        <div class="col">
+          <div class="alert fill error"><i class="ri-cloud-off-line"></i><div class="bd"><b>Connection lost</b>Changes are queued locally and will sync when you reconnect.</div><i class="ri-close-line x"></i></div>
+          <div class="alert fill warning"><i class="ri-tools-line"></i><div class="bd"><b>Scheduled maintenance tonight, 23:00–01:00 IST</b>Saving will be unavailable for about 20 minutes.</div></div>
+          <div class="alert fill success" style="align-items:center"><i class="ri-check-double-line"></i><div class="bd">All 248 records imported successfully.</div></div>
+        </div>
+        <div class="lbl">Left-bar variant — for in-form guidance</div>
+        <div class="col">
+          <div class="alert bar warning" style="background:var(--warning-bg);border-inline-start-color:var(--warning)"><i class="ri-alert-line"></i><div class="bd">Discounts above 15% route to regional approval and add 2 days.</div></div>
+          <div class="alert bar info" style="background:var(--info-bg);border-inline-start-color:var(--info)"><i class="ri-information-line"></i><div class="bd">Fields marked with an asterisk are required to submit.</div></div>
+        </div>
+      </div>
+      <template class="react">&lt;Alert variant="filled" tone="error" title="Connection lost" closable /&gt;
+&lt;Alert variant="bar" tone="warning"&gt;Discounts above 15% route to approval.&lt;/Alert&gt;</template>
+    </article>
+  </div>
+</section>

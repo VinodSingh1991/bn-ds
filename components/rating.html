@@ -1,0 +1,41 @@
+<!-- BusinessNext DS component: rating (Rating) — group forms.
+     React: Rating  ·  skill: use-rating
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="rating" data-ds-component="Rating" data-ds-react="Rating" data-ds-skill="use-rating">
+  <header><h2>Rating</h2><span class="tag">.rating</span><span class="tag react">Rating</span><span class="tag skill">use-rating</span></header>
+  <p class="note">Read-only ratings always show the numeric value beside the stars; interactive ratings do not until a value is picked.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Interactive">
+      <div class="vh"><span class="form">A</span>Interactive</div>
+      <div class="preview">
+        <div class="field">
+          <label>How was this interaction?</label>
+          <div class="rating"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-line off"></i></div>
+          <span class="hint">Tap a star to rate</span>
+        </div>
+        <div class="lbl">Empty</div>
+        <div class="rating"><i class="ri-star-line off"></i><i class="ri-star-line off"></i><i class="ri-star-line off"></i><i class="ri-star-line off"></i><i class="ri-star-line off"></i></div>
+      </div>
+      <template class="react">&lt;Rating value={score} onChange={setScore} max={5} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Read-only with distribution">
+      <div class="vh"><span class="form">B</span>Read-only with distribution</div>
+      <div class="preview">
+        <div class="row" style="gap:.6rem;align-items:baseline">
+          <span style="font-size:var(--font-24);font-weight:500">4.5</span>
+          <span class="rating sm"><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-fill"></i><i class="ri-star-half-fill"></i></span>
+          <span class="hint">1,204 responses</span>
+        </div>
+        <div class="col" style="gap:.3rem;margin-top:var(--spacing-12)">
+          <div class="row" style="gap:.5rem"><span class="hint" style="min-width:1.5rem">5★</span><span class="prog" style="flex:1"><i style="width:68%"></i></span><span class="hint">68%</span></div>
+          <div class="row" style="gap:.5rem"><span class="hint" style="min-width:1.5rem">4★</span><span class="prog" style="flex:1"><i style="width:21%"></i></span><span class="hint">21%</span></div>
+          <div class="row" style="gap:.5rem"><span class="hint" style="min-width:1.5rem">3★</span><span class="prog" style="flex:1"><i class="warning" style="width:7%"></i></span><span class="hint">7%</span></div>
+          <div class="row" style="gap:.5rem"><span class="hint" style="min-width:1.5rem">2★</span><span class="prog" style="flex:1"><i class="error" style="width:3%"></i></span><span class="hint">3%</span></div>
+          <div class="row" style="gap:.5rem"><span class="hint" style="min-width:1.5rem">1★</span><span class="prog" style="flex:1"><i class="error" style="width:1%"></i></span><span class="hint">1%</span></div>
+        </div>
+      </div>
+      <template class="react">&lt;Rating value={4.5} readOnly allowHalf /&gt;</template>
+    </article>
+  </div>
+</section>

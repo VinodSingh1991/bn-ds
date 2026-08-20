@@ -1,0 +1,35 @@
+<!-- BusinessNext DS component: textarea (Textarea) — group forms.
+     React: Textarea  ·  skill: use-textarea
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="textarea" data-ds-component="Textarea" data-ds-react="Textarea" data-ds-skill="use-textarea">
+  <header><h2>Textarea</h2><span class="tag">textarea.inp</span><span class="tag react">Textarea</span><span class="tag skill">use-textarea</span></header>
+  <p class="note">Default 100px, vertical resize only. Show a counter whenever there is a hard limit.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Plain">
+      <div class="vh"><span class="form">A</span>Plain</div>
+      <div class="preview">
+        <div class="field"><label>Notes</label><textarea class="inp" placeholder="Add context for the next owner…"></textarea></div>
+        <div class="field" style="margin-top:var(--spacing-12)"><label>Compact — 64px</label><textarea class="inp sm" placeholder="Short remark"></textarea></div>
+      </div>
+      <template class="react">&lt;Textarea label="Notes" placeholder="Add context…" rows={4} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Counted &amp; error">
+      <div class="vh"><span class="form">B</span>Counted &amp; error</div>
+      <div class="preview">
+        <div class="field">
+          <label>Closure summary <span class="req">*</span></label>
+          <textarea class="inp">Customer accepted the revised commercial terms after the second review call.</textarea>
+          <div class="row" style="justify-content:space-between"><span class="hint">Visible to the customer</span><span class="hint">78 / 500</span></div>
+        </div>
+        <div class="field" style="margin-top:var(--spacing-12)">
+          <label>Rejection reason <span class="req">*</span></label>
+          <textarea class="inp err sm" placeholder="Required when status is Rejected"></textarea>
+          <span class="err-msg"><i class="ri-error-warning-line"></i> A reason is required to reject</span>
+        </div>
+      </div>
+      <template class="react">&lt;Textarea label="Closure summary" required maxLength={500} showCount /&gt;
+&lt;Textarea label="Rejection reason" required error="A reason is required to reject" /&gt;</template>
+    </article>
+  </div>
+</section>

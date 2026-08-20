@@ -1,0 +1,57 @@
+<!-- BusinessNext DS component: input (Input) — group forms.
+     React: Input  ·  skill: use-input
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="input" data-ds-component="Input" data-ds-react="Input" data-ds-skill="use-input">
+  <header><h2>Input</h2><span class="tag">.inp · .inp-grp</span><span class="tag react">Input</span><span class="tag skill">use-input</span></header>
+  <p class="note">Heights 1.875 / 2.125 / 2.375 rem. The error message sits under the field and is always text — colour alone never carries the meaning.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Sizes &amp; states">
+      <div class="vh"><span class="form">A</span>Sizes &amp; states</div>
+      <div class="preview">
+        <div class="row" style="align-items:flex-start">
+          <div class="field"><label>Small — 1.875rem</label><input class="inp inp-sm" placeholder="Compact grids"></div>
+          <div class="field"><label>Medium — 2.125rem <span class="req">*</span></label><input class="inp" placeholder="Default"></div>
+        </div>
+        <div class="row" style="align-items:flex-start;margin-top:var(--spacing-12)">
+          <div class="field"><label>Large — 2.375rem</label><input class="inp inp-lg" placeholder="Forms &amp; wizards"></div>
+          <div class="field"><label>Filled &amp; valid</label><input class="inp ok" value="vinod.singh@businessnext.com"></div>
+        </div>
+        <div class="row" style="align-items:flex-start;margin-top:var(--spacing-12)">
+          <div class="field"><label>Error</label><input class="inp err" value="not-an-email"><span class="err-msg"><i class="ri-error-warning-line"></i> Enter a valid email address</span></div>
+          <div class="field"><label>Disabled</label><input class="inp" value="System generated" disabled><span class="hint">Set automatically on save</span></div>
+        </div>
+        <div class="row" style="align-items:flex-start;margin-top:var(--spacing-12)">
+          <div class="field"><label>Read only</label><input class="inp" value="SR-9921" readonly></div>
+          <div class="field"><label>With hint</label><input class="inp" placeholder="+91"><span class="hint">10 digits, no spaces</span></div>
+        </div>
+      </div>
+      <template class="react">&lt;Input label="Account name" required placeholder="Default" /&gt;
+&lt;Input label="Email" value={email} error="Enter a valid email address" /&gt;
+&lt;Input label="Reference" size="small" disabled value="SR-9921" /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Affixes &amp; floating label">
+      <div class="vh"><span class="form">B</span>Affixes &amp; floating label</div>
+      <div class="preview">
+        <div class="lbl">Prefix / suffix</div>
+        <div class="col">
+          <div class="inp-grp"><span class="pre">₹</span><input class="inp" placeholder="0.00"><span class="post">INR</span></div>
+          <div class="inp-grp"><span class="pre plain"><i class="ri-search-line"></i></span><input class="inp" placeholder="Search accounts"></div>
+          <div class="inp-grp"><input class="inp" placeholder="Enter coupon code"><span class="post btn-in">Apply</span></div>
+          <div class="inp-grp"><span class="pre plain"><i class="ri-lock-line"></i></span><input class="inp" type="password" value="secretvalue"><span class="post plain"><i class="ri-eye-off-line"></i></span></div>
+          <div class="inp-grp err"><span class="pre plain"><i class="ri-percent-line"></i></span><input class="inp" value="120"><span class="post plain" style="color:var(--error)"><i class="ri-error-warning-line"></i></span></div>
+          <span class="err-msg"><i class="ri-error-warning-line"></i> Discount cannot exceed 100%</span>
+        </div>
+        <div class="lbl">Floating label</div>
+        <div class="row">
+          <div class="float-field"><input class="inp" id="ff1" placeholder=" "><label for="ff1">Account name</label></div>
+          <div class="float-field"><input class="inp" id="ff2" placeholder=" " value="Acme Corporation"><label for="ff2">Legal entity</label></div>
+        </div>
+      </div>
+      <template class="react">&lt;Input prefix="₹" suffix="INR" placeholder="0.00" /&gt;
+&lt;Input startIcon="search-line" placeholder="Search accounts" /&gt;
+&lt;Input type="password" suffix={&lt;Icon name="eye-off-line" /&gt;} /&gt;
+&lt;Input variant="floating" label="Account name" /&gt;</template>
+    </article>
+  </div>
+</section>

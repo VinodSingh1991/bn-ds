@@ -1,0 +1,69 @@
+<!-- BusinessNext DS component: side-nav (Side navigation) — group shell.
+     React: Box / Div  ·  skill: use-box
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="side-nav" data-ds-component="Side navigation" data-ds-react="Box / Div" data-ds-skill="use-box">
+  <header><h2>Side navigation</h2><span class="tag">.side-nav · .side-rail</span></header>
+  <p class="note">Two registered forms of the same navigation. Form A is the 224px labelled nav with grouping, submenus, counts and a pinned footer. Form B is the 64px icon rail used when the workspace needs the width; the active item carries an inset brand marker in both.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Expanded — 224px labelled">
+      <div class="vh"><span class="form">A</span>Expanded — 224px labelled</div>
+      <div class="preview flush">
+        <div class="side-nav" style="height:420px">
+          <div class="nav-search"><i class="ri-search-line"></i> Find a module</div>
+          <div class="grp">Workspace</div>
+          <div class="item active"><i class="ri-dashboard-line"></i> Dashboard</div>
+          <div class="item"><i class="ri-inbox-line"></i> My Inbox <span class="count">12</span></div>
+          <div class="item"><i class="ri-calendar-check-line"></i> Activities</div>
+          <div class="grp">Sales</div>
+          <div class="item open"><i class="ri-briefcase-line"></i> Opportunities <i class="ri-arrow-right-s-line caret"></i></div>
+          <div class="sub">
+            <div class="item active">Open pipeline</div>
+            <div class="item">Won this quarter</div>
+            <div class="item">Stalled &gt; 30 days</div>
+          </div>
+          <div class="item"><i class="ri-user-star-line"></i> Leads <i class="ri-arrow-right-s-line caret"></i></div>
+          <div class="item"><i class="ri-building-2-line"></i> Accounts <i class="ri-arrow-right-s-line caret"></i></div>
+          <div class="grp">Service</div>
+          <div class="item"><i class="ri-customer-service-2-line"></i> Tickets <span class="count">4</span></div>
+          <div class="foot">
+            <div class="item"><i class="ri-settings-3-line"></i> Settings</div>
+            <div class="item"><i class="ri-logout-box-r-line"></i> Sign out</div>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Div className="side-nav"&gt;
+  &lt;Div className="grp"&gt;Workspace&lt;/Div&gt;
+  &lt;Div className="item active"&gt;&lt;Icon name="dashboard-line" /&gt; Dashboard&lt;/Div&gt;
+  &lt;Div className="item"&gt;&lt;Icon name="inbox-line" /&gt; My Inbox
+    &lt;Badge className="count"&gt;12&lt;/Badge&gt;&lt;/Div&gt;
+&lt;/Div&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Collapsed — 64px icon rail">
+      <div class="vh"><span class="form">B</span>Collapsed — 64px icon rail</div>
+      <div class="preview flush" style="display:flex">
+        <div class="side-rail" style="height:420px">
+          <span class="item active"><i class="ri-dashboard-line"></i></span>
+          <span class="item"><i class="ri-inbox-line"></i></span>
+          <span class="item"><i class="ri-briefcase-line"></i></span>
+          <span class="item"><i class="ri-user-star-line"></i></span>
+          <span class="item"><i class="ri-building-2-line"></i></span>
+          <span class="item"><i class="ri-customer-service-2-line"></i></span>
+          <span class="item"><i class="ri-bar-chart-box-line"></i></span>
+          <span class="item"><i class="ri-flag-line"></i></span>
+          <span class="item" style="margin-top:auto"><i class="ri-settings-3-line"></i></span>
+        </div>
+        <div style="flex:1;padding:var(--spacing-16);font-size:var(--font-12);color:var(--text-secondary)">
+          The rail keeps the same order and active marker as the expanded nav; only the label is dropped.
+          Pair it with a tooltip on hover so the label is still reachable.
+          <div class="tooltip up" style="margin-top:var(--spacing-12)">Opportunities</div>
+        </div>
+      </div>
+      <template class="react">&lt;Div className="side-rail"&gt;
+  &lt;Tooltip title="Dashboard" placement="right"&gt;
+    &lt;Div className="item active"&gt;&lt;Icon name="dashboard-line" /&gt;&lt;/Div&gt;
+  &lt;/Tooltip&gt;
+&lt;/Div&gt;</template>
+    </article>
+  </div>
+</section>

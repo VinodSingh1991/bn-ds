@@ -1,0 +1,51 @@
+<!-- BusinessNext DS component: accordion (Accordion) — group layout.
+     React: Accordian  ·  skill: use-accordion
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="accordion" data-ds-component="Accordion" data-ds-react="Accordian" data-ds-skill="use-accordion">
+  <header><h2>Accordion</h2><span class="tag">.acc</span><span class="tag react">Accordian</span><span class="tag skill">use-accordion</span></header>
+  <p class="note">Form A is the bordered accordion used to section a long form. Form B is the borderless variant for filter panels and nested settings.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Bordered — form sections">
+      <div class="vh"><span class="form">A</span>Bordered — form sections</div>
+      <div class="preview">
+        <div class="acc">
+          <div class="row-h open"><i class="ri-information-line"></i> Basic details <i class="ri-arrow-down-s-line caret"></i></div>
+          <div class="row-b">
+            <div class="row">
+              <div class="field"><label>Account name <span class="req">*</span></label><input class="inp" value="Acme Corporation"></div>
+              <div class="field"><label>Industry</label><div class="select-face">Manufacturing <i class="ri-arrow-down-s-line caret"></i></div></div>
+            </div>
+          </div>
+          <div class="row-h"><i class="ri-map-pin-line"></i> Address <i class="ri-arrow-down-s-line caret"></i></div>
+          <div class="row-h"><i class="ri-bank-card-line"></i> Billing &amp; tax <i class="ri-arrow-down-s-line caret"></i></div>
+          <div class="row-h"><i class="ri-shield-user-line"></i> Access &amp; ownership <i class="ri-arrow-down-s-line caret"></i></div>
+        </div>
+      </div>
+      <template class="react">&lt;Accordian defaultOpenKeys={['basic']} items={[
+  {key:'basic', title:'Basic details', icon:'information-line', children:&lt;BasicForm /&gt;},
+  {key:'address', title:'Address', icon:'map-pin-line', children:&lt;AddressForm /&gt;},
+]} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Plain — filter panel">
+      <div class="vh"><span class="form">B</span>Plain — filter panel</div>
+      <div class="preview">
+        <div class="acc plain">
+          <div class="row-h open">Stage <i class="ri-arrow-down-s-line caret"></i></div>
+          <div class="row-b">
+            <div class="col" style="gap:.35rem">
+              <label class="chk"><input type="checkbox" checked> Qualified <span style="color:var(--mid-gray)">(42)</span></label>
+              <label class="chk"><input type="checkbox" checked> Proposal <span style="color:var(--mid-gray)">(28)</span></label>
+              <label class="chk"><input type="checkbox"> Negotiation <span style="color:var(--mid-gray)">(11)</span></label>
+              <label class="chk"><input type="checkbox"> Closed <span style="color:var(--mid-gray)">(167)</span></label>
+            </div>
+          </div>
+          <div class="row-h">Owner <i class="ri-arrow-down-s-line caret"></i></div>
+          <div class="row-h">Close date <i class="ri-arrow-down-s-line caret"></i></div>
+          <div class="row-h">Deal size <i class="ri-arrow-down-s-line caret"></i></div>
+        </div>
+      </div>
+      <template class="react">&lt;Accordian variant="plain" items={filterGroups} /&gt;</template>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,65 @@
+<!-- BusinessNext DS component: avtar (Avatar) — group data.
+     React: Avtar  ·  skill: use-avatar
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="avtar" data-ds-component="Avatar" data-ds-react="Avtar" data-ds-skill="use-avatar">
+  <header><h2>Avatar</h2><span class="tag">.avatar</span><span class="tag react">Avtar</span><span class="tag skill">use-avatar</span></header>
+  <p class="note">Initials are the fallback and the norm — two letters, never three. Square avatars mean an organisation; circles mean a person.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Sizes &amp; shapes">
+      <div class="vh"><span class="form">A</span>Sizes &amp; shapes</div>
+      <div class="preview">
+        <div class="lbl">Circle — people</div>
+        <div class="row" style="align-items:flex-end">
+          <span class="avatar xs">VS</span>
+          <span class="avatar sm">VS</span>
+          <span class="avatar">VS</span>
+          <span class="avatar lg brand">VS</span>
+          <span class="avatar xl brand">VS</span>
+        </div>
+        <div class="lbl">Square — organisations</div>
+        <div class="row" style="align-items:flex-end">
+          <span class="avatar sq sm" style="background:var(--info)">AC</span>
+          <span class="avatar sq" style="background:var(--purple)">GL</span>
+          <span class="avatar sq lg" style="background:var(--dark-green)">IS</span>
+        </div>
+        <div class="lbl">Icon &amp; empty</div>
+        <div class="row">
+          <span class="avatar" style="background:var(--brand-secondary-400)"><i class="ri-user-line"></i></span>
+          <span class="avatar lime"><i class="ri-robot-2-line"></i></span>
+          <span class="avatar" style="background:var(--light-gray);color:var(--mid-gray)"><i class="ri-user-add-line"></i></span>
+        </div>
+      </div>
+      <template class="react">&lt;Avtar size="lg" variant="brand"&gt;VS&lt;/Avtar&gt;
+&lt;Avtar shape="square" bg="info"&gt;AC&lt;/Avtar&gt;
+&lt;Avtar icon="user-line" /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Groups &amp; identity rows">
+      <div class="vh"><span class="form">B</span>Groups &amp; identity rows</div>
+      <div class="preview">
+        <div class="lbl">Stacked group</div>
+        <div class="row">
+          <span class="avatar-grp">
+            <span class="avatar sm brand">VS</span>
+            <span class="avatar sm" style="background:var(--info)">AR</span>
+            <span class="avatar sm" style="background:var(--purple)">RM</span>
+            <span class="avatar sm" style="background:var(--light-silver);color:var(--text-primary)">+5</span>
+          </span>
+          <span class="hint">8 people on this deal</span>
+        </div>
+        <div class="lbl">Identity row</div>
+        <div class="col" style="gap:.5rem">
+          <div class="row" style="gap:.6rem">
+            <span class="presence"><span class="avatar">AR</span></span>
+            <span><b style="font-weight:500">A. Rao</b><br><span class="hint">Relationship manager · West</span></span>
+          </div>
+          <div class="row" style="gap:.6rem">
+            <span class="presence away"><span class="avatar" style="background:var(--purple)">RM</span></span>
+            <span><b style="font-weight:500">R. Mehta</b><br><span class="hint">Credit analyst · away until 15:00</span></span>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Avtar.Group max={3} size="sm" items={team} /&gt;</template>
+    </article>
+  </div>
+</section>

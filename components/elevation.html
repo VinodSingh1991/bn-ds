@@ -1,0 +1,41 @@
+<!-- BusinessNext DS component: elevation (Layer order) — group foundations.
+     React: zIndex  ·  skill: use-design-tokens
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="elevation" data-ds-component="Layer order" data-ds-react="zIndex" data-ds-skill="use-design-tokens">
+  <header><h2>Layer order</h2><span class="tag react">zIndex</span><span class="tag skill">use-design-tokens</span></header>
+  <p class="note">Stacking is fixed by token, never by an ad-hoc number. If two layers collide, one of them is using the wrong token.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Z-index ladder">
+      <div class="vh"><span class="form">A</span>Z-index ladder</div>
+      <div class="preview">
+        <div class="col" style="gap:.3rem;font-size:var(--font-12)">
+          <div class="row" style="justify-content:space-between"><span>--z-tooltip</span><code>1070</code></div>
+          <div class="row" style="justify-content:space-between"><span>--z-popover</span><code>1060</code></div>
+          <div class="row" style="justify-content:space-between"><span>--z-modal</span><code>1050</code></div>
+          <div class="row" style="justify-content:space-between"><span>--z-modal-backdrop</span><code>1040</code></div>
+          <div class="row" style="justify-content:space-between"><span>--z-fixed</span><code>1030</code></div>
+          <div class="row" style="justify-content:space-between"><span>--z-sticky</span><code>1020</code></div>
+          <div class="row" style="justify-content:space-between"><span>--z-dropdown</span><code>1000</code></div>
+        </div>
+      </div>
+      <template class="react">&lt;Box position="fixed" zIndex="zModal" /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Surface hierarchy">
+      <div class="vh"><span class="form">B</span>Surface hierarchy</div>
+      <div class="preview canvas">
+        <div style="padding:var(--spacing-12);font-size:var(--font-10);color:var(--text-secondary)">--app-body-bg — the page ground</div>
+        <div style="background:var(--white);border-radius:var(--radius-card);padding:var(--spacing-16)">
+          <div style="font-size:var(--font-10);color:var(--text-secondary);margin-bottom:var(--spacing-8)">--white sheet on --radius-card</div>
+          <div style="background:var(--white);border:1px solid var(--card-border);border-radius:var(--radius-lg);padding:var(--spacing-12);font-size:var(--font-10);color:var(--text-secondary)">
+            bordered panel — --card-border
+            <div style="margin-top:var(--spacing-8);background:var(--off-white);border-radius:var(--radius);padding:var(--spacing-8)">recessed well — --off-white</div>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Box bg="appBodyBg" p={16}&gt;
+  &lt;Card&gt;&lt;Box bg="offWhite" p={8} /&gt;&lt;/Card&gt;
+&lt;/Box&gt;</template>
+    </article>
+  </div>
+</section>

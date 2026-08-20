@@ -1,0 +1,70 @@
+<!-- BusinessNext DS component: button (Button) — group forms.
+     React: Button  ·  skill: use-button
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="button" data-ds-component="Button" data-ds-react="Button" data-ds-skill="use-button">
+  <header><h2>Button</h2><span class="tag">.btn</span><span class="tag react">Button</span><span class="tag skill">use-button</span></header>
+  <p class="note">One brand button per view — the single most important action. Heights are 32 / 36 / 40. Radius is <code>--radius-lg</code> square or <code>--radius-pill</code> oval; pick one shape per screen and stay with it.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Intent variants">
+      <div class="vh"><span class="form">A</span>Intent variants</div>
+      <div class="preview">
+        <div class="lbl">Primary path</div>
+        <div class="row">
+          <button class="btn btn-brand">Brand</button>
+          <button class="btn btn-secondary">Secondary</button>
+          <button class="btn btn-dark">Dark</button>
+          <button class="btn btn-lime">Lime</button>
+          <button class="btn btn-outline">Outline</button>
+        </div>
+        <div class="lbl">Low emphasis</div>
+        <div class="row">
+          <button class="btn btn-text">Text</button>
+          <button class="btn btn-link">Link action</button>
+          <button class="btn" disabled>Disabled</button>
+        </div>
+        <div class="lbl">Semantic</div>
+        <div class="row">
+          <button class="btn btn-success"><i class="ri-check-line"></i> Approve</button>
+          <button class="btn btn-warning"><i class="ri-alert-line"></i> Hold</button>
+          <button class="btn btn-error"><i class="ri-delete-bin-line"></i> Delete</button>
+          <button class="btn btn-info"><i class="ri-information-line"></i> Details</button>
+        </div>
+      </div>
+      <template class="react">&lt;Button variant="brand"&gt;Save&lt;/Button&gt;
+&lt;Button variant="secondary"&gt;Cancel&lt;/Button&gt;
+&lt;Button variant="text" startIcon="delete-bin-line"&gt;Delete&lt;/Button&gt;
+&lt;Button variant="error" disabled&gt;Delete&lt;/Button&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Sizes, shapes, icon &amp; loading">
+      <div class="vh"><span class="form">B</span>Sizes, shapes, icon &amp; loading</div>
+      <div class="preview">
+        <div class="lbl">Sizes — 32 / 36 / 40</div>
+        <div class="row">
+          <button class="btn btn-sm btn-brand">Small</button>
+          <button class="btn btn-brand">Medium</button>
+          <button class="btn btn-lg btn-brand">Large</button>
+        </div>
+        <div class="lbl">Shapes</div>
+        <div class="row">
+          <button class="btn btn-brand btn-oval">Oval</button>
+          <button class="btn btn-brand btn-circle"><i class="ri-add-line"></i></button>
+          <button class="btn btn-secondary btn-circle btn-sm"><i class="ri-more-2-fill"></i></button>
+          <button class="btn btn-secondary"><i class="ri-download-2-line"></i> Leading icon</button>
+          <button class="btn btn-secondary">Trailing icon <i class="ri-arrow-right-line"></i></button>
+        </div>
+        <div class="lbl">States</div>
+        <div class="row">
+          <button class="btn btn-brand"><span class="spinner sm" style="border-color:rgba(255,255,255,.35);border-top-color:#fff"></span> Saving…</button>
+          <button class="btn btn-secondary" disabled><i class="ri-lock-line"></i> No permission</button>
+        </div>
+        <div class="lbl">Full width</div>
+        <button class="btn btn-brand btn-block">Continue</button>
+      </div>
+      <template class="react">&lt;Button size="small" variant="brand" shape="oval"&gt;Small&lt;/Button&gt;
+&lt;Button shape="circle" variant="brand" icon="add-line" /&gt;
+&lt;Button variant="brand" loading&gt;Saving…&lt;/Button&gt;
+&lt;Button variant="brand" block&gt;Continue&lt;/Button&gt;</template>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+<!-- BusinessNext DS component: time-picker (Time picker) — group forms.
+     React: TimePicker  ·  skill: use-time-picker
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="time-picker" data-ds-component="Time picker" data-ds-react="TimePicker" data-ds-skill="use-time-picker">
+  <header><h2>Time picker</h2><span class="tag">.time-list</span><span class="tag react">TimePicker</span><span class="tag skill">use-time-picker</span></header>
+  <p class="note">Snap to a fixed interval (15 or 30 min) unless the business genuinely needs the minute. Show the timezone whenever records cross regions.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Slot list">
+      <div class="vh"><span class="form">A</span>Slot list</div>
+      <div class="preview">
+        <div class="field" style="max-width:170px;margin-bottom:var(--spacing-12)">
+          <label>Start time</label>
+          <div class="inp-grp"><input class="inp" value="10:30"><span class="post plain"><i class="ri-time-line"></i></span></div>
+        </div>
+        <div class="time-list">
+          <div class="t">09:30</div><div class="t">10:00</div><div class="t on">10:30</div>
+          <div class="t">11:00</div><div class="t">11:30</div><div class="t">12:00</div><div class="t">12:30</div>
+        </div>
+      </div>
+      <template class="react">&lt;TimePicker label="Start time" value={time} onChange={setTime} step={30} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Range + timezone">
+      <div class="vh"><span class="form">B</span>Range + timezone</div>
+      <div class="preview">
+        <div class="row" style="align-items:flex-end">
+          <div class="field" style="max-width:140px"><label>From</label><div class="inp-grp"><input class="inp" value="10:30"><span class="post plain"><i class="ri-time-line"></i></span></div></div>
+          <span style="padding-bottom:.5rem;color:var(--mid-gray)"><i class="ri-arrow-right-line"></i></span>
+          <div class="field" style="max-width:140px"><label>To</label><div class="inp-grp"><input class="inp" value="11:15"><span class="post plain"><i class="ri-time-line"></i></span></div></div>
+          <div class="field" style="max-width:190px"><label>Timezone</label><div class="select-face">Asia/Kolkata (IST) <i class="ri-arrow-down-s-line caret"></i></div></div>
+        </div>
+        <div class="row" style="margin-top:var(--spacing-12)">
+          <span class="badge soft">45 min</span>
+          <span class="hint">Invitee local time 07:00 – 07:45 (CET)</span>
+        </div>
+      </div>
+      <template class="react">&lt;TimePicker mode="range" value={[from,to]} timezone="Asia/Kolkata" /&gt;</template>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+<!-- BusinessNext DS component: scroller (Scroller) — group layout.
+     React: Scroller  ·  skill: use-scroller
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="scroller" data-ds-component="Scroller" data-ds-react="Scroller" data-ds-skill="use-scroller">
+  <header><h2>Scroller</h2><span class="tag">.scroller</span><span class="tag react">Scroller</span><span class="tag skill">use-scroller</span></header>
+  <p class="note">Scroll the smallest region that makes sense; never let the page body scroll horizontally. The slim variant is the default inside panels.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Vertical, slim bar">
+      <div class="vh"><span class="form">A</span>Vertical, slim bar</div>
+      <div class="preview">
+        <div class="scroller slim">
+          <p style="margin:0 0 .6rem">Activity log entries scroll inside their own region so the surrounding card header stays pinned.</p>
+          <p style="margin:0 0 .6rem">Call logged — 22 minutes — V. Singh</p>
+          <p style="margin:0 0 .6rem">Proposal v3 uploaded — 2.4 MB</p>
+          <p style="margin:0 0 .6rem">Stage moved to Negotiation</p>
+          <p style="margin:0 0 .6rem">Discount approval requested</p>
+          <p style="margin:0 0 .6rem">Email opened by buyer — 3 times</p>
+          <p style="margin:0">Follow-up task created for 21 Aug</p>
+        </div>
+      </div>
+      <template class="react">&lt;Scroller maxHeight={150} slim&gt;{items}&lt;/Scroller&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Horizontal, wide content">
+      <div class="vh"><span class="form">B</span>Horizontal, wide content</div>
+      <div class="preview">
+        <div style="overflow-x:auto;border:1px solid var(--card-border);border-radius:var(--radius-lg)">
+          <table class="acid-table dense" style="min-width:720px">
+            <thead><tr><th>Account</th><th>Owner</th><th>Stage</th><th>Close date</th><th>Probability</th><th>Value</th><th>Source</th></tr></thead>
+            <tbody>
+              <tr><td>Acme Corporation</td><td>V. Singh</td><td>Negotiation</td><td>28 Aug 2026</td><td>72%</td><td class="num">₹ 12,40,000</td><td>Referral</td></tr>
+              <tr><td>Globex Ltd</td><td>A. Rao</td><td>Proposal</td><td>04 Sep 2026</td><td>48%</td><td class="num">₹ 8,10,000</td><td>Campaign</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="font-size:var(--font-10);color:var(--text-secondary);padding-top:.5rem">Wide tables scroll in their own <code>overflow-x:auto</code> box, not the page.</div>
+      </div>
+      <template class="react">&lt;Box overflowX="auto"&gt;&lt;Table minWidth={720} … /&gt;&lt;/Box&gt;</template>
+    </article>
+  </div>
+</section>

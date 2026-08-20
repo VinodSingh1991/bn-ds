@@ -1,0 +1,46 @@
+<!-- BusinessNext DS component: timeline (Timeline) — group data.
+     React: Div  ·  skill: use-div
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="timeline" data-ds-component="Timeline" data-ds-react="Div" data-ds-skill="use-div">
+  <header><h2>Timeline</h2><span class="tag">.timeline</span></header>
+  <p class="note">Newest first for activity feeds; oldest first for audit trails where the sequence is the point.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Activity feed">
+      <div class="vh"><span class="form">A</span>Activity feed</div>
+      <div class="preview">
+        <div class="timeline">
+          <div class="ev done"><b>Proposal v3 sent</b><span class="t">Today, 10:24 · V. Singh</span></div>
+          <div class="ev done"><b>Call logged — 22 min</b><span class="t">Yesterday, 16:05 · A. Rao</span></div>
+          <div class="ev done"><b>Stage moved to Negotiation</b><span class="t">18 Aug, 11:40 · system</span></div>
+          <div class="ev"><b>Follow-up due</b><span class="t">21 Aug · assigned to A. Rao</span></div>
+        </div>
+      </div>
+      <template class="react">&lt;Timeline items={activity} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Audit trail with detail">
+      <div class="vh"><span class="form">B</span>Audit trail with detail</div>
+      <div class="preview">
+        <div class="timeline">
+          <div class="ev done">
+            <b>Record created</b><span class="t">02 Aug 2026, 09:14 · V. Singh</span>
+          </div>
+          <div class="ev done">
+            <b>Value changed</b><span class="t">12 Aug 2026, 14:02 · A. Rao</span>
+            <div class="row" style="gap:.4rem;margin-top:.25rem;font-size:var(--font-10)">
+              <span class="tag grey" style="text-decoration:line-through">₹ 9,80,000</span>
+              <i class="ri-arrow-right-line" style="color:var(--mid-gray)"></i>
+              <span class="tag">₹ 12,40,000</span>
+            </div>
+          </div>
+          <div class="ev done">
+            <b>Discount approved</b><span class="t">18 Aug 2026, 11:40 · R. Mehta</span>
+            <div style="margin-top:.25rem"><span class="badge soft-success">8% — within delegated authority</span></div>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Timeline variant="audit" items={auditLog}
+  renderChange={c =&gt; &lt;FieldDiff from={c.from} to={c.to} /&gt;} /&gt;</template>
+    </article>
+  </div>
+</section>

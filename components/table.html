@@ -1,0 +1,69 @@
+<!-- BusinessNext DS component: table (Table) — group data.
+     React: Table  ·  skill: use-table
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="table" data-ds-component="Table" data-ds-react="Table" data-ds-skill="use-table">
+  <header><h2>Table</h2><span class="tag">.acid-table</span><span class="tag react">Table</span><span class="tag skill">use-table</span></header>
+  <p class="note">Head is <code>--brand-50</code>, rows are 2.5rem (2rem dense). Numeric columns are right-aligned and tabular. Clickable cells are blue and underlined — the house rule for anything navigable.</p>
+  <div class="variants wide">
+    <article class="variant" data-ds-form="A" data-ds-variant="Standard rows">
+      <div class="vh"><span class="form">A</span>Standard rows</div>
+      <div class="preview flush">
+        <table class="acid-table">
+          <thead><tr><th>Account</th><th>Owner</th><th>Stage</th><th>Close date</th><th class="num">Value</th><th style="width:40px"></th></tr></thead>
+          <tbody>
+            <tr><td><span class="cell-link">Acme Corporation</span></td><td>V. Singh</td><td><span class="dot-badge"><i style="background:var(--inprogress)"></i>Negotiation</span></td><td>28 Aug 2026</td><td class="num">₹ 12,40,000</td><td><i class="ri-more-2-fill"></i></td></tr>
+            <tr><td><span class="cell-link">Globex Ltd</span></td><td>A. Rao</td><td><span class="dot-badge"><i style="background:var(--followup)"></i>Proposal</span></td><td>04 Sep 2026</td><td class="num">₹ 8,10,000</td><td><i class="ri-more-2-fill"></i></td></tr>
+            <tr><td><span class="cell-link">Initech Systems</span></td><td>R. Mehta</td><td><span class="dot-badge"><i style="background:var(--closed)"></i>Closed won</span></td><td>02 Aug 2026</td><td class="num">₹ 21,00,000</td><td><i class="ri-more-2-fill"></i></td></tr>
+            <tr><td><span class="cell-link">Hooli India</span></td><td>S. Kulkarni</td><td><span class="dot-badge"><i style="background:var(--open)"></i>Qualified</span></td><td>19 Sep 2026</td><td class="num">₹ 4,75,000</td><td><i class="ri-more-2-fill"></i></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <template class="react">&lt;Table
+  columns={[
+    {key:'account', title:'Account', render:r =&gt; &lt;Text className="cell-link"&gt;{r.name}&lt;/Text&gt;},
+    {key:'value', title:'Value', align:'end', render:r =&gt; fmt(r.value)},
+  ]}
+  dataSource={rows} rowKey="id" /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Dense, selectable, with toolbar &amp; pager">
+      <div class="vh"><span class="form">B</span>Dense, selectable, with toolbar &amp; pager</div>
+      <div class="preview flush">
+        <div class="grid-toolbar">
+          <span class="ttl">Opportunities</span>
+          <span class="badge soft">4 selected</span>
+          <button class="btn btn-sm btn-secondary"><i class="ri-user-shared-line"></i> Reassign</button>
+          <button class="btn btn-sm btn-secondary"><i class="ri-download-2-line"></i> Export</button>
+          <span class="div-v" style="min-height:1.5rem"></span>
+          <span class="ic-btn"><i class="ri-search-line"></i></span>
+          <span class="ic-btn"><i class="ri-filter-3-line"></i></span>
+          <span class="ic-btn"><i class="ri-layout-column-line"></i></span>
+          <span class="ic-btn"><i class="ri-refresh-line"></i></span>
+        </div>
+        <table class="acid-table dense striped">
+          <thead><tr>
+            <th style="width:32px"><input type="checkbox" style="accent-color:var(--checkboxBg)"></th>
+            <th>Opportunity <i class="ri-arrow-up-line sort"></i></th><th>Account</th><th>Owner</th><th>Stage</th><th class="num">Prob.</th><th class="num">Value</th>
+          </tr></thead>
+          <tbody>
+            <tr class="on"><td><input type="checkbox" checked style="accent-color:var(--checkboxBg)"></td><td><span class="cell-link">Working capital renewal</span></td><td>Acme Corporation</td><td><span class="avatar xs">VS</span></td><td><span class="badge soft-warning">Negotiation</span></td><td class="num">72%</td><td class="num">₹ 12,40,000</td></tr>
+            <tr class="on"><td><input type="checkbox" checked style="accent-color:var(--checkboxBg)"></td><td><span class="cell-link">Trade finance line</span></td><td>Globex Ltd</td><td><span class="avatar xs">AR</span></td><td><span class="badge soft-info">Proposal</span></td><td class="num">48%</td><td class="num">₹ 8,10,000</td></tr>
+            <tr><td><input type="checkbox" style="accent-color:var(--checkboxBg)"></td><td><span class="cell-link">Payroll banking</span></td><td>Initech Systems</td><td><span class="avatar xs">RM</span></td><td><span class="badge soft-success">Closed won</span></td><td class="num">100%</td><td class="num">₹ 21,00,000</td></tr>
+            <tr><td><input type="checkbox" style="accent-color:var(--checkboxBg)"></td><td><span class="cell-link">Forex hedging</span></td><td>Hooli India</td><td><span class="avatar xs">SK</span></td><td><span class="badge outline">Qualified</span></td><td class="num">22%</td><td class="num">₹ 4,75,000</td></tr>
+            <tr><td><input type="checkbox" style="accent-color:var(--checkboxBg)"></td><td><span class="cell-link">Cash management</span></td><td>Vehement Capital</td><td><span class="avatar xs">DP</span></td><td><span class="badge soft-error">Lost</span></td><td class="num">0%</td><td class="num">₹ 6,30,000</td></tr>
+          </tbody>
+        </table>
+        <div class="grid-foot">
+          <span>Showing 1–5 of 248</span>
+          <span class="div-v"></span>
+          <span>Rows <span class="select-face" style="display:inline-flex;width:auto;height:1.5rem;padding:0 .35rem;font-size:var(--font-10)">25 <i class="ri-arrow-down-s-line"></i></span></span>
+          <span class="pager"><span><i class="ri-arrow-left-s-line"></i></span><span class="on">1</span><span>2</span><span>3</span><span>…</span><span>10</span><span><i class="ri-arrow-right-s-line"></i></span></span>
+        </div>
+      </div>
+      <template class="react">&lt;Table size="small" striped
+  rowSelection={{selectedKeys, onChange}}
+  toolbar={&lt;GridToolbar /&gt;}
+  pagination={{page, pageSize:25, total:248}} /&gt;</template>
+    </article>
+  </div>
+</section>

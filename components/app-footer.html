@@ -1,0 +1,40 @@
+<!-- BusinessNext DS component: app-footer (Footer) — group shell.
+     React: Box / Div  ·  skill: use-box
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="app-footer" data-ds-component="Footer" data-ds-react="Box / Div" data-ds-skill="use-box">
+  <header><h2>Footer</h2><span class="tag">.app-footer</span></header>
+  <p class="note">Light footer for in-app pages, dark for login and public pages so it reads as part of the chrome.</p>
+  <div class="variants wide">
+    <article class="variant" data-ds-form="A" data-ds-variant="Light — in-app">
+      <div class="vh"><span class="form">A</span>Light — in-app</div>
+      <div class="preview flush">
+        <div class="app-footer">
+          <span>&copy; 2026 BusinessNext. All rights reserved.</span>
+          <span class="links">
+            <a href="#">Privacy</a><span class="sep"></span>
+            <a href="#">Terms</a><span class="sep"></span>
+            <a href="#">Support</a><span class="sep"></span>
+            <span>v27.2.0</span>
+          </span>
+        </div>
+      </div>
+      <template class="react">&lt;Div className="app-footer"&gt;…&lt;/Div&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Dark — login / public">
+      <div class="vh"><span class="form">B</span>Dark — login / public</div>
+      <div class="preview flush">
+        <div class="app-footer dark">
+          <span>&copy; 2026 BusinessNext. All rights reserved.</span>
+          <span class="links">
+            <a href="#"><i class="ri-global-line"></i> English</a><span class="sep"></span>
+            <a href="#">Privacy</a><span class="sep"></span>
+            <a href="#">Security</a><span class="sep"></span>
+            <a href="#">Status</a>
+          </span>
+        </div>
+      </div>
+      <template class="react">&lt;Div className="app-footer dark"&gt;…&lt;/Div&gt;</template>
+    </article>
+  </div>
+</section>

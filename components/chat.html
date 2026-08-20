@@ -1,0 +1,57 @@
+<!-- BusinessNext DS component: chat (Chat) — group data.
+     React: Chat  ·  skill: use-chat
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="chat" data-ds-component="Chat" data-ds-react="Chat" data-ds-skill="use-chat">
+  <header><h2>Chat</h2><span class="tag">.chat</span><span class="tag react">Chat</span><span class="tag skill">use-chat</span></header>
+  <p class="note">Own messages are brand-filled and right-aligned; everything received is a white card on the left. Form B is the agent/assistant thread.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Conversation">
+      <div class="vh"><span class="form">A</span>Conversation</div>
+      <div class="preview">
+        <div class="chat">
+          <div class="hd"><span class="presence"><span class="avatar sm">AR</span></span> <b style="font-weight:500">A. Rao</b> <span class="hint" style="margin-inline-start:auto">Online</span></div>
+          <div class="bdy">
+            <div class="msg">Have we heard back on the revised pricing?<span class="t">10:02</span></div>
+            <div class="msg me">Sent v3 this morning — waiting on the rate desk.<span class="t">10:04</span></div>
+            <div class="msg">Perfect. I'll hold the review until Thursday.<span class="t">10:05</span></div>
+          </div>
+          <div class="composer">
+            <input class="inp" placeholder="Write a message…">
+            <button class="btn btn-sm btn-text btn-circle"><i class="ri-attachment-2"></i></button>
+            <button class="btn btn-sm btn-brand btn-circle"><i class="ri-send-plane-fill"></i></button>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Chat messages={messages} currentUserId={me.id}
+  onSend={send} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Assistant thread">
+      <div class="vh"><span class="form">B</span>Assistant thread</div>
+      <div class="preview">
+        <div class="chat">
+          <div class="hd"><span class="avatar sm lime"><i class="ri-robot-2-line"></i></span> <b style="font-weight:500">BusinessNext Assistant</b></div>
+          <div class="bdy">
+            <div class="msg me">Summarise this account's open risks.<span class="t">10:12</span></div>
+            <div class="msg" style="max-width:92%">
+              Three items need attention:
+              <ul style="margin:.35rem 0 0;padding-inline-start:1.1rem">
+                <li>Credit review overdue by 6 days</li>
+                <li>Discount 8% pending regional sign-off</li>
+                <li>Primary contact unreachable since 12 Aug</li>
+              </ul>
+              <span class="t">10:12</span>
+            </div>
+            <div class="agentic" style="align-self:flex-start"><span class="glow"></span> Checking the credit system…</div>
+          </div>
+          <div class="composer">
+            <input class="inp" placeholder="Ask about this record…">
+            <button class="btn btn-sm btn-brand btn-circle"><i class="ri-send-plane-fill"></i></button>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Chat variant="assistant" messages={thread}
+  streaming={isStreaming} onSend={ask} /&gt;</template>
+    </article>
+  </div>
+</section>

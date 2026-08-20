@@ -1,0 +1,35 @@
+<!-- BusinessNext DS component: toast-msg (Toast) — group feedback.
+     React: Alert.toast  ·  skill: use-alert
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="toast-msg" data-ds-component="Toast" data-ds-react="Alert.toast" data-ds-skill="use-alert">
+  <header><h2>Toast</h2><span class="tag">.toast</span><span class="tag react">Alert.toast</span></header>
+  <p class="note">Toasts confirm; they never ask. Anything requiring a decision is a dialog. Keep them under 4 seconds and never stack more than three.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Pill toast">
+      <div class="vh"><span class="form">A</span>Pill toast</div>
+      <div class="preview canvas" style="display:grid;place-items:center;min-height:110px">
+        <div class="row">
+          <span class="toast show" style="position:static;transform:none"><i class="ri-check-line"></i> Saved</span>
+          <span class="toast show" style="position:static;transform:none;background:var(--error)"><i class="ri-close-circle-line"></i> Could not save</span>
+        </div>
+      </div>
+      <template class="react">toast.success('Saved');
+toast.error('Could not save');</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Card toast with action">
+      <div class="vh"><span class="form">B</span>Card toast with action</div>
+      <div class="preview canvas" style="display:grid;place-items:center;min-height:110px">
+        <div class="alert success" style="background:var(--white);border-color:var(--card-border);box-shadow:var(--shadow-dropdown);max-width:360px">
+          <i class="ri-checkbox-circle-fill" style="color:var(--success)"></i>
+          <div class="bd"><b>4 records reassigned</b>A. Rao has been notified.</div>
+          <button class="btn btn-sm btn-link" style="flex:none">Undo</button>
+          <i class="ri-close-line x"></i>
+        </div>
+      </div>
+      <template class="react">toast({tone:'success', title:'4 records reassigned',
+  description:'A. Rao has been notified.',
+  action:{label:'Undo', onClick:undo}});</template>
+    </article>
+  </div>
+</section>

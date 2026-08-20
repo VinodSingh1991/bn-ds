@@ -1,0 +1,46 @@
+<!-- BusinessNext DS component: kv-list (Key / value list) — group data.
+     React: Text Â· Div  ·  skill: use-text
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="kv-list" data-ds-component="Key / value list" data-ds-react="Text · Div" data-ds-skill="use-text">
+  <header><h2>Key / value list</h2><span class="tag">.kv</span></header>
+  <p class="note">The read view of a record. Never show an empty value as a blank cell — use an em dash so the reader knows nothing is missing from the render.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Two column">
+      <div class="vh"><span class="form">A</span>Two column</div>
+      <div class="preview">
+        <dl class="kv">
+          <dt>Account owner</dt><dd>V. Singh</dd>
+          <dt>Industry</dt><dd>Manufacturing</dd>
+          <dt>Annual revenue</dt><dd>₹ 42.6 Cr</dd>
+          <dt>Credit rating</dt><dd><span class="badge soft-success">AA−</span></dd>
+          <dt>GSTIN</dt><dd>27AABCU9603R1ZM</dd>
+          <dt>Parent account</dt><dd><span class="cell-link">Acme Global Holdings</span></dd>
+          <dt>Relationship since</dt><dd>Mar 2019</dd>
+          <dt>Secondary contact</dt><dd style="color:var(--mid-gray)">—</dd>
+        </dl>
+      </div>
+      <template class="react">&lt;Box display="grid" gridTemplateColumns="auto 1fr" gridGap="4px 16px"&gt;
+  {fields.map(f =&gt; (&lt;&gt;
+    &lt;Text color="textSecondary"&gt;{f.label}&lt;/Text&gt;
+    &lt;Text&gt;{f.value ?? '—'}&lt;/Text&gt;&lt;/&gt;))}
+&lt;/Box&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Stacked label-over-value">
+      <div class="vh"><span class="form">B</span>Stacked label-over-value</div>
+      <div class="preview">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--spacing-16)">
+          <dl class="kv stacked"><dt>Stage</dt><dd><span class="badge soft-warning">Negotiation</span></dd></dl>
+          <dl class="kv stacked"><dt>Value</dt><dd style="font-size:var(--font-16);font-weight:500">₹ 12,40,000</dd></dl>
+          <dl class="kv stacked"><dt>Probability</dt><dd>72%</dd></dl>
+          <dl class="kv stacked"><dt>Close date</dt><dd>28 Aug 2026</dd></dl>
+          <dl class="kv stacked"><dt>Owner</dt><dd><span class="row" style="gap:.35rem"><span class="avatar xs">AR</span> A. Rao</span></dd></dl>
+          <dl class="kv stacked"><dt>Source</dt><dd>Referral</dd></dl>
+        </div>
+      </div>
+      <template class="react">&lt;Box display="grid" gridTemplateColumns="repeat(auto-fit,minmax(140px,1fr))" gridGap={16}&gt;
+  {summary.map(f =&gt; &lt;Stat key={f.label} label={f.label} value={f.value} /&gt;)}
+&lt;/Box&gt;</template>
+    </article>
+  </div>
+</section>

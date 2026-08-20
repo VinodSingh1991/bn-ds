@@ -1,0 +1,59 @@
+<!-- BusinessNext DS component: dropdown (Dropdown) — group forms.
+     React: Dropdown  ·  skill: use-dropdown
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="dropdown" data-ds-component="Dropdown" data-ds-react="Dropdown" data-ds-skill="use-dropdown">
+  <header><h2>Dropdown</h2><span class="tag">.dropdown</span><span class="tag react">Dropdown</span><span class="tag skill">use-dropdown</span></header>
+  <p class="note">Form A is the action menu (verbs, destructive last, separated). Form B is the rich panel — notifications, switchers, anything with structure.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Action menu">
+      <div class="vh"><span class="form">A</span>Action menu</div>
+      <div class="preview">
+        <div class="row" style="align-items:flex-start">
+          <button class="btn btn-sm btn-secondary">Actions <i class="ri-arrow-down-s-line"></i></button>
+          <div class="dropdown">
+            <div class="it"><i class="ri-edit-line"></i> Edit record <span class="k">E</span></div>
+            <div class="it"><i class="ri-file-copy-line"></i> Duplicate</div>
+            <div class="it"><i class="ri-user-shared-line"></i> Reassign owner</div>
+            <div class="it"><i class="ri-download-2-line"></i> Export as PDF</div>
+            <div class="div"></div>
+            <div class="it"><i class="ri-archive-line"></i> Archive</div>
+            <div class="it danger"><i class="ri-delete-bin-line"></i> Delete permanently</div>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Dropdown trigger={&lt;Button size="small"&gt;Actions&lt;/Button&gt;} items={[
+  {key:'edit', icon:'edit-line', label:'Edit record', shortcut:'E'},
+  {type:'divider'},
+  {key:'delete', icon:'delete-bin-line', label:'Delete', danger:true},
+]} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Rich panel">
+      <div class="vh"><span class="form">B</span>Rich panel</div>
+      <div class="preview">
+        <div class="dropdown" style="min-width:280px;padding:0">
+          <div class="hd" style="border-bottom:1px solid var(--card-border);padding:.6rem var(--spacing-16);display:flex;align-items:center">
+            Notifications <span class="badge count soft" style="margin-inline-start:auto">3</span>
+          </div>
+          <div class="it" style="align-items:flex-start;padding:.6rem var(--spacing-16)">
+            <span class="avatar xs brand">AR</span>
+            <span><b style="font-weight:500;color:var(--text-primary)">A. Rao</b> reassigned <b style="font-weight:500;color:var(--text-primary)">Acme</b> to you<br><span style="font-size:var(--font-10);color:var(--mid-gray)">4 minutes ago</span></span>
+          </div>
+          <div class="it" style="align-items:flex-start;padding:.6rem var(--spacing-16)">
+            <span class="avatar xs" style="background:var(--warning)"><i class="ri-time-line"></i></span>
+            <span>SLA on <b style="font-weight:500;color:var(--text-primary)">SR-9921</b> breaches in 2 hours<br><span style="font-size:var(--font-10);color:var(--mid-gray)">18 minutes ago</span></span>
+          </div>
+          <div class="it" style="align-items:flex-start;padding:.6rem var(--spacing-16)">
+            <span class="avatar xs" style="background:var(--success)"><i class="ri-check-line"></i></span>
+            <span>Discount approved on <b style="font-weight:500;color:var(--text-primary)">#4417</b><br><span style="font-size:var(--font-10);color:var(--mid-gray)">Yesterday</span></span>
+          </div>
+          <div class="div" style="margin:0"></div>
+          <div class="it" style="justify-content:center;color:var(--link)">View all notifications</div>
+        </div>
+      </div>
+      <template class="react">&lt;Dropdown trigger={&lt;Icon name="notification-3-line" /&gt;} variant="panel"&gt;
+  &lt;NotificationList items={notifications} /&gt;
+&lt;/Dropdown&gt;</template>
+    </article>
+  </div>
+</section>

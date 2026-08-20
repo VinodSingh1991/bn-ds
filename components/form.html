@@ -1,0 +1,77 @@
+<!-- BusinessNext DS component: form (Form layout) — group forms.
+     React: Form  ·  skill: use-form
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="form" data-ds-component="Form layout" data-ds-react="Form" data-ds-skill="use-form">
+  <header><h2>Form layout</h2><span class="tag react">Form</span><span class="tag skill">use-form</span></header>
+  <p class="note">Form A is the single-column layout — the default, and the only sensible one on narrow screens. Form B is the two-column record form used on wide detail pages. Required is marked on the label, never inferred from the error state.</p>
+  <div class="variants wide">
+    <article class="variant" data-ds-form="A" data-ds-variant="Single column with validation summary">
+      <div class="vh"><span class="form">A</span>Single column with validation summary</div>
+      <div class="preview">
+        <div style="max-width:520px">
+          <div class="alert error" style="margin-bottom:var(--spacing-16)">
+            <i class="ri-error-warning-line"></i>
+            <div class="bd"><b>2 fields need attention</b>
+              <ul style="margin:.3rem 0 0;padding-inline-start:1.1rem">
+                <li>Work email — enter a valid email address</li>
+                <li>Mobile — 10 digits required</li>
+              </ul>
+            </div>
+          </div>
+          <div class="field"><label>Full name <span class="req">*</span></label><input class="inp" value="Vinod Singh"></div>
+          <div class="field" style="margin-top:var(--spacing-12)"><label>Work email <span class="req">*</span></label><input class="inp err" value="vinod.singh@"><span class="err-msg"><i class="ri-error-warning-line"></i> Enter a valid email address</span></div>
+          <div class="field" style="margin-top:var(--spacing-12)"><label>Mobile <span class="req">*</span></label><div class="inp-grp err"><span class="pre">+91</span><input class="inp" value="98210"></div><span class="err-msg"><i class="ri-error-warning-line"></i> 10 digits required</span></div>
+          <div class="field" style="margin-top:var(--spacing-12)"><label>Role</label><div class="select-face">Relationship manager <i class="ri-arrow-down-s-line caret"></i></div></div>
+          <label class="chk" style="margin-top:var(--spacing-16)"><input type="checkbox"> I confirm the details above are accurate</label>
+          <div class="row" style="justify-content:flex-end;margin-top:var(--spacing-20)">
+            <button class="btn btn-secondary">Cancel</button>
+            <button class="btn btn-brand">Create contact</button>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Form layout="vertical" onSubmit={submit} errors={errors}&gt;
+  &lt;Form.Item name="fullName" label="Full name" required&gt;&lt;Input /&gt;&lt;/Form.Item&gt;
+  &lt;Form.Item name="email" label="Work email" required&gt;&lt;Input type="email" /&gt;&lt;/Form.Item&gt;
+  &lt;Form.Footer&gt;&lt;Button variant="brand" type="submit"&gt;Create contact&lt;/Button&gt;&lt;/Form.Footer&gt;
+&lt;/Form&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Two column record form">
+      <div class="vh"><span class="form">B</span>Two column record form</div>
+      <div class="preview">
+        <div class="acid-card">
+          <div class="acid-card-header"><span class="t">Opportunity details</span><span class="badge soft">Draft</span></div>
+          <div class="acid-card-body" style="color:var(--text-primary)">
+            <div class="div-txt" style="margin-bottom:var(--spacing-12)">Commercials</div>
+            <div class="bn-row">
+              <div class="bn-col-6"><div class="field"><label>Opportunity name <span class="req">*</span></label><input class="inp" value="Acme — working capital renewal"></div></div>
+              <div class="bn-col-6"><div class="field"><label>Account <span class="req">*</span></label><div class="select-face">Acme Corporation <i class="ri-arrow-down-s-line caret"></i></div></div></div>
+              <div class="bn-col-3"><div class="field"><label>Value <span class="req">*</span></label><div class="inp-grp"><span class="pre">₹</span><input class="inp" value="12,40,000"></div></div></div>
+              <div class="bn-col-3"><div class="field"><label>Stage</label><div class="select-face">Negotiation <i class="ri-arrow-down-s-line caret"></i></div></div></div>
+              <div class="bn-col-3"><div class="field"><label>Close date</label><div class="inp-grp"><input class="inp" value="28 Aug 2026"><span class="post plain"><i class="ri-calendar-line"></i></span></div></div></div>
+              <div class="bn-col-3"><div class="field"><label>Probability</label><div class="sld-wrap"><input class="sld" type="range" value="72"><span class="val">72%</span></div></div></div>
+            </div>
+            <div class="div-txt" style="margin:var(--spacing-8) 0 var(--spacing-12)">Ownership</div>
+            <div class="bn-row">
+              <div class="bn-col-4"><div class="field"><label>Owner <span class="req">*</span></label><div class="select-face">A. Rao <i class="ri-arrow-down-s-line caret"></i></div></div></div>
+              <div class="bn-col-4"><div class="field"><label>Region</label><div class="select-face">West <i class="ri-arrow-down-s-line caret"></i></div></div></div>
+              <div class="bn-col-4"><div class="field"><label>Products</label><div class="tag-face"><span class="tag">Working capital <i class="ri-close-line"></i></span><span class="tag grey">+2</span></div></div></div>
+              <div class="bn-col-12"><div class="field"><label>Notes</label><textarea class="inp sm" placeholder="Context for the next reviewer…"></textarea></div></div>
+            </div>
+          </div>
+          <div class="acid-card-footer">
+            <button class="btn btn-text">Discard</button>
+            <button class="btn btn-secondary">Save draft</button>
+            <button class="btn btn-brand">Submit for approval</button>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Form layout="grid" columns={12}&gt;
+  &lt;Form.Section title="Commercials"&gt;
+    &lt;Form.Item span={6} name="name" label="Opportunity name" required&gt;&lt;Input /&gt;&lt;/Form.Item&gt;
+    &lt;Form.Item span={3} name="value" label="Value" required&gt;&lt;Input prefix="₹" /&gt;&lt;/Form.Item&gt;
+  &lt;/Form.Section&gt;
+&lt;/Form&gt;</template>
+    </article>
+  </div>
+</section>

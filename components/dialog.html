@@ -1,0 +1,58 @@
+<!-- BusinessNext DS component: dialog (Dialog) — group feedback.
+     React: Dialog  ·  skill: use-dialog
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="dialog" data-ds-component="Dialog" data-ds-react="Dialog" data-ds-skill="use-dialog">
+  <header><h2>Dialog</h2><span class="tag">.dialog</span><span class="tag react">Dialog</span><span class="tag skill">use-dialog</span></header>
+  <p class="note">The confirm dialog names the consequence in the button, not "OK". Destructive confirmation uses an error button and states what cannot be undone.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Confirm / destructive">
+      <div class="vh"><span class="form">A</span>Confirm / destructive</div>
+      <div class="preview canvas">
+        <div class="dlg-scrim">
+          <div class="dialog" style="max-width:420px">
+            <div class="hd danger"><i class="ri-error-warning-fill"></i> Delete this opportunity? <span class="x"><i class="ri-close-line"></i></span></div>
+            <div class="bd">
+              <b style="color:var(--text-primary);font-weight:500">Working capital renewal — Acme Corporation</b>
+              <p style="margin:.35rem 0 0">This removes the record, its 18 activities and 4 attachments. It cannot be undone.</p>
+            </div>
+            <div class="ft">
+              <button class="btn btn-secondary">Keep it</button>
+              <button class="btn btn-error"><i class="ri-delete-bin-line"></i> Delete permanently</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Dialog open={open} onClose={close} width={420}
+  title="Delete this opportunity?" tone="danger"
+  footer={&lt;&gt;&lt;Button variant="secondary"&gt;Keep it&lt;/Button&gt;
+    &lt;Button variant="error"&gt;Delete permanently&lt;/Button&gt;&lt;/&gt;}&gt;
+  This cannot be undone.
+&lt;/Dialog&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Form dialog">
+      <div class="vh"><span class="form">B</span>Form dialog</div>
+      <div class="preview canvas">
+        <div class="dlg-scrim">
+          <div class="dialog">
+            <div class="hd"><i class="ri-user-shared-line"></i> Reassign owner <span class="x"><i class="ri-close-line"></i></span></div>
+            <div class="bd">
+              <div class="alert info" style="margin-bottom:var(--spacing-12)"><i class="ri-information-line"></i><div class="bd">4 records selected. The new owner is notified immediately.</div></div>
+              <div class="field"><label>New owner <span class="req">*</span></label><div class="select-face">A. Rao <i class="ri-arrow-down-s-line caret"></i></div></div>
+              <div class="field" style="margin-top:var(--spacing-12)"><label>Reason</label><textarea class="inp sm" placeholder="Visible in the audit trail"></textarea></div>
+              <label class="chk" style="margin-top:var(--spacing-12)"><input type="checkbox" checked> Also transfer open activities</label>
+            </div>
+            <div class="ft">
+              <button class="btn btn-text">Cancel</button>
+              <button class="btn btn-brand">Reassign 4 records</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Dialog open={open} onClose={close} title="Reassign owner"
+  footer={&lt;Button variant="brand"&gt;Reassign 4 records&lt;/Button&gt;}&gt;
+  &lt;Form layout="vertical"&gt;…&lt;/Form&gt;
+&lt;/Dialog&gt;</template>
+    </article>
+  </div>
+</section>

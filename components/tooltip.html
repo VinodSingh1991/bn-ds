@@ -1,0 +1,44 @@
+<!-- BusinessNext DS component: tooltip (Tooltip) — group feedback.
+     React: Tooltip  ·  skill: use-tooltip
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="tooltip" data-ds-component="Tooltip" data-ds-react="Tooltip" data-ds-skill="use-tooltip">
+  <header><h2>Tooltip</h2><span class="tag">.tooltip</span><span class="tag react">Tooltip · BaseTooltip</span><span class="tag skill">use-tooltip</span></header>
+  <p class="note">A tooltip labels; it never holds information the user must have. Anything essential belongs on the page.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Dark label">
+      <div class="vh"><span class="form">A</span>Dark label</div>
+      <div class="preview">
+        <div class="row" style="gap:var(--spacing-24);align-items:flex-start">
+          <span class="tooltip up">Reassign owner</span>
+          <span class="tooltip">Export the current view as CSV or XLSX</span>
+        </div>
+        <div class="lbl">On an icon button</div>
+        <div class="col" style="gap:.25rem;align-items:flex-start">
+          <span class="tooltip up">Refresh</span>
+          <button class="btn btn-sm btn-secondary btn-circle"><i class="ri-refresh-line"></i></button>
+        </div>
+      </div>
+      <template class="react">&lt;Tooltip title="Refresh" placement="top"&gt;
+  &lt;Button shape="circle" size="small" icon="refresh-line" /&gt;
+&lt;/Tooltip&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Light, rich">
+      <div class="vh"><span class="form">B</span>Light, rich</div>
+      <div class="preview">
+        <div class="tooltip light" style="max-width:260px">
+          <b style="display:block;font-weight:500">Win probability</b>
+          Derived from stage, engagement and historical conversion for this segment. Updated nightly.
+        </div>
+        <div class="lbl">Truncation reveal</div>
+        <div class="row">
+          <span style="display:inline-block;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--font-12)">Acme Corporation — working capital renewal FY27</span>
+          <span class="tooltip light">Acme Corporation — working capital renewal FY27</span>
+        </div>
+      </div>
+      <template class="react">&lt;Tooltip variant="light" title={&lt;RichHelp /&gt;} maxWidth={260}&gt;
+  &lt;Icon name="question-line" /&gt;
+&lt;/Tooltip&gt;</template>
+    </article>
+  </div>
+</section>

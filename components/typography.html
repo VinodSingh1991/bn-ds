@@ -1,0 +1,55 @@
+<!-- BusinessNext DS component: typography (Typography) — group foundations.
+     React: Text / Title  ·  skill: use-text
+     div.preview blocks are authoritative markup — copy verbatim.
+     Styles come from ds.css; never restate them. -->
+<section class="cmp" id="typography" data-ds-component="Typography" data-ds-react="Text / Title" data-ds-skill="use-text">
+  <header><h2>Typography</h2><span class="tag react">Text · Title</span><span class="tag skill">use-text · use-title</span></header>
+  <p class="note">Poppins, 5 weights. The scale is a 1.25 ratio expressed in rem tokens <code>--font-5 … --font-76</code>. Body copy is <code>--font-12</code> in dense CRM screens and <code>--font-14</code> in marketing-weight pages.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Scale">
+      <div class="vh"><span class="form">A</span>Scale</div>
+      <div class="preview">
+        <div class="type-row"><span class="tok">--font-30 / 500</span><span style="font-size:var(--font-30);font-weight:500;line-height:var(--lh2)">Pipeline overview</span></div>
+        <div class="type-row"><span class="tok">--font-24 / 500</span><span style="font-size:var(--font-24);font-weight:500;line-height:var(--lh2)">Section heading</span></div>
+        <div class="type-row"><span class="tok">--font-20 / 500</span><span style="font-size:var(--font-20);font-weight:500">Card title</span></div>
+        <div class="type-row"><span class="tok">--font-16 / 500</span><span style="font-size:var(--font-16);font-weight:500">Subheading</span></div>
+        <div class="type-row"><span class="tok">--font-14 / 400</span><span style="font-size:var(--font-14)">Body — default control text</span></div>
+        <div class="type-row"><span class="tok">--font-12 / 400</span><span style="font-size:var(--font-12)">Dense body — grids, forms, labels</span></div>
+        <div class="type-row"><span class="tok">--font-10 / 400</span><span style="font-size:var(--font-10)">Caption, meta, timestamps</span></div>
+        <div class="type-row"><span class="tok">--font-8 / 400</span><span style="font-size:var(--font-8)">Micro — badge counts, superscripts</span></div>
+      </div>
+      <template class="react">&lt;Title as="h2" fontSize="font20" fontWeight={500}&gt;Card title&lt;/Title&gt;
+&lt;Text fontSize="font12" color="textSecondary"&gt;Dense body&lt;/Text&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Weights, leading, treatments">
+      <div class="vh"><span class="form">B</span>Weights, leading, treatments</div>
+      <div class="preview">
+        <div class="lbl">Weights</div>
+        <div class="col" style="gap:.15rem;font-size:var(--font-16)">
+          <span style="font-weight:300">300 Light — long-form reading</span>
+          <span style="font-weight:400">400 Regular — body default</span>
+          <span style="font-weight:500">500 Medium — headings &amp; emphasis</span>
+          <span style="font-weight:700">700 Bold — logo, numbers</span>
+          <span style="font-weight:900">900 Black — display only</span>
+        </div>
+        <div class="lbl">Line height</div>
+        <div class="row" style="align-items:flex-start;font-size:var(--font-12)">
+          <span style="line-height:var(--lh1);max-width:150px">--lh1 (1) tight for numeric KPIs</span>
+          <span style="line-height:var(--lh2);max-width:150px">--lh2 (1.25) headings and titles</span>
+          <span style="line-height:var(--lh3);max-width:150px">--lh3 (1.5) default body leading</span>
+          <span style="line-height:var(--lh4);max-width:150px">--lh4 (1.7) long-form paragraphs</span>
+        </div>
+        <div class="lbl">Treatments</div>
+        <div class="row" style="font-size:var(--font-12)">
+          <span style="text-transform:uppercase;letter-spacing:.08em;color:var(--mid-gray)">Overline label</span>
+          <span style="color:var(--link);text-decoration:underline;cursor:pointer">Clickable link</span>
+          <span style="text-decoration:line-through;color:var(--mid-gray)">Struck value</span>
+          <span style="font-variant-numeric:tabular-nums">₹ 12,40,000 tabular</span>
+          <span style="display:inline-block;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Truncated long value here</span>
+        </div>
+      </div>
+      <template class="react">&lt;Text isTruncate fontSize="font12"&gt;{longValue}&lt;/Text&gt;
+&lt;Text className="ttu" fontSize="font10" color="midGray"&gt;Overline&lt;/Text&gt;</template>
+    </article>
+  </div>
+</section>
