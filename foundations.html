@@ -1,0 +1,207 @@
+<!-- BusinessNext DS — Foundations. Generated from ds.html; do not hand-edit.
+     4 components: color-tokens, typography, spacing-radius, elevation
+     Every div.preview below is authoritative markup — copy it verbatim.
+     Styles come from ds.css; never restate them in a page. -->
+<section class="cmp" id="color-tokens" data-ds-component="Color tokens" data-ds-react="var(--*)" data-ds-skill="use-design-tokens">
+  <header><h2>Color</h2><span class="tag react">var(--*)</span><span class="tag skill">use-design-tokens</span></header>
+  <p class="note">theme18 is a magenta brand on a near-black secondary. Never write a hex in product code — reference the variable. Form A is the palette; form B is how the palette maps onto meaning.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Brand ramps">
+      <div class="vh"><span class="form">A</span>Brand ramps</div>
+      <div class="preview">
+        <div class="lbl">Brand</div>
+        <div class="swatches">
+          <div class="sw"><div class="chip" style="background:var(--theme-brand)"></div><div class="meta"><b>--theme-brand</b><span>#d73875</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--brand-50)"></div><div class="meta"><b>--brand-50</b><span>#f9e6ee</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--brand-100)"></div><div class="meta"><b>--brand-100</b><span>#f5c2d7</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--brand-300)"></div><div class="meta"><b>--brand-300</b><span>#ed77a1</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--brand-500)"></div><div class="meta"><b>--brand-500</b><span>#ea4978</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--brand-700)"></div><div class="meta"><b>--brand-700</b><span>#c33d6e</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--brand-900)"></div><div class="meta"><b>--brand-900</b><span>#8c2c5f</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--brand-hover)"></div><div class="meta"><b>--brand-hover</b><span>#b7255d</span></div></div>
+        </div>
+        <div class="lbl">Secondary / neutral</div>
+        <div class="swatches">
+          <div class="sw"><div class="chip" style="background:var(--theme-secondary)"></div><div class="meta"><b>--theme-secondary</b><span>#060808</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--brand-secondary-800)"></div><div class="meta"><b>--brand-secondary-800</b><span>#292a2a</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--brand-secondary-700)"></div><div class="meta"><b>--brand-secondary-700</b><span>#464848</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--brand-secondary-400)"></div><div class="meta"><b>--brand-secondary-400</b><span>#a0a3a2</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--light-gray)"></div><div class="meta"><b>--light-gray</b><span>#dbdcdd</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--app-body-bg)"></div><div class="meta"><b>--app-body-bg</b><span>#ededed</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--lime)"></div><div class="meta"><b>--lime</b><span>#d0de47</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--white);box-shadow:inset 0 0 0 1px var(--card-border)"></div><div class="meta"><b>--white</b><span>#fff</span></div></div>
+        </div>
+      </div>
+      <template class="react">// theme18 tokens reach React as var(--*) strings
+&lt;Box bg="brand" color="white" /&gt;          // theme.colors.brand = var(--theme-brand)
+&lt;Text color="textSecondary"&gt;Caption&lt;/Text&gt;  // var(--text-secondary)</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Semantic + lifecycle">
+      <div class="vh"><span class="form">B</span>Semantic + lifecycle</div>
+      <div class="preview">
+        <div class="lbl">Status</div>
+        <div class="swatches">
+          <div class="sw"><div class="chip" style="background:var(--success)"></div><div class="meta"><b>--success</b><span>#5cb96f</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--error)"></div><div class="meta"><b>--error</b><span>#da1e28</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--warning)"></div><div class="meta"><b>--warning</b><span>#ea9522</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--info)"></div><div class="meta"><b>--info</b><span>#0054b6</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--disabled)"></div><div class="meta"><b>--disabled</b><span>#a1a1a1</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--link)"></div><div class="meta"><b>--link</b><span>#0054b6</span></div></div>
+        </div>
+        <div class="lbl">Record lifecycle</div>
+        <div class="swatches">
+          <div class="sw"><div class="chip" style="background:var(--open)"></div><div class="meta"><b>--open</b><span>#e64d40</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--inprogress)"></div><div class="meta"><b>--inprogress</b><span>#f0a547</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--closed)"></div><div class="meta"><b>--closed</b><span>#65c76d</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--followup)"></div><div class="meta"><b>--followup</b><span>#75afd9</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--hot)"></div><div class="meta"><b>--hot</b><span>#5977aa</span></div></div>
+          <div class="sw"><div class="chip" style="background:var(--cold)"></div><div class="meta"><b>--cold</b><span>#a0ced8</span></div></div>
+        </div>
+        <div class="lbl">Text on surface</div>
+        <div class="row" style="font-size:var(--font-14)">
+          <span style="color:var(--text-regular)">--text-regular</span>
+          <span style="color:var(--text-primary)">--text-primary</span>
+          <span style="color:var(--text-secondary)">--text-secondary</span>
+          <span style="color:var(--link);text-decoration:underline">--link</span>
+        </div>
+      </div>
+      <template class="react">&lt;Badge bg="success"&gt;Closed&lt;/Badge&gt;
+&lt;Text color="error"&gt;Validation failed&lt;/Text&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="typography" data-ds-component="Typography" data-ds-react="Text / Title" data-ds-skill="use-text">
+  <header><h2>Typography</h2><span class="tag react">Text · Title</span><span class="tag skill">use-text · use-title</span></header>
+  <p class="note">Poppins, 5 weights. The scale is a 1.25 ratio expressed in rem tokens <code>--font-5 … --font-76</code>. Body copy is <code>--font-12</code> in dense CRM screens and <code>--font-14</code> in marketing-weight pages.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Scale">
+      <div class="vh"><span class="form">A</span>Scale</div>
+      <div class="preview">
+        <div class="type-row"><span class="tok">--font-30 / 500</span><span style="font-size:var(--font-30);font-weight:500;line-height:var(--lh2)">Pipeline overview</span></div>
+        <div class="type-row"><span class="tok">--font-24 / 500</span><span style="font-size:var(--font-24);font-weight:500;line-height:var(--lh2)">Section heading</span></div>
+        <div class="type-row"><span class="tok">--font-20 / 500</span><span style="font-size:var(--font-20);font-weight:500">Card title</span></div>
+        <div class="type-row"><span class="tok">--font-16 / 500</span><span style="font-size:var(--font-16);font-weight:500">Subheading</span></div>
+        <div class="type-row"><span class="tok">--font-14 / 400</span><span style="font-size:var(--font-14)">Body — default control text</span></div>
+        <div class="type-row"><span class="tok">--font-12 / 400</span><span style="font-size:var(--font-12)">Dense body — grids, forms, labels</span></div>
+        <div class="type-row"><span class="tok">--font-10 / 400</span><span style="font-size:var(--font-10)">Caption, meta, timestamps</span></div>
+        <div class="type-row"><span class="tok">--font-8 / 400</span><span style="font-size:var(--font-8)">Micro — badge counts, superscripts</span></div>
+      </div>
+      <template class="react">&lt;Title as="h2" fontSize="font20" fontWeight={500}&gt;Card title&lt;/Title&gt;
+&lt;Text fontSize="font12" color="textSecondary"&gt;Dense body&lt;/Text&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Weights, leading, treatments">
+      <div class="vh"><span class="form">B</span>Weights, leading, treatments</div>
+      <div class="preview">
+        <div class="lbl">Weights</div>
+        <div class="col" style="gap:.15rem;font-size:var(--font-16)">
+          <span style="font-weight:300">300 Light — long-form reading</span>
+          <span style="font-weight:400">400 Regular — body default</span>
+          <span style="font-weight:500">500 Medium — headings &amp; emphasis</span>
+          <span style="font-weight:700">700 Bold — logo, numbers</span>
+          <span style="font-weight:900">900 Black — display only</span>
+        </div>
+        <div class="lbl">Line height</div>
+        <div class="row" style="align-items:flex-start;font-size:var(--font-12)">
+          <span style="line-height:var(--lh1);max-width:150px">--lh1 (1) tight for numeric KPIs</span>
+          <span style="line-height:var(--lh2);max-width:150px">--lh2 (1.25) headings and titles</span>
+          <span style="line-height:var(--lh3);max-width:150px">--lh3 (1.5) default body leading</span>
+          <span style="line-height:var(--lh4);max-width:150px">--lh4 (1.7) long-form paragraphs</span>
+        </div>
+        <div class="lbl">Treatments</div>
+        <div class="row" style="font-size:var(--font-12)">
+          <span style="text-transform:uppercase;letter-spacing:.08em;color:var(--mid-gray)">Overline label</span>
+          <span style="color:var(--link);text-decoration:underline;cursor:pointer">Clickable link</span>
+          <span style="text-decoration:line-through;color:var(--mid-gray)">Struck value</span>
+          <span style="font-variant-numeric:tabular-nums">₹ 12,40,000 tabular</span>
+          <span style="display:inline-block;max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">Truncated long value here</span>
+        </div>
+      </div>
+      <template class="react">&lt;Text isTruncate fontSize="font12"&gt;{longValue}&lt;/Text&gt;
+&lt;Text className="ttu" fontSize="font10" color="midGray"&gt;Overline&lt;/Text&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="spacing-radius" data-ds-component="Spacing &amp; radius" data-ds-react="Space / Box" data-ds-skill="use-space">
+  <header><h2>Spacing &amp; radius</h2><span class="tag react">Space · Box</span><span class="tag skill">use-space · use-css-utilities</span></header>
+  <p class="note">Spacing is a rem scale on a 4px rhythm. Radius is intentionally coarse: <code>--radius</code> for inputs, <code>--radius-lg</code> for buttons and panels, <code>--radius-card</code> for cards and dialogs, <code>--radius-pill</code> for chips and search.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Spacing scale">
+      <div class="vh"><span class="form">A</span>Spacing scale</div>
+      <div class="preview">
+        <div class="sp-row"><span class="tok">--spacing-4 · .25rem</span><span class="bar" style="width:4px"></span></div>
+        <div class="sp-row"><span class="tok">--spacing-8 · .5rem</span><span class="bar" style="width:8px"></span></div>
+        <div class="sp-row"><span class="tok">--spacing-12 · .75rem</span><span class="bar" style="width:12px"></span></div>
+        <div class="sp-row"><span class="tok">--spacing-16 · 1rem</span><span class="bar" style="width:16px"></span></div>
+        <div class="sp-row"><span class="tok">--spacing-20 · 1.25rem</span><span class="bar" style="width:20px"></span></div>
+        <div class="sp-row"><span class="tok">--spacing-24 · 1.5rem</span><span class="bar" style="width:24px"></span></div>
+        <div class="sp-row"><span class="tok">--spacing-32 · 2rem</span><span class="bar" style="width:32px"></span></div>
+        <div class="sp-row"><span class="tok">--spacing-48 · 3rem</span><span class="bar" style="width:48px"></span></div>
+        <div class="sp-row"><span class="tok">--spacing-64 · 4rem</span><span class="bar" style="width:64px"></span></div>
+      </div>
+      <template class="react">&lt;Box p={16} mb={24} /&gt;            // numeric = space scale index
+&lt;Space size="16" direction="vertical" /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Radius &amp; elevation pairing">
+      <div class="vh"><span class="form">B</span>Radius &amp; elevation pairing</div>
+      <div class="preview">
+        <div class="row">
+          <div style="width:88px;height:64px;background:var(--brand-50);border:1px solid var(--brand-200);border-radius:var(--radius-sm);display:grid;place-items:center;font-size:var(--font-10);color:var(--brand-900);text-align:center">--radius-sm<br>.2rem</div>
+          <div style="width:88px;height:64px;background:var(--brand-50);border:1px solid var(--brand-200);border-radius:var(--radius);display:grid;place-items:center;font-size:var(--font-10);color:var(--brand-900);text-align:center">--radius<br>inputs</div>
+          <div style="width:88px;height:64px;background:var(--brand-50);border:1px solid var(--brand-200);border-radius:var(--radius-lg);display:grid;place-items:center;font-size:var(--font-10);color:var(--brand-900);text-align:center">--radius-lg<br>buttons</div>
+          <div style="width:88px;height:64px;background:var(--brand-50);border:1px solid var(--brand-200);border-radius:var(--radius-card);display:grid;place-items:center;font-size:var(--font-10);color:var(--brand-900);text-align:center">--radius-card<br>cards</div>
+          <div style="width:88px;height:40px;background:var(--brand-50);border:1px solid var(--brand-200);border-radius:var(--radius-pill);display:grid;place-items:center;font-size:var(--font-10);color:var(--brand-900)">--radius-pill</div>
+          <div style="width:64px;height:64px;background:var(--brand-50);border:1px solid var(--brand-200);border-radius:var(--radius-circle);display:grid;place-items:center;font-size:var(--font-10);color:var(--brand-900);text-align:center">circle</div>
+        </div>
+        <div class="lbl">Elevation</div>
+        <div class="row">
+          <div style="width:96px;height:56px;background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-6);display:grid;place-items:center;font-size:var(--font-10);color:var(--text-secondary)">--shadow-6</div>
+          <div style="width:96px;height:56px;background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-4);display:grid;place-items:center;font-size:var(--font-10);color:var(--text-secondary)">--shadow-4</div>
+          <div style="width:96px;height:56px;background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-popover);display:grid;place-items:center;font-size:var(--font-10);color:var(--text-secondary)">popover</div>
+          <div style="width:96px;height:56px;background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-dropdown);display:grid;place-items:center;font-size:var(--font-10);color:var(--text-secondary)">dropdown</div>
+          <div style="width:96px;height:56px;background:var(--white);border-radius:var(--radius-lg);box-shadow:var(--shadow-5);display:grid;place-items:center;font-size:var(--font-10);color:var(--text-secondary)">--shadow-5</div>
+        </div>
+      </div>
+      <template class="react">&lt;Card borderRadius="radiusCard" boxShadow="shadow4" /&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="elevation" data-ds-component="Layer order" data-ds-react="zIndex" data-ds-skill="use-design-tokens">
+  <header><h2>Layer order</h2><span class="tag react">zIndex</span><span class="tag skill">use-design-tokens</span></header>
+  <p class="note">Stacking is fixed by token, never by an ad-hoc number. If two layers collide, one of them is using the wrong token.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Z-index ladder">
+      <div class="vh"><span class="form">A</span>Z-index ladder</div>
+      <div class="preview">
+        <div class="col" style="gap:.3rem;font-size:var(--font-12)">
+          <div class="row" style="justify-content:space-between"><span>--z-tooltip</span><code>1070</code></div>
+          <div class="row" style="justify-content:space-between"><span>--z-popover</span><code>1060</code></div>
+          <div class="row" style="justify-content:space-between"><span>--z-modal</span><code>1050</code></div>
+          <div class="row" style="justify-content:space-between"><span>--z-modal-backdrop</span><code>1040</code></div>
+          <div class="row" style="justify-content:space-between"><span>--z-fixed</span><code>1030</code></div>
+          <div class="row" style="justify-content:space-between"><span>--z-sticky</span><code>1020</code></div>
+          <div class="row" style="justify-content:space-between"><span>--z-dropdown</span><code>1000</code></div>
+        </div>
+      </div>
+      <template class="react">&lt;Box position="fixed" zIndex="zModal" /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Surface hierarchy">
+      <div class="vh"><span class="form">B</span>Surface hierarchy</div>
+      <div class="preview canvas">
+        <div style="padding:var(--spacing-12);font-size:var(--font-10);color:var(--text-secondary)">--app-body-bg — the page ground</div>
+        <div style="background:var(--white);border-radius:var(--radius-card);padding:var(--spacing-16)">
+          <div style="font-size:var(--font-10);color:var(--text-secondary);margin-bottom:var(--spacing-8)">--white sheet on --radius-card</div>
+          <div style="background:var(--white);border:1px solid var(--card-border);border-radius:var(--radius-lg);padding:var(--spacing-12);font-size:var(--font-10);color:var(--text-secondary)">
+            bordered panel — --card-border
+            <div style="margin-top:var(--spacing-8);background:var(--off-white);border-radius:var(--radius);padding:var(--spacing-8)">recessed well — --off-white</div>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Box bg="appBodyBg" p={16}&gt;
+  &lt;Card&gt;&lt;Box bg="offWhite" p={8} /&gt;&lt;/Card&gt;
+&lt;/Box&gt;</template>
+    </article>
+  </div>
+</section>

@@ -1,0 +1,649 @@
+<!-- BusinessNext DS — Data display. Generated from ds.html; do not hand-edit.
+     12 components: table, grid, kv-list, badge, avtar, progress-bar, calendar, flow-ribbon, timeline, image-gallery, chat, access
+     Every div.preview below is authoritative markup — copy it verbatim.
+     Styles come from ds.css; never restate them in a page. -->
+<section class="cmp" id="table" data-ds-component="Table" data-ds-react="Table" data-ds-skill="use-table">
+  <header><h2>Table</h2><span class="tag">.acid-table</span><span class="tag react">Table</span><span class="tag skill">use-table</span></header>
+  <p class="note">Head is <code>--brand-50</code>, rows are 2.5rem (2rem dense). Numeric columns are right-aligned and tabular. Clickable cells are blue and underlined — the house rule for anything navigable.</p>
+  <div class="variants wide">
+    <article class="variant" data-ds-form="A" data-ds-variant="Standard rows">
+      <div class="vh"><span class="form">A</span>Standard rows</div>
+      <div class="preview flush">
+        <table class="acid-table">
+          <thead><tr><th>Account</th><th>Owner</th><th>Stage</th><th>Close date</th><th class="num">Value</th><th style="width:40px"></th></tr></thead>
+          <tbody>
+            <tr><td><span class="cell-link">Acme Corporation</span></td><td>V. Singh</td><td><span class="dot-badge"><i style="background:var(--inprogress)"></i>Negotiation</span></td><td>28 Aug 2026</td><td class="num">₹ 12,40,000</td><td><i class="ri-more-2-fill"></i></td></tr>
+            <tr><td><span class="cell-link">Globex Ltd</span></td><td>A. Rao</td><td><span class="dot-badge"><i style="background:var(--followup)"></i>Proposal</span></td><td>04 Sep 2026</td><td class="num">₹ 8,10,000</td><td><i class="ri-more-2-fill"></i></td></tr>
+            <tr><td><span class="cell-link">Initech Systems</span></td><td>R. Mehta</td><td><span class="dot-badge"><i style="background:var(--closed)"></i>Closed won</span></td><td>02 Aug 2026</td><td class="num">₹ 21,00,000</td><td><i class="ri-more-2-fill"></i></td></tr>
+            <tr><td><span class="cell-link">Hooli India</span></td><td>S. Kulkarni</td><td><span class="dot-badge"><i style="background:var(--open)"></i>Qualified</span></td><td>19 Sep 2026</td><td class="num">₹ 4,75,000</td><td><i class="ri-more-2-fill"></i></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <template class="react">&lt;Table
+  columns={[
+    {key:'account', title:'Account', render:r =&gt; &lt;Text className="cell-link"&gt;{r.name}&lt;/Text&gt;},
+    {key:'value', title:'Value', align:'end', render:r =&gt; fmt(r.value)},
+  ]}
+  dataSource={rows} rowKey="id" /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Dense, selectable, with toolbar &amp; pager">
+      <div class="vh"><span class="form">B</span>Dense, selectable, with toolbar &amp; pager</div>
+      <div class="preview flush">
+        <div class="grid-toolbar">
+          <span class="ttl">Opportunities</span>
+          <span class="badge soft">4 selected</span>
+          <button class="btn btn-sm btn-secondary"><i class="ri-user-shared-line"></i> Reassign</button>
+          <button class="btn btn-sm btn-secondary"><i class="ri-download-2-line"></i> Export</button>
+          <span class="div-v" style="min-height:1.5rem"></span>
+          <span class="ic-btn"><i class="ri-search-line"></i></span>
+          <span class="ic-btn"><i class="ri-filter-3-line"></i></span>
+          <span class="ic-btn"><i class="ri-layout-column-line"></i></span>
+          <span class="ic-btn"><i class="ri-refresh-line"></i></span>
+        </div>
+        <table class="acid-table dense striped">
+          <thead><tr>
+            <th style="width:32px"><input type="checkbox" style="accent-color:var(--checkboxBg)"></th>
+            <th>Opportunity <i class="ri-arrow-up-line sort"></i></th><th>Account</th><th>Owner</th><th>Stage</th><th class="num">Prob.</th><th class="num">Value</th>
+          </tr></thead>
+          <tbody>
+            <tr class="on"><td><input type="checkbox" checked style="accent-color:var(--checkboxBg)"></td><td><span class="cell-link">Working capital renewal</span></td><td>Acme Corporation</td><td><span class="avatar xs">VS</span></td><td><span class="badge soft-warning">Negotiation</span></td><td class="num">72%</td><td class="num">₹ 12,40,000</td></tr>
+            <tr class="on"><td><input type="checkbox" checked style="accent-color:var(--checkboxBg)"></td><td><span class="cell-link">Trade finance line</span></td><td>Globex Ltd</td><td><span class="avatar xs">AR</span></td><td><span class="badge soft-info">Proposal</span></td><td class="num">48%</td><td class="num">₹ 8,10,000</td></tr>
+            <tr><td><input type="checkbox" style="accent-color:var(--checkboxBg)"></td><td><span class="cell-link">Payroll banking</span></td><td>Initech Systems</td><td><span class="avatar xs">RM</span></td><td><span class="badge soft-success">Closed won</span></td><td class="num">100%</td><td class="num">₹ 21,00,000</td></tr>
+            <tr><td><input type="checkbox" style="accent-color:var(--checkboxBg)"></td><td><span class="cell-link">Forex hedging</span></td><td>Hooli India</td><td><span class="avatar xs">SK</span></td><td><span class="badge outline">Qualified</span></td><td class="num">22%</td><td class="num">₹ 4,75,000</td></tr>
+            <tr><td><input type="checkbox" style="accent-color:var(--checkboxBg)"></td><td><span class="cell-link">Cash management</span></td><td>Vehement Capital</td><td><span class="avatar xs">DP</span></td><td><span class="badge soft-error">Lost</span></td><td class="num">0%</td><td class="num">₹ 6,30,000</td></tr>
+          </tbody>
+        </table>
+        <div class="grid-foot">
+          <span>Showing 1–5 of 248</span>
+          <span class="div-v"></span>
+          <span>Rows <span class="select-face" style="display:inline-flex;width:auto;height:1.5rem;padding:0 .35rem;font-size:var(--font-10)">25 <i class="ri-arrow-down-s-line"></i></span></span>
+          <span class="pager"><span><i class="ri-arrow-left-s-line"></i></span><span class="on">1</span><span>2</span><span>3</span><span>…</span><span>10</span><span><i class="ri-arrow-right-s-line"></i></span></span>
+        </div>
+      </div>
+      <template class="react">&lt;Table size="small" striped
+  rowSelection={{selectedKeys, onChange}}
+  toolbar={&lt;GridToolbar /&gt;}
+  pagination={{page, pageSize:25, total:248}} /&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="grid" data-ds-component="Data grid views" data-ds-react="Grid" data-ds-skill="use-grid">
+  <header><h2>Data grid views</h2><span class="tag react">Grid</span><span class="tag skill">use-grid</span></header>
+  <p class="note">The same record set in the two alternate views a list page offers beside the table: card list and kanban board.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Card list">
+      <div class="vh"><span class="form">A</span>Card list</div>
+      <div class="preview canvas">
+        <div class="col">
+          <div class="rec-card">
+            <span class="avatar lg brand">AC</span>
+            <div class="body">
+              <div class="nm">Working capital renewal</div>
+              <div class="sub">Acme Corporation · ₹ 12,40,000</div>
+              <div class="foot"><span><i class="ri-user-line"></i> V. Singh</span><span><i class="ri-calendar-line"></i> 28 Aug</span><span class="badge soft-warning">Negotiation</span></div>
+            </div>
+            <button class="btn btn-sm btn-text btn-circle"><i class="ri-more-2-fill"></i></button>
+          </div>
+          <div class="rec-card">
+            <span class="avatar lg" style="background:var(--info)">GL</span>
+            <div class="body">
+              <div class="nm">Trade finance line</div>
+              <div class="sub">Globex Ltd · ₹ 8,10,000</div>
+              <div class="foot"><span><i class="ri-user-line"></i> A. Rao</span><span><i class="ri-calendar-line"></i> 04 Sep</span><span class="badge soft-info">Proposal</span></div>
+            </div>
+            <button class="btn btn-sm btn-text btn-circle"><i class="ri-more-2-fill"></i></button>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Grid view="card" dataSource={rows}
+  renderCard={r =&gt; &lt;RecordCard record={r} /&gt;} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Kanban board">
+      <div class="vh"><span class="form">B</span>Kanban board</div>
+      <div class="preview canvas">
+        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--spacing-8)">
+          <div>
+            <div class="row" style="justify-content:space-between;padding:0 .25rem .35rem;font-size:var(--font-10);text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary)"><span>Qualified</span><span class="badge count outline">3</span></div>
+            <div class="col" style="gap:.4rem">
+              <div class="acid-card flat"><div class="acid-card-body" style="padding:.6rem"><b style="color:var(--text-primary);font-size:var(--font-12)">Forex hedging</b><div>Hooli India</div><div class="row" style="justify-content:space-between;margin-top:.35rem"><span class="avatar xs">SK</span><span>₹ 4.75 L</span></div></div></div>
+              <div class="acid-card flat"><div class="acid-card-body" style="padding:.6rem"><b style="color:var(--text-primary);font-size:var(--font-12)">Merchant POS</b><div>Soylent Corp</div><div class="row" style="justify-content:space-between;margin-top:.35rem"><span class="avatar xs">VS</span><span>₹ 1.90 L</span></div></div></div>
+            </div>
+          </div>
+          <div>
+            <div class="row" style="justify-content:space-between;padding:0 .25rem .35rem;font-size:var(--font-10);text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary)"><span>Proposal</span><span class="badge count outline">2</span></div>
+            <div class="col" style="gap:.4rem">
+              <div class="acid-card flat"><div class="acid-card-body" style="padding:.6rem"><b style="color:var(--text-primary);font-size:var(--font-12)">Trade finance line</b><div>Globex Ltd</div><div class="row" style="justify-content:space-between;margin-top:.35rem"><span class="avatar xs">AR</span><span>₹ 8.10 L</span></div></div></div>
+            </div>
+          </div>
+          <div>
+            <div class="row" style="justify-content:space-between;padding:0 .25rem .35rem;font-size:var(--font-10);text-transform:uppercase;letter-spacing:.06em;color:var(--text-secondary)"><span>Negotiation</span><span class="badge count">1</span></div>
+            <div class="col" style="gap:.4rem">
+              <div class="acid-card flat" style="border-inline-start:3px solid var(--theme-brand)"><div class="acid-card-body" style="padding:.6rem"><b style="color:var(--text-primary);font-size:var(--font-12)">Working capital renewal</b><div>Acme Corporation</div><div class="row" style="justify-content:space-between;margin-top:.35rem"><span class="avatar xs">VS</span><span>₹ 12.40 L</span></div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Grid view="kanban" groupBy="stage" columns={stages}
+  dataSource={rows} onCardDrop={move} /&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="kv-list" data-ds-component="Key / value list" data-ds-react="Text · Div" data-ds-skill="use-text">
+  <header><h2>Key / value list</h2><span class="tag">.kv</span></header>
+  <p class="note">The read view of a record. Never show an empty value as a blank cell — use an em dash so the reader knows nothing is missing from the render.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Two column">
+      <div class="vh"><span class="form">A</span>Two column</div>
+      <div class="preview">
+        <dl class="kv">
+          <dt>Account owner</dt><dd>V. Singh</dd>
+          <dt>Industry</dt><dd>Manufacturing</dd>
+          <dt>Annual revenue</dt><dd>₹ 42.6 Cr</dd>
+          <dt>Credit rating</dt><dd><span class="badge soft-success">AA−</span></dd>
+          <dt>GSTIN</dt><dd>27AABCU9603R1ZM</dd>
+          <dt>Parent account</dt><dd><span class="cell-link">Acme Global Holdings</span></dd>
+          <dt>Relationship since</dt><dd>Mar 2019</dd>
+          <dt>Secondary contact</dt><dd style="color:var(--mid-gray)">—</dd>
+        </dl>
+      </div>
+      <template class="react">&lt;Box display="grid" gridTemplateColumns="auto 1fr" gridGap="4px 16px"&gt;
+  {fields.map(f =&gt; (&lt;&gt;
+    &lt;Text color="textSecondary"&gt;{f.label}&lt;/Text&gt;
+    &lt;Text&gt;{f.value ?? '—'}&lt;/Text&gt;&lt;/&gt;))}
+&lt;/Box&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Stacked label-over-value">
+      <div class="vh"><span class="form">B</span>Stacked label-over-value</div>
+      <div class="preview">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:var(--spacing-16)">
+          <dl class="kv stacked"><dt>Stage</dt><dd><span class="badge soft-warning">Negotiation</span></dd></dl>
+          <dl class="kv stacked"><dt>Value</dt><dd style="font-size:var(--font-16);font-weight:500">₹ 12,40,000</dd></dl>
+          <dl class="kv stacked"><dt>Probability</dt><dd>72%</dd></dl>
+          <dl class="kv stacked"><dt>Close date</dt><dd>28 Aug 2026</dd></dl>
+          <dl class="kv stacked"><dt>Owner</dt><dd><span class="row" style="gap:.35rem"><span class="avatar xs">AR</span> A. Rao</span></dd></dl>
+          <dl class="kv stacked"><dt>Source</dt><dd>Referral</dd></dl>
+        </div>
+      </div>
+      <template class="react">&lt;Box display="grid" gridTemplateColumns="repeat(auto-fit,minmax(140px,1fr))" gridGap={16}&gt;
+  {summary.map(f =&gt; &lt;Stat key={f.label} label={f.label} value={f.value} /&gt;)}
+&lt;/Box&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="badge" data-ds-component="Badge" data-ds-react="Badge" data-ds-skill="use-badge">
+  <header><h2>Badge</h2><span class="tag">.badge · .dot-badge</span><span class="tag react">Badge</span><span class="tag skill">use-badge</span></header>
+  <p class="note">Soft badges for status inside dense grids, solid for counts and alerts. A dot badge is the lightest form — use it when the label already says everything.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Status badges">
+      <div class="vh"><span class="form">A</span>Status badges</div>
+      <div class="preview">
+        <div class="lbl">Soft</div>
+        <div class="row">
+          <span class="badge soft">Draft</span>
+          <span class="badge soft-success">Approved</span>
+          <span class="badge soft-warning">Pending</span>
+          <span class="badge soft-error">Rejected</span>
+          <span class="badge soft-info">In review</span>
+          <span class="badge outline">Archived</span>
+        </div>
+        <div class="lbl">Solid</div>
+        <div class="row">
+          <span class="badge">Brand</span>
+          <span class="badge sq" style="background:var(--theme-secondary)">Square</span>
+          <span class="badge lg" style="background:var(--success)">Large</span>
+          <span class="badge" style="background:var(--warning)"><i class="ri-time-line"></i> SLA 2h</span>
+        </div>
+        <div class="lbl">Dot</div>
+        <div class="row">
+          <span class="dot-badge"><i style="background:var(--open)"></i>Open</span>
+          <span class="dot-badge"><i style="background:var(--inprogress)"></i>In progress</span>
+          <span class="dot-badge"><i style="background:var(--closed)"></i>Closed</span>
+          <span class="dot-badge"><i style="background:var(--followup)"></i>Follow-up</span>
+          <span class="dot-badge"><i style="background:var(--light-silver)"></i>Inactive</span>
+        </div>
+      </div>
+      <template class="react">&lt;Badge variant="soft" tone="success"&gt;Approved&lt;/Badge&gt;
+&lt;Badge variant="dot" tone="inprogress"&gt;In progress&lt;/Badge&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Counts &amp; overlays">
+      <div class="vh"><span class="form">B</span>Counts &amp; overlays</div>
+      <div class="preview">
+        <div class="lbl">Counts</div>
+        <div class="row">
+          <span class="badge count">3</span>
+          <span class="badge count" style="background:var(--error)">12</span>
+          <span class="badge count soft">99+</span>
+          <span class="badge count outline">0</span>
+        </div>
+        <div class="lbl">On an icon or avatar</div>
+        <div class="row" style="gap:var(--spacing-20)">
+          <span class="badge-wrap"><i class="ri-notification-3-line" style="font-size:22px;color:var(--text-primary)"></i><span class="badge count" style="background:var(--error)">7</span></span>
+          <span class="badge-wrap"><i class="ri-mail-line" style="font-size:22px;color:var(--text-primary)"></i><span class="badge count">3</span></span>
+          <span class="badge-wrap"><span class="avatar">VS</span><span class="badge count" style="background:var(--success)"><i class="ri-check-line"></i></span></span>
+          <span class="presence"><span class="avatar">AR</span></span>
+          <span class="presence away"><span class="avatar">RM</span></span>
+          <span class="presence off"><span class="avatar">DP</span></span>
+        </div>
+        <div class="lbl">In a tab or nav item</div>
+        <div class="tabs">
+          <span class="trg active">Inbox <span class="cnt">12</span></span>
+          <span class="trg">Assigned <span class="cnt">4</span></span>
+          <span class="trg">Closed</span>
+        </div>
+      </div>
+      <template class="react">&lt;Badge count={7} tone="error"&gt;&lt;Icon name="notification-3-line" /&gt;&lt;/Badge&gt;
+&lt;Avtar presence="online"&gt;AR&lt;/Avtar&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="avtar" data-ds-component="Avatar" data-ds-react="Avtar" data-ds-skill="use-avatar">
+  <header><h2>Avatar</h2><span class="tag">.avatar</span><span class="tag react">Avtar</span><span class="tag skill">use-avatar</span></header>
+  <p class="note">Initials are the fallback and the norm — two letters, never three. Square avatars mean an organisation; circles mean a person.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Sizes &amp; shapes">
+      <div class="vh"><span class="form">A</span>Sizes &amp; shapes</div>
+      <div class="preview">
+        <div class="lbl">Circle — people</div>
+        <div class="row" style="align-items:flex-end">
+          <span class="avatar xs">VS</span>
+          <span class="avatar sm">VS</span>
+          <span class="avatar">VS</span>
+          <span class="avatar lg brand">VS</span>
+          <span class="avatar xl brand">VS</span>
+        </div>
+        <div class="lbl">Square — organisations</div>
+        <div class="row" style="align-items:flex-end">
+          <span class="avatar sq sm" style="background:var(--info)">AC</span>
+          <span class="avatar sq" style="background:var(--purple)">GL</span>
+          <span class="avatar sq lg" style="background:var(--dark-green)">IS</span>
+        </div>
+        <div class="lbl">Icon &amp; empty</div>
+        <div class="row">
+          <span class="avatar" style="background:var(--brand-secondary-400)"><i class="ri-user-line"></i></span>
+          <span class="avatar lime"><i class="ri-robot-2-line"></i></span>
+          <span class="avatar" style="background:var(--light-gray);color:var(--mid-gray)"><i class="ri-user-add-line"></i></span>
+        </div>
+      </div>
+      <template class="react">&lt;Avtar size="lg" variant="brand"&gt;VS&lt;/Avtar&gt;
+&lt;Avtar shape="square" bg="info"&gt;AC&lt;/Avtar&gt;
+&lt;Avtar icon="user-line" /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Groups &amp; identity rows">
+      <div class="vh"><span class="form">B</span>Groups &amp; identity rows</div>
+      <div class="preview">
+        <div class="lbl">Stacked group</div>
+        <div class="row">
+          <span class="avatar-grp">
+            <span class="avatar sm brand">VS</span>
+            <span class="avatar sm" style="background:var(--info)">AR</span>
+            <span class="avatar sm" style="background:var(--purple)">RM</span>
+            <span class="avatar sm" style="background:var(--light-silver);color:var(--text-primary)">+5</span>
+          </span>
+          <span class="hint">8 people on this deal</span>
+        </div>
+        <div class="lbl">Identity row</div>
+        <div class="col" style="gap:.5rem">
+          <div class="row" style="gap:.6rem">
+            <span class="presence"><span class="avatar">AR</span></span>
+            <span><b style="font-weight:500">A. Rao</b><br><span class="hint">Relationship manager · West</span></span>
+          </div>
+          <div class="row" style="gap:.6rem">
+            <span class="presence away"><span class="avatar" style="background:var(--purple)">RM</span></span>
+            <span><b style="font-weight:500">R. Mehta</b><br><span class="hint">Credit analyst · away until 15:00</span></span>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Avtar.Group max={3} size="sm" items={team} /&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="progress-bar" data-ds-component="Progress" data-ds-react="ProgressBar" data-ds-skill="use-progress-bar">
+  <header><h2>Progress</h2><span class="tag">.prog · .steps</span><span class="tag react">ProgressBar</span><span class="tag skill">use-progress-bar</span></header>
+  <p class="note">Determinate progress always shows a number. Form B is the step indicator for multi-page flows — the current step is brand, completed steps are success.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Bars &amp; rings">
+      <div class="vh"><span class="form">A</span>Bars &amp; rings</div>
+      <div class="preview">
+        <div class="lbl">Linear</div>
+        <div class="col" style="gap:.6rem">
+          <div><div class="prog-label"><span>Quota attainment</span><span>72%</span></div><div class="prog"><i style="width:72%"></i></div></div>
+          <div><div class="prog-label"><span>Data quality</span><span>91%</span></div><div class="prog"><i class="success" style="width:91%"></i></div></div>
+          <div><div class="prog-label"><span>Storage used</span><span>84%</span></div><div class="prog lg"><i class="warning" style="width:84%"></i></div></div>
+          <div><div class="prog-label"><span>SLA breaches</span><span>12%</span></div><div class="prog"><i class="error" style="width:12%"></i></div></div>
+        </div>
+        <div class="lbl">Stacked composition</div>
+        <div class="prog-multi">
+          <i style="width:46%;background:var(--success)"></i>
+          <i style="width:28%;background:var(--warning)"></i>
+          <i style="width:14%;background:var(--error)"></i>
+        </div>
+        <div class="row" style="margin-top:.4rem;font-size:var(--font-10);color:var(--text-secondary)">
+          <span class="dot-badge"><i style="background:var(--success)"></i>Won 46%</span>
+          <span class="dot-badge"><i style="background:var(--warning)"></i>Open 28%</span>
+          <span class="dot-badge"><i style="background:var(--error)"></i>Lost 14%</span>
+        </div>
+        <div class="lbl">Ring</div>
+        <div class="row" style="gap:var(--spacing-16)">
+          <span class="prog-ring" style="background:conic-gradient(var(--theme-brand) 72%, var(--near-white) 0)"><span style="background:var(--white);width:48px;height:48px;border-radius:50%;display:grid;place-items:center">72%</span></span>
+          <span class="prog-ring" style="background:conic-gradient(var(--success) 91%, var(--near-white) 0)"><span style="background:var(--white);width:48px;height:48px;border-radius:50%;display:grid;place-items:center">91%</span></span>
+          <span class="spinner lg"></span>
+        </div>
+      </div>
+      <template class="react">&lt;ProgressBar value={72} showValue label="Quota attainment" /&gt;
+&lt;ProgressBar variant="ring" value={91} tone="success" /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Step indicator">
+      <div class="vh"><span class="form">B</span>Step indicator</div>
+      <div class="preview">
+        <div class="steps">
+          <span class="st done"><span class="n"><i class="ri-check-line"></i></span> Customer</span>
+          <span class="bar"></span>
+          <span class="st done"><span class="n"><i class="ri-check-line"></i></span> Product</span>
+          <span class="bar"></span>
+          <span class="st on"><span class="n">3</span> Pricing</span>
+          <span class="bar"></span>
+          <span class="st"><span class="n">4</span> Approval</span>
+          <span class="bar"></span>
+          <span class="st"><span class="n">5</span> Review</span>
+        </div>
+        <div class="lbl">Vertical</div>
+        <div class="timeline">
+          <div class="ev done"><b>Customer verified</b><span class="t">KYC matched — 20 Aug, 09:14</span></div>
+          <div class="ev done"><b>Product selected</b><span class="t">Working capital — 20 Aug, 09:22</span></div>
+          <div class="ev"><b>Pricing in progress</b><span class="t">Awaiting rate desk</span></div>
+          <div class="ev"><b>Approval</b><span class="t">Not started</span></div>
+        </div>
+      </div>
+      <template class="react">&lt;Steps current={2} items={[
+  {title:'Customer'},{title:'Product'},{title:'Pricing'},{title:'Approval'}
+]} /&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="calendar" data-ds-component="Calendar" data-ds-react="Calendar" data-ds-skill="use-calendar">
+  <header><h2>Calendar</h2><span class="tag">.cal-week</span><span class="tag react">Calendar</span><span class="tag skill">use-calendar</span></header>
+  <p class="note">Form A is the month grid with event dots for a dense overview. Form B is the week/agenda grid where events carry a coloured leading edge by type.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Month with event dots">
+      <div class="vh"><span class="form">A</span>Month with event dots</div>
+      <div class="preview">
+        <div class="cal" style="width:100%;max-width:340px">
+          <div class="hd"><i class="ri-arrow-left-s-line"></i><b>August 2026</b><i class="ri-arrow-right-s-line"></i></div>
+          <div class="grid">
+            <span class="dow">M</span><span class="dow">T</span><span class="dow">W</span><span class="dow">T</span><span class="dow">F</span><span class="dow">S</span><span class="dow">S</span>
+            <span class="d mut">27</span><span class="d mut">28</span><span class="d mut">29</span><span class="d mut">30</span><span class="d mut">31</span><span class="d">1</span><span class="d">2</span>
+            <span class="d">3</span><span class="d">4</span><span class="d">5</span><span class="d">6</span><span class="d">7</span><span class="d">8</span><span class="d">9</span>
+            <span class="d">10</span><span class="d">11</span><span class="d">12</span><span class="d">13</span><span class="d">14</span><span class="d">15</span><span class="d">16</span>
+            <span class="d">17</span><span class="d">18</span><span class="d">19</span><span class="d today">20</span><span class="d">21</span><span class="d">22</span><span class="d">23</span>
+            <span class="d">24</span><span class="d">25</span><span class="d">26</span><span class="d">27</span><span class="d on">28</span><span class="d">29</span><span class="d">30</span>
+          </div>
+          <div class="ft" style="justify-content:flex-start;gap:var(--spacing-12);font-size:var(--font-10);color:var(--text-secondary)">
+            <span class="dot-badge"><i style="background:var(--theme-brand)"></i>Meetings</span>
+            <span class="dot-badge"><i style="background:var(--warning)"></i>Follow-ups</span>
+            <span class="dot-badge"><i style="background:var(--success)"></i>Closures</span>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Calendar mode="month" value={date} events={events}
+  onSelect={setDate} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Week agenda">
+      <div class="vh"><span class="form">B</span>Week agenda</div>
+      <div class="preview">
+        <div class="cal-week">
+          <div class="hd"><div></div><div>Mon 17</div><div>Tue 18</div><div>Wed 19</div><div>Thu 20</div><div>Fri 21</div></div>
+          <div class="bdy">
+            <div>09:00</div><div></div><div><span class="ev">Acme — review</span></div><div></div><div></div><div></div>
+            <div>10:00</div><div><span class="ev warm">Follow-up: Hooli</span></div><div></div><div></div><div><span class="ev">Rate desk sync</span></div><div></div>
+            <div>11:00</div><div></div><div></div><div><span class="ev">Globex proposal</span></div><div></div><div><span class="ev warm">Credit review</span></div>
+            <div>12:00</div><div></div><div></div><div></div><div></div><div></div>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Calendar mode="week" events={events} onEventClick={open} /&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="flow-ribbon" data-ds-component="Flow ribbon" data-ds-react="FlowRibbon" data-ds-skill="use-flow-ribbon">
+  <header><h2>Flow ribbon</h2><span class="tag">.ribbon</span><span class="tag react">FlowRibbon</span><span class="tag skill">use-flow-ribbon</span></header>
+  <p class="note">The stage pipeline on a record. Completed stages are success, the current stage is brand, the rest are neutral — three states, no more.</p>
+  <div class="variants wide">
+    <article class="variant" data-ds-form="A" data-ds-variant="Sales pipeline">
+      <div class="vh"><span class="form">A</span>Sales pipeline</div>
+      <div class="preview">
+        <div class="ribbon">
+          <span class="stg done">Lead</span>
+          <span class="stg done">Qualified</span>
+          <span class="stg done">Proposal</span>
+          <span class="stg on">Negotiation</span>
+          <span class="stg">Closed won</span>
+        </div>
+      </div>
+      <template class="react">&lt;FlowRibbon stages={stages} current="negotiation" /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Service workflow with meta">
+      <div class="vh"><span class="form">B</span>Service workflow with meta</div>
+      <div class="preview">
+        <div class="ribbon">
+          <span class="stg done">Logged</span>
+          <span class="stg done">Triaged</span>
+          <span class="stg on">With engineering</span>
+          <span class="stg">Customer verify</span>
+          <span class="stg">Resolved</span>
+        </div>
+        <div class="row" style="justify-content:space-between;margin-top:var(--spacing-12);font-size:var(--font-12)">
+          <span class="row" style="gap:var(--spacing-16)">
+            <span>Age <b>4d 6h</b></span>
+            <span>Owner <b>R. Mehta</b></span>
+            <span>Priority <span class="badge soft-error">P1</span></span>
+          </span>
+          <span class="badge soft-warning"><i class="ri-time-line"></i> SLA breaches in 2h</span>
+        </div>
+      </div>
+      <template class="react">&lt;FlowRibbon stages={workflow} current="engineering"
+  footer={&lt;SlaMeta ticket={ticket} /&gt;} /&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="timeline" data-ds-component="Timeline" data-ds-react="Div" data-ds-skill="use-div">
+  <header><h2>Timeline</h2><span class="tag">.timeline</span></header>
+  <p class="note">Newest first for activity feeds; oldest first for audit trails where the sequence is the point.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Activity feed">
+      <div class="vh"><span class="form">A</span>Activity feed</div>
+      <div class="preview">
+        <div class="timeline">
+          <div class="ev done"><b>Proposal v3 sent</b><span class="t">Today, 10:24 · V. Singh</span></div>
+          <div class="ev done"><b>Call logged — 22 min</b><span class="t">Yesterday, 16:05 · A. Rao</span></div>
+          <div class="ev done"><b>Stage moved to Negotiation</b><span class="t">18 Aug, 11:40 · system</span></div>
+          <div class="ev"><b>Follow-up due</b><span class="t">21 Aug · assigned to A. Rao</span></div>
+        </div>
+      </div>
+      <template class="react">&lt;Timeline items={activity} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Audit trail with detail">
+      <div class="vh"><span class="form">B</span>Audit trail with detail</div>
+      <div class="preview">
+        <div class="timeline">
+          <div class="ev done">
+            <b>Record created</b><span class="t">02 Aug 2026, 09:14 · V. Singh</span>
+          </div>
+          <div class="ev done">
+            <b>Value changed</b><span class="t">12 Aug 2026, 14:02 · A. Rao</span>
+            <div class="row" style="gap:.4rem;margin-top:.25rem;font-size:var(--font-10)">
+              <span class="tag grey" style="text-decoration:line-through">₹ 9,80,000</span>
+              <i class="ri-arrow-right-line" style="color:var(--mid-gray)"></i>
+              <span class="tag">₹ 12,40,000</span>
+            </div>
+          </div>
+          <div class="ev done">
+            <b>Discount approved</b><span class="t">18 Aug 2026, 11:40 · R. Mehta</span>
+            <div style="margin-top:.25rem"><span class="badge soft-success">8% — within delegated authority</span></div>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Timeline variant="audit" items={auditLog}
+  renderChange={c =&gt; &lt;FieldDiff from={c.from} to={c.to} /&gt;} /&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="image-gallery" data-ds-component="Image gallery" data-ds-react="ImageGallary" data-ds-skill="use-image-gallery">
+  <header><h2>Image gallery</h2><span class="tag">.gallery</span><span class="tag react">ImageGallary</span><span class="tag skill">use-image-gallery</span></header>
+  <p class="note">Square thumbnails so a mixed set of aspect ratios still reads as a grid. The selected thumb gets a brand ring, not a border colour change.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Thumbnail grid">
+      <div class="vh"><span class="form">A</span>Thumbnail grid</div>
+      <div class="preview">
+        <div class="gallery">
+          <span class="th on"><i class="ri-image-line"></i></span>
+          <span class="th"><i class="ri-image-line"></i></span>
+          <span class="th"><i class="ri-file-pdf-2-line"></i></span>
+          <span class="th"><i class="ri-image-line"></i></span>
+          <span class="th"><i class="ri-video-line"></i></span>
+          <span class="th" style="background:var(--off-white);color:var(--text-secondary);font-size:var(--font-12)">+7</span>
+        </div>
+      </div>
+      <template class="react">&lt;ImageGallary items={media} selected={idx} onSelect={setIdx} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Viewer with filmstrip">
+      <div class="vh"><span class="form">B</span>Viewer with filmstrip</div>
+      <div class="preview">
+        <div style="background:var(--theme-secondary);border-radius:var(--radius-lg);padding:var(--spacing-12);text-align:center">
+          <div style="height:120px;display:grid;place-items:center;color:var(--brand-secondary-500);font-size:34px"><i class="ri-image-line"></i></div>
+          <div class="row" style="justify-content:center;gap:var(--spacing-8)">
+            <button class="btn btn-sm btn-text btn-circle" style="color:#fff"><i class="ri-arrow-left-s-line"></i></button>
+            <span style="color:var(--light-silver);font-size:var(--font-10);align-self:center">2 / 13</span>
+            <button class="btn btn-sm btn-text btn-circle" style="color:#fff"><i class="ri-arrow-right-s-line"></i></button>
+            <span class="div-v" style="background:var(--dark-gray)"></span>
+            <button class="btn btn-sm btn-text btn-circle" style="color:#fff"><i class="ri-zoom-in-line"></i></button>
+            <button class="btn btn-sm btn-text btn-circle" style="color:#fff"><i class="ri-download-2-line"></i></button>
+          </div>
+        </div>
+        <div class="gallery" style="margin-top:.5rem;grid-template-columns:repeat(auto-fill,minmax(56px,1fr))">
+          <span class="th"><i class="ri-image-line"></i></span>
+          <span class="th on"><i class="ri-image-line"></i></span>
+          <span class="th"><i class="ri-image-line"></i></span>
+          <span class="th"><i class="ri-image-line"></i></span>
+        </div>
+      </div>
+      <template class="react">&lt;ImageGallary variant="viewer" items={media} showFilmstrip /&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="chat" data-ds-component="Chat" data-ds-react="Chat" data-ds-skill="use-chat">
+  <header><h2>Chat</h2><span class="tag">.chat</span><span class="tag react">Chat</span><span class="tag skill">use-chat</span></header>
+  <p class="note">Own messages are brand-filled and right-aligned; everything received is a white card on the left. Form B is the agent/assistant thread.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Conversation">
+      <div class="vh"><span class="form">A</span>Conversation</div>
+      <div class="preview">
+        <div class="chat">
+          <div class="hd"><span class="presence"><span class="avatar sm">AR</span></span> <b style="font-weight:500">A. Rao</b> <span class="hint" style="margin-inline-start:auto">Online</span></div>
+          <div class="bdy">
+            <div class="msg">Have we heard back on the revised pricing?<span class="t">10:02</span></div>
+            <div class="msg me">Sent v3 this morning — waiting on the rate desk.<span class="t">10:04</span></div>
+            <div class="msg">Perfect. I'll hold the review until Thursday.<span class="t">10:05</span></div>
+          </div>
+          <div class="composer">
+            <input class="inp" placeholder="Write a message…">
+            <button class="btn btn-sm btn-text btn-circle"><i class="ri-attachment-2"></i></button>
+            <button class="btn btn-sm btn-brand btn-circle"><i class="ri-send-plane-fill"></i></button>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Chat messages={messages} currentUserId={me.id}
+  onSend={send} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Assistant thread">
+      <div class="vh"><span class="form">B</span>Assistant thread</div>
+      <div class="preview">
+        <div class="chat">
+          <div class="hd"><span class="avatar sm lime"><i class="ri-robot-2-line"></i></span> <b style="font-weight:500">BusinessNext Assistant</b></div>
+          <div class="bdy">
+            <div class="msg me">Summarise this account's open risks.<span class="t">10:12</span></div>
+            <div class="msg" style="max-width:92%">
+              Three items need attention:
+              <ul style="margin:.35rem 0 0;padding-inline-start:1.1rem">
+                <li>Credit review overdue by 6 days</li>
+                <li>Discount 8% pending regional sign-off</li>
+                <li>Primary contact unreachable since 12 Aug</li>
+              </ul>
+              <span class="t">10:12</span>
+            </div>
+            <div class="agentic" style="align-self:flex-start"><span class="glow"></span> Checking the credit system…</div>
+          </div>
+          <div class="composer">
+            <input class="inp" placeholder="Ask about this record…">
+            <button class="btn btn-sm btn-brand btn-circle"><i class="ri-send-plane-fill"></i></button>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Chat variant="assistant" messages={thread}
+  streaming={isStreaming} onSend={ask} /&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="access" data-ds-component="Access" data-ds-react="Access" data-ds-skill="use-access">
+  <header><h2>Access</h2><span class="tag">.acl</span><span class="tag react">Access</span><span class="tag skill">use-access</span></header>
+  <p class="note">Who can see or do what. When permission is denied, say why and who to ask — never render a dead control with no explanation.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Share list">
+      <div class="vh"><span class="form">A</span>Share list</div>
+      <div class="preview">
+        <div class="col" style="gap:.5rem">
+          <div class="acl">
+            <span class="avatar sm brand">VS</span>
+            <span class="who"><b>V. Singh</b><span>vinod.singh@businessnext.com</span></span>
+            <span class="badge soft">Owner</span>
+          </div>
+          <div class="acl">
+            <span class="avatar sm" style="background:var(--info)">AR</span>
+            <span class="who"><b>A. Rao</b><span>Relationship manager</span></span>
+            <span class="select-face" style="width:auto;height:1.75rem;font-size:var(--font-10)">Can edit <i class="ri-arrow-down-s-line caret"></i></span>
+          </div>
+          <div class="acl">
+            <span class="avatar sm sq" style="background:var(--purple)"><i class="ri-team-line"></i></span>
+            <span class="who"><b>Credit team</b><span>12 members</span></span>
+            <span class="select-face" style="width:auto;height:1.75rem;font-size:var(--font-10)">Can view <i class="ri-arrow-down-s-line caret"></i></span>
+          </div>
+          <button class="btn btn-sm btn-secondary" style="align-self:flex-start"><i class="ri-user-add-line"></i> Add people or teams</button>
+        </div>
+      </div>
+      <template class="react">&lt;Access.List entries={acl} onRoleChange={setRole} onAdd={invite} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Denied state">
+      <div class="vh"><span class="form">B</span>Denied state</div>
+      <div class="preview">
+        <div class="empty">
+          <i class="ri-lock-2-line ic"></i>
+          <b>You don't have access to this record</b>
+          <p>Financial details are restricted to the owning team and the credit desk.</p>
+          <div class="row" style="justify-content:center">
+            <button class="btn btn-sm btn-brand"><i class="ri-mail-send-line"></i> Request access</button>
+            <button class="btn btn-sm btn-secondary">Back to list</button>
+          </div>
+        </div>
+        <div class="lbl">Inline field-level restriction</div>
+        <div class="field" style="max-width:260px">
+          <label>Credit limit</label>
+          <div class="select-face" style="background:var(--near-white);color:var(--mid-gray);pointer-events:none">Restricted <i class="ri-lock-line caret"></i></div>
+          <span class="hint">Ask the credit desk to unmask this field</span>
+        </div>
+      </div>
+      <template class="react">&lt;Access require="finance.read" fallback={&lt;AccessDenied /&gt;}&gt;
+  &lt;CreditLimit value={limit} /&gt;
+&lt;/Access&gt;</template>
+    </article>
+  </div>
+</section>

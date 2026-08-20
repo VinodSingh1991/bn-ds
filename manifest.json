@@ -1,0 +1,608 @@
+{
+  "designSystem": "BusinessNext",
+  "theme": "theme18",
+  "brand": "#d73875",
+  "base": "https://raw.githubusercontent.com/VinodSingh1991/bn-ds/main/",
+  "stylesheet": "https://cdn.jsdelivr.net/gh/VinodSingh1991/bn-ds@main/ds.css",
+  "iconSet": {
+    "name": "Remix Icon",
+    "url": "https://remixicon.com",
+    "usage": "<i class=\"ri-NAME\"></i>"
+  },
+  "reactImport": "import { Button, Card, Input } from 'crmnextUi';",
+  "sources": {
+    "tokens": "cssmodules/scss/theme/theme18/_theme.scss",
+    "baseTokens": "cssmodules/scss/design-tokens/variables/",
+    "widgets": "businessnext-monorepo/projects/apps/base-ui/src/ds-ui/widgets/",
+    "utilities": "cssmodules/scss/utilities/"
+  },
+  "contract": {
+    "component": "section.cmp[data-ds-component][data-ds-react][data-ds-skill]",
+    "form": "article.variant[data-ds-form=A|B][data-ds-variant]",
+    "markup": "div.preview -- authoritative HTML, copy verbatim",
+    "react": "template.react -- crmnextUi equivalent"
+  },
+  "componentCount": 58,
+  "groups": [
+    {
+      "id": "g-foundations",
+      "name": "Foundations",
+      "file": "foundations.html",
+      "components": [
+        "color-tokens",
+        "typography",
+        "spacing-radius",
+        "elevation"
+      ]
+    },
+    {
+      "id": "g-shell",
+      "name": "App shell",
+      "file": "shell.html",
+      "components": [
+        "app-header",
+        "side-nav",
+        "breadcrumb",
+        "page-header",
+        "tab",
+        "app-footer",
+        "app-shell"
+      ]
+    },
+    {
+      "id": "g-layout",
+      "name": "Layout",
+      "file": "layout.html",
+      "components": [
+        "grid-system",
+        "card",
+        "accordion",
+        "divider",
+        "scroller",
+        "container"
+      ]
+    },
+    {
+      "id": "g-forms",
+      "name": "Forms &amp; actions",
+      "file": "forms.html",
+      "components": [
+        "button",
+        "button-group",
+        "input",
+        "textarea",
+        "select",
+        "multi-tag",
+        "checkbox",
+        "radio",
+        "switch",
+        "dropdown",
+        "datepicker",
+        "time-picker",
+        "slider",
+        "rating",
+        "fileupload",
+        "color-picker",
+        "mention-input",
+        "transfer-list",
+        "form"
+      ]
+    },
+    {
+      "id": "g-data",
+      "name": "Data display",
+      "file": "data.html",
+      "components": [
+        "table",
+        "grid",
+        "kv-list",
+        "badge",
+        "avtar",
+        "progress-bar",
+        "calendar",
+        "flow-ribbon",
+        "timeline",
+        "image-gallery",
+        "chat",
+        "access"
+      ]
+    },
+    {
+      "id": "g-feedback",
+      "name": "Feedback",
+      "file": "feedback.html",
+      "components": [
+        "alert",
+        "dialog",
+        "side-panel",
+        "tooltip",
+        "popover",
+        "empty-view",
+        "loader",
+        "toast-msg",
+        "welcome"
+      ]
+    },
+    {
+      "id": "g-icons",
+      "name": "Icons",
+      "file": "icons.html",
+      "components": [
+        "icons"
+      ]
+    }
+  ],
+  "components": {
+    "color-tokens": {
+      "name": "Color tokens",
+      "group": "foundations",
+      "file": "components/color-tokens.html",
+      "react": "var(--*)",
+      "skill": "use-design-tokens",
+      "groupFile": "foundations.html"
+    },
+    "typography": {
+      "name": "Typography",
+      "group": "foundations",
+      "file": "components/typography.html",
+      "react": "Text / Title",
+      "skill": "use-text",
+      "groupFile": "foundations.html"
+    },
+    "spacing-radius": {
+      "name": "Spacing &amp; radius",
+      "group": "foundations",
+      "file": "components/spacing-radius.html",
+      "react": "Space / Box",
+      "skill": "use-space",
+      "groupFile": "foundations.html"
+    },
+    "elevation": {
+      "name": "Layer order",
+      "group": "foundations",
+      "file": "components/elevation.html",
+      "react": "zIndex",
+      "skill": "use-design-tokens",
+      "groupFile": "foundations.html"
+    },
+    "app-header": {
+      "name": "Header",
+      "group": "shell",
+      "file": "components/app-header.html",
+      "react": "Box / Div",
+      "skill": "use-box",
+      "groupFile": "shell.html"
+    },
+    "side-nav": {
+      "name": "Side navigation",
+      "group": "shell",
+      "file": "components/side-nav.html",
+      "react": "Box / Div",
+      "skill": "use-box",
+      "groupFile": "shell.html"
+    },
+    "breadcrumb": {
+      "name": "Breadcrumb",
+      "group": "shell",
+      "file": "components/breadcrumb.html",
+      "react": "Breadcrum",
+      "skill": "use-breadcrumb",
+      "groupFile": "shell.html"
+    },
+    "page-header": {
+      "name": "Page header",
+      "group": "shell",
+      "file": "components/page-header.html",
+      "react": "PageHeader",
+      "skill": "use-page-header",
+      "groupFile": "shell.html"
+    },
+    "tab": {
+      "name": "Tabs",
+      "group": "shell",
+      "file": "components/tab.html",
+      "react": "Tab",
+      "skill": "use-tab",
+      "groupFile": "shell.html"
+    },
+    "app-footer": {
+      "name": "Footer",
+      "group": "shell",
+      "file": "components/app-footer.html",
+      "react": "Box / Div",
+      "skill": "use-box",
+      "groupFile": "shell.html"
+    },
+    "app-shell": {
+      "name": "Full app shell",
+      "group": "shell",
+      "file": "components/app-shell.html",
+      "react": "composition",
+      "skill": "use-design-system",
+      "groupFile": "shell.html"
+    },
+    "grid-system": {
+      "name": "Grid system",
+      "group": "layout",
+      "file": "components/grid-system.html",
+      "react": "Row / Col",
+      "skill": "use-grid",
+      "groupFile": "layout.html"
+    },
+    "card": {
+      "name": "Card",
+      "group": "layout",
+      "file": "components/card.html",
+      "react": "Card",
+      "skill": "use-card",
+      "groupFile": "layout.html"
+    },
+    "accordion": {
+      "name": "Accordion",
+      "group": "layout",
+      "file": "components/accordion.html",
+      "react": "Accordian",
+      "skill": "use-accordion",
+      "groupFile": "layout.html"
+    },
+    "divider": {
+      "name": "Divider",
+      "group": "layout",
+      "file": "components/divider.html",
+      "react": "Divider",
+      "skill": "use-divider",
+      "groupFile": "layout.html"
+    },
+    "scroller": {
+      "name": "Scroller",
+      "group": "layout",
+      "file": "components/scroller.html",
+      "react": "Scroller",
+      "skill": "use-scroller",
+      "groupFile": "layout.html"
+    },
+    "container": {
+      "name": "Container / Box / Center",
+      "group": "layout",
+      "file": "components/container.html",
+      "react": "Container \u00c2\u00b7 Box \u00c2\u00b7 Center",
+      "skill": "use-container",
+      "groupFile": "layout.html"
+    },
+    "button": {
+      "name": "Button",
+      "group": "forms",
+      "file": "components/button.html",
+      "react": "Button",
+      "skill": "use-button",
+      "groupFile": "forms.html"
+    },
+    "button-group": {
+      "name": "Button group",
+      "group": "forms",
+      "file": "components/button-group.html",
+      "react": "ButtonGroup",
+      "skill": "use-button-group",
+      "groupFile": "forms.html"
+    },
+    "input": {
+      "name": "Input",
+      "group": "forms",
+      "file": "components/input.html",
+      "react": "Input",
+      "skill": "use-input",
+      "groupFile": "forms.html"
+    },
+    "textarea": {
+      "name": "Textarea",
+      "group": "forms",
+      "file": "components/textarea.html",
+      "react": "Textarea",
+      "skill": "use-textarea",
+      "groupFile": "forms.html"
+    },
+    "select": {
+      "name": "Select",
+      "group": "forms",
+      "file": "components/select.html",
+      "react": "Select \u00c2\u00b7 SelectNative",
+      "skill": "use-select",
+      "groupFile": "forms.html"
+    },
+    "multi-tag": {
+      "name": "Multi tag",
+      "group": "forms",
+      "file": "components/multi-tag.html",
+      "react": "MultiTag",
+      "skill": "use-multi-tag",
+      "groupFile": "forms.html"
+    },
+    "checkbox": {
+      "name": "Checkbox",
+      "group": "forms",
+      "file": "components/checkbox.html",
+      "react": "Checkbox",
+      "skill": "use-checkbox",
+      "groupFile": "forms.html"
+    },
+    "radio": {
+      "name": "Radio",
+      "group": "forms",
+      "file": "components/radio.html",
+      "react": "Radio",
+      "skill": "use-radio",
+      "groupFile": "forms.html"
+    },
+    "switch": {
+      "name": "Switch",
+      "group": "forms",
+      "file": "components/switch.html",
+      "react": "Switch",
+      "skill": "use-switch",
+      "groupFile": "forms.html"
+    },
+    "dropdown": {
+      "name": "Dropdown",
+      "group": "forms",
+      "file": "components/dropdown.html",
+      "react": "Dropdown",
+      "skill": "use-dropdown",
+      "groupFile": "forms.html"
+    },
+    "datepicker": {
+      "name": "Datepicker",
+      "group": "forms",
+      "file": "components/datepicker.html",
+      "react": "Datepicker",
+      "skill": "use-datepicker",
+      "groupFile": "forms.html"
+    },
+    "time-picker": {
+      "name": "Time picker",
+      "group": "forms",
+      "file": "components/time-picker.html",
+      "react": "TimePicker",
+      "skill": "use-time-picker",
+      "groupFile": "forms.html"
+    },
+    "slider": {
+      "name": "Slider",
+      "group": "forms",
+      "file": "components/slider.html",
+      "react": "Slider",
+      "skill": "use-slider",
+      "groupFile": "forms.html"
+    },
+    "rating": {
+      "name": "Rating",
+      "group": "forms",
+      "file": "components/rating.html",
+      "react": "Rating",
+      "skill": "use-rating",
+      "groupFile": "forms.html"
+    },
+    "fileupload": {
+      "name": "File upload",
+      "group": "forms",
+      "file": "components/fileupload.html",
+      "react": "FileUpload",
+      "skill": "use-file-upload",
+      "groupFile": "forms.html"
+    },
+    "color-picker": {
+      "name": "Color picker",
+      "group": "forms",
+      "file": "components/color-picker.html",
+      "react": "ColorPicker",
+      "skill": "use-color-picker",
+      "groupFile": "forms.html"
+    },
+    "mention-input": {
+      "name": "Mention input",
+      "group": "forms",
+      "file": "components/mention-input.html",
+      "react": "MentionInput",
+      "skill": "use-mention-input",
+      "groupFile": "forms.html"
+    },
+    "transfer-list": {
+      "name": "Transfer list",
+      "group": "forms",
+      "file": "components/transfer-list.html",
+      "react": "TransferList",
+      "skill": "use-transfer-list",
+      "groupFile": "forms.html"
+    },
+    "form": {
+      "name": "Form layout",
+      "group": "forms",
+      "file": "components/form.html",
+      "react": "Form",
+      "skill": "use-form",
+      "groupFile": "forms.html"
+    },
+    "table": {
+      "name": "Table",
+      "group": "data",
+      "file": "components/table.html",
+      "react": "Table",
+      "skill": "use-table",
+      "groupFile": "data.html"
+    },
+    "grid": {
+      "name": "Data grid views",
+      "group": "data",
+      "file": "components/grid.html",
+      "react": "Grid",
+      "skill": "use-grid",
+      "groupFile": "data.html"
+    },
+    "kv-list": {
+      "name": "Key / value list",
+      "group": "data",
+      "file": "components/kv-list.html",
+      "react": "Text \u00c2\u00b7 Div",
+      "skill": "use-text",
+      "groupFile": "data.html"
+    },
+    "badge": {
+      "name": "Badge",
+      "group": "data",
+      "file": "components/badge.html",
+      "react": "Badge",
+      "skill": "use-badge",
+      "groupFile": "data.html"
+    },
+    "avtar": {
+      "name": "Avatar",
+      "group": "data",
+      "file": "components/avtar.html",
+      "react": "Avtar",
+      "skill": "use-avatar",
+      "groupFile": "data.html"
+    },
+    "progress-bar": {
+      "name": "Progress",
+      "group": "data",
+      "file": "components/progress-bar.html",
+      "react": "ProgressBar",
+      "skill": "use-progress-bar",
+      "groupFile": "data.html"
+    },
+    "calendar": {
+      "name": "Calendar",
+      "group": "data",
+      "file": "components/calendar.html",
+      "react": "Calendar",
+      "skill": "use-calendar",
+      "groupFile": "data.html"
+    },
+    "flow-ribbon": {
+      "name": "Flow ribbon",
+      "group": "data",
+      "file": "components/flow-ribbon.html",
+      "react": "FlowRibbon",
+      "skill": "use-flow-ribbon",
+      "groupFile": "data.html"
+    },
+    "timeline": {
+      "name": "Timeline",
+      "group": "data",
+      "file": "components/timeline.html",
+      "react": "Div",
+      "skill": "use-div",
+      "groupFile": "data.html"
+    },
+    "image-gallery": {
+      "name": "Image gallery",
+      "group": "data",
+      "file": "components/image-gallery.html",
+      "react": "ImageGallary",
+      "skill": "use-image-gallery",
+      "groupFile": "data.html"
+    },
+    "chat": {
+      "name": "Chat",
+      "group": "data",
+      "file": "components/chat.html",
+      "react": "Chat",
+      "skill": "use-chat",
+      "groupFile": "data.html"
+    },
+    "access": {
+      "name": "Access",
+      "group": "data",
+      "file": "components/access.html",
+      "react": "Access",
+      "skill": "use-access",
+      "groupFile": "data.html"
+    },
+    "alert": {
+      "name": "Alert",
+      "group": "feedback",
+      "file": "components/alert.html",
+      "react": "Alert",
+      "skill": "use-alert",
+      "groupFile": "feedback.html"
+    },
+    "dialog": {
+      "name": "Dialog",
+      "group": "feedback",
+      "file": "components/dialog.html",
+      "react": "Dialog",
+      "skill": "use-dialog",
+      "groupFile": "feedback.html"
+    },
+    "side-panel": {
+      "name": "Side panel",
+      "group": "feedback",
+      "file": "components/side-panel.html",
+      "react": "PropWindow",
+      "skill": "use-dialog",
+      "groupFile": "feedback.html"
+    },
+    "tooltip": {
+      "name": "Tooltip",
+      "group": "feedback",
+      "file": "components/tooltip.html",
+      "react": "Tooltip",
+      "skill": "use-tooltip",
+      "groupFile": "feedback.html"
+    },
+    "popover": {
+      "name": "Popover",
+      "group": "feedback",
+      "file": "components/popover.html",
+      "react": "Popover",
+      "skill": "use-popover",
+      "groupFile": "feedback.html"
+    },
+    "empty-view": {
+      "name": "Empty state",
+      "group": "feedback",
+      "file": "components/empty-view.html",
+      "react": "EmptyView",
+      "skill": "use-empty-state",
+      "groupFile": "feedback.html"
+    },
+    "loader": {
+      "name": "Loader",
+      "group": "feedback",
+      "file": "components/loader.html",
+      "react": "Loader \u00c2\u00b7 AgenticLoader",
+      "skill": "use-loader",
+      "groupFile": "feedback.html"
+    },
+    "toast-msg": {
+      "name": "Toast",
+      "group": "feedback",
+      "file": "components/toast-msg.html",
+      "react": "Alert.toast",
+      "skill": "use-alert",
+      "groupFile": "feedback.html"
+    },
+    "welcome": {
+      "name": "Welcome",
+      "group": "feedback",
+      "file": "components/welcome.html",
+      "react": "Welcome",
+      "skill": "use-welcome",
+      "groupFile": "feedback.html"
+    },
+    "icons": {
+      "name": "Icons",
+      "group": "icons",
+      "file": "components/icons.html",
+      "react": "Icon",
+      "skill": "use-icons",
+      "groupFile": "icons.html"
+    }
+  },
+  "layout": {
+    "manifest": "manifest.json",
+    "stylesheet": "ds.css",
+    "component": "components/<id>.html  \u2014 ONE component, 1-8 KB. Fetch these.",
+    "group": "<group>.html \u2014 every component in a group. Browsing only.",
+    "full": "ds.html \u2014 the whole registry, 280 KB. Last-resort fallback."
+  }
+}

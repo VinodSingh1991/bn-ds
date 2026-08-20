@@ -1,0 +1,428 @@
+<!-- BusinessNext DS — Feedback. Generated from ds.html; do not hand-edit.
+     9 components: alert, dialog, side-panel, tooltip, popover, empty-view, loader, toast-msg, welcome
+     Every div.preview below is authoritative markup — copy it verbatim.
+     Styles come from ds.css; never restate them in a page. -->
+<section class="cmp" id="alert" data-ds-component="Alert" data-ds-react="Alert" data-ds-skill="use-alert">
+  <header><h2>Alert</h2><span class="tag">.alert</span><span class="tag react">Alert</span><span class="tag skill">use-alert</span></header>
+  <p class="note">Soft alerts sit inside content; filled alerts are for page-level banners you cannot miss. Always pair the colour with an icon and text — colour alone fails colour-blind users.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Soft, inline">
+      <div class="vh"><span class="form">A</span>Soft, inline</div>
+      <div class="preview">
+        <div class="col">
+          <div class="alert success"><i class="ri-checkbox-circle-line"></i><div class="bd"><b>Opportunity saved</b>Version 3 is now the active proposal.</div><i class="ri-close-line x"></i></div>
+          <div class="alert info"><i class="ri-information-line"></i><div class="bd"><b>Rate desk review pending</b>Pricing is provisional until the desk confirms.</div><i class="ri-close-line x"></i></div>
+          <div class="alert warning"><i class="ri-alert-line"></i><div class="bd"><b>SLA breaches in 2 hours</b>Reassign or escalate to keep the commitment.</div><i class="ri-close-line x"></i></div>
+          <div class="alert error"><i class="ri-error-warning-line"></i><div class="bd"><b>Could not submit for approval</b>Owner and close date are required.</div><i class="ri-close-line x"></i></div>
+          <div class="alert info" style="align-items:center"><i class="ri-lightbulb-line"></i><div class="bd">Compact single-line alert without a title.</div></div>
+        </div>
+      </div>
+      <template class="react">&lt;Alert tone="success" title="Opportunity saved" closable&gt;
+  Version 3 is now the active proposal.
+&lt;/Alert&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Filled banner &amp; bar">
+      <div class="vh"><span class="form">B</span>Filled banner &amp; bar</div>
+      <div class="preview">
+        <div class="col">
+          <div class="alert fill error"><i class="ri-cloud-off-line"></i><div class="bd"><b>Connection lost</b>Changes are queued locally and will sync when you reconnect.</div><i class="ri-close-line x"></i></div>
+          <div class="alert fill warning"><i class="ri-tools-line"></i><div class="bd"><b>Scheduled maintenance tonight, 23:00–01:00 IST</b>Saving will be unavailable for about 20 minutes.</div></div>
+          <div class="alert fill success" style="align-items:center"><i class="ri-check-double-line"></i><div class="bd">All 248 records imported successfully.</div></div>
+        </div>
+        <div class="lbl">Left-bar variant — for in-form guidance</div>
+        <div class="col">
+          <div class="alert bar warning" style="background:var(--warning-bg);border-inline-start-color:var(--warning)"><i class="ri-alert-line"></i><div class="bd">Discounts above 15% route to regional approval and add 2 days.</div></div>
+          <div class="alert bar info" style="background:var(--info-bg);border-inline-start-color:var(--info)"><i class="ri-information-line"></i><div class="bd">Fields marked with an asterisk are required to submit.</div></div>
+        </div>
+      </div>
+      <template class="react">&lt;Alert variant="filled" tone="error" title="Connection lost" closable /&gt;
+&lt;Alert variant="bar" tone="warning"&gt;Discounts above 15% route to approval.&lt;/Alert&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="dialog" data-ds-component="Dialog" data-ds-react="Dialog" data-ds-skill="use-dialog">
+  <header><h2>Dialog</h2><span class="tag">.dialog</span><span class="tag react">Dialog</span><span class="tag skill">use-dialog</span></header>
+  <p class="note">The confirm dialog names the consequence in the button, not "OK". Destructive confirmation uses an error button and states what cannot be undone.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Confirm / destructive">
+      <div class="vh"><span class="form">A</span>Confirm / destructive</div>
+      <div class="preview canvas">
+        <div class="dlg-scrim">
+          <div class="dialog" style="max-width:420px">
+            <div class="hd danger"><i class="ri-error-warning-fill"></i> Delete this opportunity? <span class="x"><i class="ri-close-line"></i></span></div>
+            <div class="bd">
+              <b style="color:var(--text-primary);font-weight:500">Working capital renewal — Acme Corporation</b>
+              <p style="margin:.35rem 0 0">This removes the record, its 18 activities and 4 attachments. It cannot be undone.</p>
+            </div>
+            <div class="ft">
+              <button class="btn btn-secondary">Keep it</button>
+              <button class="btn btn-error"><i class="ri-delete-bin-line"></i> Delete permanently</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Dialog open={open} onClose={close} width={420}
+  title="Delete this opportunity?" tone="danger"
+  footer={&lt;&gt;&lt;Button variant="secondary"&gt;Keep it&lt;/Button&gt;
+    &lt;Button variant="error"&gt;Delete permanently&lt;/Button&gt;&lt;/&gt;}&gt;
+  This cannot be undone.
+&lt;/Dialog&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Form dialog">
+      <div class="vh"><span class="form">B</span>Form dialog</div>
+      <div class="preview canvas">
+        <div class="dlg-scrim">
+          <div class="dialog">
+            <div class="hd"><i class="ri-user-shared-line"></i> Reassign owner <span class="x"><i class="ri-close-line"></i></span></div>
+            <div class="bd">
+              <div class="alert info" style="margin-bottom:var(--spacing-12)"><i class="ri-information-line"></i><div class="bd">4 records selected. The new owner is notified immediately.</div></div>
+              <div class="field"><label>New owner <span class="req">*</span></label><div class="select-face">A. Rao <i class="ri-arrow-down-s-line caret"></i></div></div>
+              <div class="field" style="margin-top:var(--spacing-12)"><label>Reason</label><textarea class="inp sm" placeholder="Visible in the audit trail"></textarea></div>
+              <label class="chk" style="margin-top:var(--spacing-12)"><input type="checkbox" checked> Also transfer open activities</label>
+            </div>
+            <div class="ft">
+              <button class="btn btn-text">Cancel</button>
+              <button class="btn btn-brand">Reassign 4 records</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Dialog open={open} onClose={close} title="Reassign owner"
+  footer={&lt;Button variant="brand"&gt;Reassign 4 records&lt;/Button&gt;}&gt;
+  &lt;Form layout="vertical"&gt;…&lt;/Form&gt;
+&lt;/Dialog&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="side-panel" data-ds-component="Side panel" data-ds-react="PropWindow" data-ds-skill="use-dialog">
+  <header><h2>Side panel</h2><span class="tag">.side-panel</span><span class="tag react">PropWindow</span></header>
+  <p class="note">Use a panel instead of a dialog when the user needs to keep seeing the record behind it. Form B is the filter panel — it always ends with Reset and Apply.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Detail panel">
+      <div class="vh"><span class="form">A</span>Detail panel</div>
+      <div class="preview canvas" style="display:flex;justify-content:flex-end">
+        <div class="side-panel" style="border-radius:var(--radius-card)">
+          <div class="hd"><i class="ri-file-text-line"></i> Activity detail <i class="ri-close-line" style="margin-inline-start:auto;color:var(--mid-gray)"></i></div>
+          <div class="bd">
+            <dl class="kv">
+              <dt>Type</dt><dd>Call — outbound</dd>
+              <dt>Duration</dt><dd>22 minutes</dd>
+              <dt>Logged by</dt><dd>A. Rao</dd>
+              <dt>Outcome</dt><dd><span class="badge soft-success">Positive</span></dd>
+            </dl>
+            <div class="div-txt" style="margin:var(--spacing-16) 0 var(--spacing-8)">Notes</div>
+            <p style="margin:0">Buyer accepted the revised commercial terms subject to legal review. Wants the draft by Thursday.</p>
+          </div>
+          <div class="ft"><button class="btn btn-sm btn-secondary">Edit</button><button class="btn btn-sm btn-brand">Log follow-up</button></div>
+        </div>
+      </div>
+      <template class="react">&lt;PropWindow open={open} onClose={close} title="Activity detail"
+  width={380} footer={&lt;Button variant="brand"&gt;Log follow-up&lt;/Button&gt;}&gt;
+  &lt;ActivityDetail activity={activity} /&gt;
+&lt;/PropWindow&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Filter panel">
+      <div class="vh"><span class="form">B</span>Filter panel</div>
+      <div class="preview canvas" style="display:flex;justify-content:flex-end">
+        <div class="side-panel" style="max-width:300px;border-radius:var(--radius-card)">
+          <div class="hd"><i class="ri-filter-3-line"></i> Filters <span class="badge count soft" style="margin-inline-start:auto">3</span></div>
+          <div class="bd">
+            <div class="acc plain">
+              <div class="row-h open">Stage <i class="ri-arrow-down-s-line caret"></i></div>
+              <div class="row-b">
+                <label class="chk"><input type="checkbox" checked> Qualified</label><br>
+                <label class="chk"><input type="checkbox" checked> Negotiation</label>
+              </div>
+              <div class="row-h">Owner <i class="ri-arrow-down-s-line caret"></i></div>
+              <div class="row-h">Close date <i class="ri-arrow-down-s-line caret"></i></div>
+            </div>
+            <div class="lbl">Applied</div>
+            <div class="row" style="gap:.3rem">
+              <span class="tag">Qualified <i class="ri-close-line"></i></span>
+              <span class="tag">Negotiation <i class="ri-close-line"></i></span>
+              <span class="tag">This quarter <i class="ri-close-line"></i></span>
+            </div>
+          </div>
+          <div class="ft"><button class="btn btn-sm btn-text">Reset all</button><button class="btn btn-sm btn-brand">Apply</button></div>
+        </div>
+      </div>
+      <template class="react">&lt;PropWindow variant="filter" open={open} appliedCount={3}
+  onReset={reset} onApply={apply}&gt;
+  &lt;FilterGroups groups={groups} /&gt;
+&lt;/PropWindow&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="tooltip" data-ds-component="Tooltip" data-ds-react="Tooltip" data-ds-skill="use-tooltip">
+  <header><h2>Tooltip</h2><span class="tag">.tooltip</span><span class="tag react">Tooltip · BaseTooltip</span><span class="tag skill">use-tooltip</span></header>
+  <p class="note">A tooltip labels; it never holds information the user must have. Anything essential belongs on the page.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Dark label">
+      <div class="vh"><span class="form">A</span>Dark label</div>
+      <div class="preview">
+        <div class="row" style="gap:var(--spacing-24);align-items:flex-start">
+          <span class="tooltip up">Reassign owner</span>
+          <span class="tooltip">Export the current view as CSV or XLSX</span>
+        </div>
+        <div class="lbl">On an icon button</div>
+        <div class="col" style="gap:.25rem;align-items:flex-start">
+          <span class="tooltip up">Refresh</span>
+          <button class="btn btn-sm btn-secondary btn-circle"><i class="ri-refresh-line"></i></button>
+        </div>
+      </div>
+      <template class="react">&lt;Tooltip title="Refresh" placement="top"&gt;
+  &lt;Button shape="circle" size="small" icon="refresh-line" /&gt;
+&lt;/Tooltip&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Light, rich">
+      <div class="vh"><span class="form">B</span>Light, rich</div>
+      <div class="preview">
+        <div class="tooltip light" style="max-width:260px">
+          <b style="display:block;font-weight:500">Win probability</b>
+          Derived from stage, engagement and historical conversion for this segment. Updated nightly.
+        </div>
+        <div class="lbl">Truncation reveal</div>
+        <div class="row">
+          <span style="display:inline-block;max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:var(--font-12)">Acme Corporation — working capital renewal FY27</span>
+          <span class="tooltip light">Acme Corporation — working capital renewal FY27</span>
+        </div>
+      </div>
+      <template class="react">&lt;Tooltip variant="light" title={&lt;RichHelp /&gt;} maxWidth={260}&gt;
+  &lt;Icon name="question-line" /&gt;
+&lt;/Tooltip&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="popover" data-ds-component="Popover" data-ds-react="Popover" data-ds-skill="use-popover">
+  <header><h2>Popover</h2><span class="tag">.popover</span><span class="tag react">Popover</span><span class="tag skill">use-popover</span></header>
+  <p class="note">A popover is interactive — it can hold controls. A tooltip cannot. If it has a button in it, it is a popover.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Preview card">
+      <div class="vh"><span class="form">A</span>Preview card</div>
+      <div class="preview">
+        <div class="popover">
+          <div class="hd"><span class="avatar sm brand">AC</span> Acme Corporation</div>
+          <div class="bd">
+            <dl class="kv">
+              <dt>Owner</dt><dd>V. Singh</dd>
+              <dt>Open deals</dt><dd>7</dd>
+              <dt>Revenue</dt><dd>₹ 42.6 Cr</dd>
+              <dt>Health</dt><dd><span class="dot-badge"><i style="background:var(--closed)"></i>Good</span></dd>
+            </dl>
+          </div>
+          <div class="ft"><button class="btn btn-sm btn-text">Open record</button></div>
+        </div>
+      </div>
+      <template class="react">&lt;Popover title="Acme Corporation" content={&lt;AccountPreview /&gt;}
+  trigger="hover" placement="right"&gt;
+  &lt;Text className="cell-link"&gt;Acme Corporation&lt;/Text&gt;
+&lt;/Popover&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Inline edit / confirm">
+      <div class="vh"><span class="form">B</span>Inline edit / confirm</div>
+      <div class="preview">
+        <div class="popover" style="min-width:260px">
+          <div class="hd"><i class="ri-edit-line"></i> Update stage</div>
+          <div class="bd">
+            <div class="field"><label>Stage</label><div class="select-face">Closed won <i class="ri-arrow-down-s-line caret"></i></div></div>
+            <div class="field" style="margin-top:var(--spacing-8)"><label>Actual value</label><div class="inp-grp"><span class="pre">₹</span><input class="inp" value="12,40,000"></div></div>
+          </div>
+          <div class="ft"><button class="btn btn-sm btn-text">Cancel</button><button class="btn btn-sm btn-brand">Save</button></div>
+        </div>
+        <div class="lbl">Confirm popover</div>
+        <div class="popover" style="min-width:220px">
+          <div class="bd" style="display:flex;gap:.5rem"><i class="ri-question-line" style="color:var(--warning);font-size:16px"></i> Remove this attachment?</div>
+          <div class="ft"><button class="btn btn-sm btn-text">No</button><button class="btn btn-sm btn-error">Remove</button></div>
+        </div>
+      </div>
+      <template class="react">&lt;Popover trigger="click" content={&lt;StageEditor /&gt;}&gt;
+  &lt;Button size="small" variant="text" icon="edit-line" /&gt;
+&lt;/Popover&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="empty-view" data-ds-component="Empty state" data-ds-react="EmptyView" data-ds-skill="use-empty-state">
+  <header><h2>Empty state</h2><span class="tag">.empty</span><span class="tag react">EmptyView</span><span class="tag skill">use-empty-state</span></header>
+  <p class="note">Every empty state names what is missing and offers the next action. "No data" on its own is a bug, not a state.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="First-run / no records">
+      <div class="vh"><span class="form">A</span>First-run / no records</div>
+      <div class="preview">
+        <div class="empty">
+          <i class="ri-briefcase-line ic"></i>
+          <b>No opportunities yet</b>
+          <p>Create the first opportunity for this account, or import an existing pipeline.</p>
+          <div class="row" style="justify-content:center">
+            <button class="btn btn-sm btn-brand"><i class="ri-add-line"></i> New opportunity</button>
+            <button class="btn btn-sm btn-secondary"><i class="ri-upload-2-line"></i> Import</button>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;EmptyView icon="briefcase-line" title="No opportunities yet"
+  description="Create the first one, or import an existing pipeline."
+  actions={[&lt;Button variant="brand"&gt;New opportunity&lt;/Button&gt;]} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="No results &amp; error">
+      <div class="vh"><span class="form">B</span>No results &amp; error</div>
+      <div class="preview">
+        <div class="empty">
+          <i class="ri-search-eye-line ic"></i>
+          <b>No records match these filters</b>
+          <p>3 filters are applied. Try widening the date range or clearing the stage filter.</p>
+          <div class="row" style="justify-content:center">
+            <button class="btn btn-sm btn-secondary">Reset filters</button>
+          </div>
+        </div>
+        <div class="lbl">Load failure</div>
+        <div class="empty inline" style="border:1px solid var(--error-border);background:var(--error-bg);border-radius:var(--radius-lg)">
+          <i class="ri-wifi-off-line ic" style="color:var(--error)"></i>
+          <div>
+            <b>Could not load opportunities</b>
+            <p>The service did not respond. Your filters are preserved.</p>
+          </div>
+          <button class="btn btn-sm btn-secondary" style="margin-inline-start:auto"><i class="ri-refresh-line"></i> Retry</button>
+        </div>
+      </div>
+      <template class="react">&lt;EmptyView variant="noResults" appliedFilters={3} onReset={reset} /&gt;
+&lt;EmptyView variant="error" onRetry={refetch} /&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="loader" data-ds-component="Loader" data-ds-react="Loader · AgenticLoader" data-ds-skill="use-loader">
+  <header><h2>Loader</h2><span class="tag">.spinner · .dots</span><span class="tag react">Loader · AgenticLoader</span><span class="tag skill">use-loader · use-agentic-loader</span></header>
+  <p class="note">Spinners for waits under a couple of seconds; skeletons for anything longer where the shape is known. Never both at once.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Spinners">
+      <div class="vh"><span class="form">A</span>Spinners</div>
+      <div class="preview">
+        <div class="row" style="gap:var(--spacing-20);align-items:center">
+          <span class="spinner sm"></span>
+          <span class="spinner"></span>
+          <span class="spinner lg"></span>
+          <span class="dots"><i></i><i></i><i></i></span>
+        </div>
+        <div class="lbl">Inline &amp; overlay</div>
+        <div class="col">
+          <span class="row" style="gap:.5rem;font-size:var(--font-12);color:var(--text-secondary)"><span class="spinner sm"></span> Loading opportunities…</span>
+          <div class="overlay-load"><span class="spinner"></span><span>Recalculating pipeline…</span></div>
+        </div>
+        <div class="lbl">Agentic / streaming</div>
+        <div class="agentic"><span class="glow"></span> Assistant is analysing 248 records…</div>
+      </div>
+      <template class="react">&lt;Loader size="small" /&gt;
+&lt;Loader overlay label="Recalculating pipeline…" /&gt;
+&lt;AgenticLoader label="Assistant is analysing 248 records…" /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Skeletons">
+      <div class="vh"><span class="form">B</span>Skeletons</div>
+      <div class="preview">
+        <div class="lbl">Card skeleton</div>
+        <div class="acid-card"><div class="acid-card-body">
+          <div class="row" style="gap:.6rem;margin-bottom:var(--spacing-12)">
+            <span class="skl skl-circle"></span>
+            <span style="flex:1"><span class="skl skl-line w40" style="display:block"></span><span class="skl skl-line w60" style="display:block"></span></span>
+          </div>
+          <span class="skl skl-line" style="display:block"></span>
+          <span class="skl skl-line w80" style="display:block"></span>
+          <span class="skl skl-line w60" style="display:block;margin-bottom:0"></span>
+        </div></div>
+        <div class="lbl">Table skeleton</div>
+        <div class="col" style="gap:.4rem">
+          <span class="skl skl-line" style="height:1.5rem;margin:0"></span>
+          <span class="skl skl-line w80" style="margin:0"></span>
+          <span class="skl skl-line" style="margin:0"></span>
+          <span class="skl skl-line w60" style="margin:0"></span>
+        </div>
+        <div class="lbl">Chart / block</div>
+        <span class="skl skl-block" style="display:block"></span>
+      </div>
+      <template class="react">&lt;SkeletonLoader variant="card" /&gt;
+&lt;SkeletonLoader variant="table" rows={4} /&gt;
+&lt;SkeletonLoader variant="block" height={120} /&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="toast-msg" data-ds-component="Toast" data-ds-react="Alert.toast" data-ds-skill="use-alert">
+  <header><h2>Toast</h2><span class="tag">.toast</span><span class="tag react">Alert.toast</span></header>
+  <p class="note">Toasts confirm; they never ask. Anything requiring a decision is a dialog. Keep them under 4 seconds and never stack more than three.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Pill toast">
+      <div class="vh"><span class="form">A</span>Pill toast</div>
+      <div class="preview canvas" style="display:grid;place-items:center;min-height:110px">
+        <div class="row">
+          <span class="toast show" style="position:static;transform:none"><i class="ri-check-line"></i> Saved</span>
+          <span class="toast show" style="position:static;transform:none;background:var(--error)"><i class="ri-close-circle-line"></i> Could not save</span>
+        </div>
+      </div>
+      <template class="react">toast.success('Saved');
+toast.error('Could not save');</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Card toast with action">
+      <div class="vh"><span class="form">B</span>Card toast with action</div>
+      <div class="preview canvas" style="display:grid;place-items:center;min-height:110px">
+        <div class="alert success" style="background:var(--white);border-color:var(--card-border);box-shadow:var(--shadow-dropdown);max-width:360px">
+          <i class="ri-checkbox-circle-fill" style="color:var(--success)"></i>
+          <div class="bd"><b>4 records reassigned</b>A. Rao has been notified.</div>
+          <button class="btn btn-sm btn-link" style="flex:none">Undo</button>
+          <i class="ri-close-line x"></i>
+        </div>
+      </div>
+      <template class="react">toast({tone:'success', title:'4 records reassigned',
+  description:'A. Rao has been notified.',
+  action:{label:'Undo', onClick:undo}});</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="welcome" data-ds-component="Welcome" data-ds-react="Welcome" data-ds-skill="use-welcome">
+  <header><h2>Welcome</h2><span class="tag">.welcome</span><span class="tag react">Welcome</span><span class="tag skill">use-welcome</span></header>
+  <p class="note">The top-of-dashboard greeting or onboarding banner. Dark for first login, light for a recurring in-app nudge.</p>
+  <div class="variants wide">
+    <article class="variant" data-ds-form="A" data-ds-variant="Dark hero">
+      <div class="vh"><span class="form">A</span>Dark hero</div>
+      <div class="preview canvas">
+        <div class="welcome">
+          <span class="avatar xl" style="background:rgba(255,255,255,.12)"><i class="ri-hand-heart-line"></i></span>
+          <div>
+            <h3>Good morning, Vinod</h3>
+            <p>You have 12 items in your inbox, 3 opportunities closing this week and one SLA at risk.</p>
+          </div>
+          <div class="right">
+            <button class="btn btn-lime">Review my day</button>
+            <button class="btn btn-text" style="color:#fff">Dismiss</button>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Welcome variant="hero" name="Vinod"
+  summary="12 inbox items · 3 closing this week"
+  actions={[&lt;Button variant="lime"&gt;Review my day&lt;/Button&gt;]} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Light nudge">
+      <div class="vh"><span class="form">B</span>Light nudge</div>
+      <div class="preview canvas">
+        <div class="welcome light">
+          <span class="avatar xl lime"><i class="ri-magic-line"></i></span>
+          <div>
+            <h3>Finish setting up your pipeline</h3>
+            <p>Two steps left — connect your calendar and pick the stages your team actually uses.</p>
+            <div class="steps" style="margin-top:var(--spacing-8)">
+              <span class="st done"><span class="n"><i class="ri-check-line"></i></span> Profile</span><span class="bar"></span>
+              <span class="st on"><span class="n">2</span> Calendar</span><span class="bar"></span>
+              <span class="st"><span class="n">3</span> Stages</span>
+            </div>
+          </div>
+          <div class="right"><button class="btn btn-brand">Continue setup</button></div>
+        </div>
+      </div>
+      <template class="react">&lt;Welcome variant="light" title="Finish setting up your pipeline"
+  steps={setupSteps} current={1} /&gt;</template>
+    </article>
+  </div>
+</section>

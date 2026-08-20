@@ -1,0 +1,296 @@
+<!-- BusinessNext DS — Layout. Generated from ds.html; do not hand-edit.
+     6 components: grid-system, card, accordion, divider, scroller, container
+     Every div.preview below is authoritative markup — copy it verbatim.
+     Styles come from ds.css; never restate them in a page. -->
+<section class="cmp" id="grid-system" data-ds-component="Grid system" data-ds-react="Row / Col" data-ds-skill="use-grid">
+  <header><h2>Grid system</h2><span class="tag">.bn-row · .bn-col-N</span><span class="tag react">Row · Col</span><span class="tag skill">use-grid</span></header>
+  <p class="note">Form A is the explicit 12-column grid for forms and fixed layouts. Form B is the auto-fit grid for dashboards where the card count varies — prefer B whenever the content is a list of equivalent tiles.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="12 column">
+      <div class="vh"><span class="form">A</span>12 column</div>
+      <div class="preview">
+        <div class="bn-row">
+          <div class="bn-col-12"><div class="demo-cell">12</div></div>
+        </div>
+        <div class="bn-row">
+          <div class="bn-col-6"><div class="demo-cell">6</div></div>
+          <div class="bn-col-6"><div class="demo-cell">6</div></div>
+        </div>
+        <div class="bn-row">
+          <div class="bn-col-4"><div class="demo-cell">4</div></div>
+          <div class="bn-col-4"><div class="demo-cell">4</div></div>
+          <div class="bn-col-4"><div class="demo-cell">4</div></div>
+        </div>
+        <div class="bn-row">
+          <div class="bn-col-3"><div class="demo-cell">3</div></div>
+          <div class="bn-col-3"><div class="demo-cell">3</div></div>
+          <div class="bn-col-3"><div class="demo-cell">3</div></div>
+          <div class="bn-col-3"><div class="demo-cell">3</div></div>
+        </div>
+        <div class="bn-row">
+          <div class="bn-col-8"><div class="demo-cell">8 — main</div></div>
+          <div class="bn-col-4"><div class="demo-cell">4 — aside</div></div>
+        </div>
+      </div>
+      <template class="react">&lt;Row&gt;
+  &lt;Col span={8}&gt;&lt;Card /&gt;&lt;/Col&gt;
+  &lt;Col span={4}&gt;&lt;Card /&gt;&lt;/Col&gt;
+&lt;/Row&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Auto-fit dashboard grid">
+      <div class="vh"><span class="form">B</span>Auto-fit dashboard grid</div>
+      <div class="preview canvas">
+        <div class="auto-grid">
+          <div class="stat-card"><div class="cap">Leads today</div><div class="val">37</div></div>
+          <div class="stat-card"><div class="cap">Conversion</div><div class="val">12.8%</div></div>
+          <div class="stat-card"><div class="cap">Avg deal</div><div class="val">₹ 2.9 L</div></div>
+          <div class="stat-card"><div class="cap">Open tickets</div><div class="val">14</div></div>
+          <div class="stat-card"><div class="cap">CSAT</div><div class="val">4.5</div></div>
+        </div>
+        <div style="font-size:var(--font-10);color:var(--text-secondary);padding-top:var(--spacing-12)">
+          <code>grid-template-columns:repeat(auto-fit,minmax(220px,1fr))</code> — reflows without breakpoints.
+        </div>
+      </div>
+      <template class="react">&lt;Box display="grid" gridTemplateColumns="repeat(auto-fit,minmax(220px,1fr))" gridGap={16}&gt;
+  {tiles.map(t =&gt; &lt;Card key={t.id} /&gt;)}
+&lt;/Box&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="card" data-ds-component="Card" data-ds-react="Card" data-ds-skill="use-card">
+  <header><h2>Card</h2><span class="tag">.acid-card · .stat-card</span><span class="tag react">Card</span><span class="tag skill">use-card</span></header>
+  <p class="note">The card is the primary content container: <code>--radius-card</code>, 1px <code>--card-border</code>, white. Form A is the framed card with header/body/footer. Form B is the metric tile — no header chrome, the number is the content.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Framed — header / body / footer">
+      <div class="vh"><span class="form">A</span>Framed — header / body / footer</div>
+      <div class="preview canvas">
+        <div class="acid-card">
+          <div class="acid-card-header">
+            <span class="t">Portfolio overview<span class="sub">Updated 4 minutes ago</span></span>
+            <span class="act"><i class="ri-refresh-line"></i></span>
+            <span class="act"><i class="ri-fullscreen-line"></i></span>
+            <span class="act"><i class="ri-more-2-fill"></i></span>
+          </div>
+          <div class="acid-card-body">
+            <div class="row" style="justify-content:space-between"><span>Rank w.r.t. CTG</span><span><b style="color:var(--text-primary);font-size:var(--font-16)">1</b> <span style="color:var(--error)"><i class="ri-arrow-down-line"></i>5%</span></span></div>
+            <div class="div-h" style="margin:.5rem 0"></div>
+            <div class="row" style="justify-content:space-between"><span>Total eligible customers</span><span><b style="color:var(--text-primary);font-size:var(--font-16)">90</b> <span style="color:var(--success)"><i class="ri-arrow-up-line"></i>5%</span></span></div>
+            <div class="div-h" style="margin:.5rem 0"></div>
+            <div class="row" style="justify-content:space-between"><span>Potential customers</span><span><b style="color:var(--text-primary);font-size:var(--font-16)">5.6k</b> <span style="color:var(--error)"><i class="ri-arrow-down-line"></i>5%</span></span></div>
+          </div>
+          <div class="acid-card-footer">
+            <button class="btn btn-sm btn-text">Dismiss</button>
+            <button class="btn btn-sm btn-brand">View report</button>
+          </div>
+        </div>
+      </div>
+      <template class="react">&lt;Card
+  title="Portfolio overview" subTitle="Updated 4 minutes ago"
+  actions={[&lt;Icon name="refresh-line" /&gt;, &lt;Icon name="more-2-fill" /&gt;]}
+  footer={&lt;Button variant="brand" size="small"&gt;View report&lt;/Button&gt;}&gt;
+  {rows}
+&lt;/Card&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Metric &amp; record tiles">
+      <div class="vh"><span class="form">B</span>Metric &amp; record tiles</div>
+      <div class="preview canvas">
+        <div class="row" style="align-items:stretch">
+          <div class="stat-card accent" style="flex:1;min-width:170px">
+            <div class="cap"><span class="ic"><i class="ri-funds-line"></i></span> Pipeline value</div>
+            <div class="val">₹ 42.6 Cr</div>
+            <div class="trend up"><i class="ri-arrow-up-line"></i> 12.4% QoQ</div>
+            <div class="prog" style="margin-top:.35rem"><i style="width:72%"></i></div>
+          </div>
+          <div class="stat-card" style="flex:1;min-width:170px">
+            <div class="cap"><span class="ic"><i class="ri-percent-line"></i></span> Win rate</div>
+            <div class="val">38%</div>
+            <div class="trend down"><i class="ri-arrow-down-line"></i> 1.2 pts</div>
+            <div class="prog" style="margin-top:.35rem"><i class="warning" style="width:38%"></i></div>
+          </div>
+        </div>
+        <div class="lbl">Record card</div>
+        <div class="rec-card">
+          <span class="avatar lg brand">AC</span>
+          <div class="body">
+            <div class="nm">Acme Corporation</div>
+            <div class="sub">Enterprise · Manufacturing · Mumbai</div>
+            <div class="foot">
+              <span><i class="ri-user-line"></i> V. Singh</span>
+              <span><i class="ri-briefcase-line"></i> 7 open deals</span>
+              <span class="dot-badge"><i style="background:var(--closed)"></i>Healthy</span>
+            </div>
+          </div>
+          <button class="btn btn-sm btn-text btn-circle"><i class="ri-more-2-fill"></i></button>
+        </div>
+      </div>
+      <template class="react">&lt;Card variant="stat" accent&gt;
+  &lt;Text fontSize="font12" color="textSecondary"&gt;Pipeline value&lt;/Text&gt;
+  &lt;Title fontSize="font24"&gt;₹ 42.6 Cr&lt;/Title&gt;
+  &lt;Text color="success"&gt;+12.4% QoQ&lt;/Text&gt;
+&lt;/Card&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="accordion" data-ds-component="Accordion" data-ds-react="Accordian" data-ds-skill="use-accordion">
+  <header><h2>Accordion</h2><span class="tag">.acc</span><span class="tag react">Accordian</span><span class="tag skill">use-accordion</span></header>
+  <p class="note">Form A is the bordered accordion used to section a long form. Form B is the borderless variant for filter panels and nested settings.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Bordered — form sections">
+      <div class="vh"><span class="form">A</span>Bordered — form sections</div>
+      <div class="preview">
+        <div class="acc">
+          <div class="row-h open"><i class="ri-information-line"></i> Basic details <i class="ri-arrow-down-s-line caret"></i></div>
+          <div class="row-b">
+            <div class="row">
+              <div class="field"><label>Account name <span class="req">*</span></label><input class="inp" value="Acme Corporation"></div>
+              <div class="field"><label>Industry</label><div class="select-face">Manufacturing <i class="ri-arrow-down-s-line caret"></i></div></div>
+            </div>
+          </div>
+          <div class="row-h"><i class="ri-map-pin-line"></i> Address <i class="ri-arrow-down-s-line caret"></i></div>
+          <div class="row-h"><i class="ri-bank-card-line"></i> Billing &amp; tax <i class="ri-arrow-down-s-line caret"></i></div>
+          <div class="row-h"><i class="ri-shield-user-line"></i> Access &amp; ownership <i class="ri-arrow-down-s-line caret"></i></div>
+        </div>
+      </div>
+      <template class="react">&lt;Accordian defaultOpenKeys={['basic']} items={[
+  {key:'basic', title:'Basic details', icon:'information-line', children:&lt;BasicForm /&gt;},
+  {key:'address', title:'Address', icon:'map-pin-line', children:&lt;AddressForm /&gt;},
+]} /&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Plain — filter panel">
+      <div class="vh"><span class="form">B</span>Plain — filter panel</div>
+      <div class="preview">
+        <div class="acc plain">
+          <div class="row-h open">Stage <i class="ri-arrow-down-s-line caret"></i></div>
+          <div class="row-b">
+            <div class="col" style="gap:.35rem">
+              <label class="chk"><input type="checkbox" checked> Qualified <span style="color:var(--mid-gray)">(42)</span></label>
+              <label class="chk"><input type="checkbox" checked> Proposal <span style="color:var(--mid-gray)">(28)</span></label>
+              <label class="chk"><input type="checkbox"> Negotiation <span style="color:var(--mid-gray)">(11)</span></label>
+              <label class="chk"><input type="checkbox"> Closed <span style="color:var(--mid-gray)">(167)</span></label>
+            </div>
+          </div>
+          <div class="row-h">Owner <i class="ri-arrow-down-s-line caret"></i></div>
+          <div class="row-h">Close date <i class="ri-arrow-down-s-line caret"></i></div>
+          <div class="row-h">Deal size <i class="ri-arrow-down-s-line caret"></i></div>
+        </div>
+      </div>
+      <template class="react">&lt;Accordian variant="plain" items={filterGroups} /&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="divider" data-ds-component="Divider" data-ds-react="Divider" data-ds-skill="use-divider">
+  <header><h2>Divider</h2><span class="tag">.div-h · .div-v · .div-txt</span><span class="tag react">Divider</span><span class="tag skill">use-divider</span></header>
+  <p class="note">A divider separates; it does not decorate. Use the labelled form only when the label names the group that follows.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Horizontal">
+      <div class="vh"><span class="form">A</span>Horizontal</div>
+      <div class="preview">
+        <div style="font-size:var(--font-12);color:var(--text-secondary)">Section one</div>
+        <hr class="div-h" style="margin:var(--spacing-12) 0">
+        <div style="font-size:var(--font-12);color:var(--text-secondary)">Section two</div>
+        <hr class="div-h dashed" style="margin:var(--spacing-12) 0">
+        <div class="div-txt" style="margin:var(--spacing-16) 0">Contact details</div>
+        <div style="font-size:var(--font-12);color:var(--text-secondary)">Section three</div>
+      </div>
+      <template class="react">&lt;Divider /&gt;
+&lt;Divider variant="dashed" /&gt;
+&lt;Divider&gt;Contact details&lt;/Divider&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Vertical / inline">
+      <div class="vh"><span class="form">B</span>Vertical / inline</div>
+      <div class="preview">
+        <div class="row" style="font-size:var(--font-12);color:var(--text-secondary)">
+          <span>248 records</span><span class="div-v"></span>
+          <span>4 selected</span><span class="div-v"></span>
+          <span>Updated 4 min ago</span><span class="div-v"></span>
+          <a href="#" style="color:var(--link)">Reset filters</a>
+        </div>
+        <div class="lbl">In a toolbar</div>
+        <div class="row">
+          <button class="btn btn-sm btn-text btn-circle"><i class="ri-bold"></i></button>
+          <button class="btn btn-sm btn-text btn-circle"><i class="ri-italic"></i></button>
+          <span class="div-v" style="min-height:1.5rem"></span>
+          <button class="btn btn-sm btn-text btn-circle"><i class="ri-list-unordered"></i></button>
+          <button class="btn btn-sm btn-text btn-circle"><i class="ri-link"></i></button>
+        </div>
+      </div>
+      <template class="react">&lt;Divider direction="vertical" /&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="scroller" data-ds-component="Scroller" data-ds-react="Scroller" data-ds-skill="use-scroller">
+  <header><h2>Scroller</h2><span class="tag">.scroller</span><span class="tag react">Scroller</span><span class="tag skill">use-scroller</span></header>
+  <p class="note">Scroll the smallest region that makes sense; never let the page body scroll horizontally. The slim variant is the default inside panels.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Vertical, slim bar">
+      <div class="vh"><span class="form">A</span>Vertical, slim bar</div>
+      <div class="preview">
+        <div class="scroller slim">
+          <p style="margin:0 0 .6rem">Activity log entries scroll inside their own region so the surrounding card header stays pinned.</p>
+          <p style="margin:0 0 .6rem">Call logged — 22 minutes — V. Singh</p>
+          <p style="margin:0 0 .6rem">Proposal v3 uploaded — 2.4 MB</p>
+          <p style="margin:0 0 .6rem">Stage moved to Negotiation</p>
+          <p style="margin:0 0 .6rem">Discount approval requested</p>
+          <p style="margin:0 0 .6rem">Email opened by buyer — 3 times</p>
+          <p style="margin:0">Follow-up task created for 21 Aug</p>
+        </div>
+      </div>
+      <template class="react">&lt;Scroller maxHeight={150} slim&gt;{items}&lt;/Scroller&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Horizontal, wide content">
+      <div class="vh"><span class="form">B</span>Horizontal, wide content</div>
+      <div class="preview">
+        <div style="overflow-x:auto;border:1px solid var(--card-border);border-radius:var(--radius-lg)">
+          <table class="acid-table dense" style="min-width:720px">
+            <thead><tr><th>Account</th><th>Owner</th><th>Stage</th><th>Close date</th><th>Probability</th><th>Value</th><th>Source</th></tr></thead>
+            <tbody>
+              <tr><td>Acme Corporation</td><td>V. Singh</td><td>Negotiation</td><td>28 Aug 2026</td><td>72%</td><td class="num">₹ 12,40,000</td><td>Referral</td></tr>
+              <tr><td>Globex Ltd</td><td>A. Rao</td><td>Proposal</td><td>04 Sep 2026</td><td>48%</td><td class="num">₹ 8,10,000</td><td>Campaign</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div style="font-size:var(--font-10);color:var(--text-secondary);padding-top:.5rem">Wide tables scroll in their own <code>overflow-x:auto</code> box, not the page.</div>
+      </div>
+      <template class="react">&lt;Box overflowX="auto"&gt;&lt;Table minWidth={720} … /&gt;&lt;/Box&gt;</template>
+    </article>
+  </div>
+</section>
+
+<section class="cmp" id="container" data-ds-component="Container / Box / Center" data-ds-react="Container · Box · Center" data-ds-skill="use-container">
+  <header><h2>Container · Box · Center</h2><span class="tag react">Container · Box · Center · Space</span><span class="tag skill">use-container · use-box · use-center</span></header>
+  <p class="note">The unstyled primitives. Reach for a utility class before a style prop, and a style prop before inline CSS.</p>
+  <div class="variants">
+    <article class="variant" data-ds-form="A" data-ds-variant="Page container widths">
+      <div class="vh"><span class="form">A</span>Page container widths</div>
+      <div class="preview canvas">
+        <div style="max-width:1320px;background:var(--white);border-radius:var(--radius-card);padding:var(--spacing-12);font-size:var(--font-10);color:var(--text-secondary);margin-bottom:var(--spacing-8)">max-width 1320px — dashboards and grids</div>
+        <div style="max-width:960px;background:var(--white);border-radius:var(--radius-card);padding:var(--spacing-12);font-size:var(--font-10);color:var(--text-secondary);margin-bottom:var(--spacing-8)">max-width 960px — record detail</div>
+        <div style="max-width:640px;background:var(--white);border-radius:var(--radius-card);padding:var(--spacing-12);font-size:var(--font-10);color:var(--text-secondary)">max-width 640px — single-column forms, wizards</div>
+      </div>
+      <template class="react">&lt;Container maxWidth={960} px={16}&gt;{children}&lt;/Container&gt;</template>
+    </article>
+    <article class="variant" data-ds-form="B" data-ds-variant="Center &amp; stack">
+      <div class="vh"><span class="form">B</span>Center &amp; stack</div>
+      <div class="preview">
+        <div style="display:grid;place-items:center;min-height:120px;border:1px dashed var(--light-gray);border-radius:var(--radius-lg);text-align:center">
+          <div>
+            <span class="spinner"></span>
+            <div style="font-size:var(--font-12);color:var(--text-secondary);margin-top:.5rem">Center — both axes</div>
+          </div>
+        </div>
+        <div class="lbl">Stack with consistent gap</div>
+        <div class="col" style="gap:var(--spacing-8);font-size:var(--font-12);color:var(--text-secondary)">
+          <div style="background:var(--off-white);border-radius:var(--radius);padding:.4rem .6rem">Item one</div>
+          <div style="background:var(--off-white);border-radius:var(--radius);padding:.4rem .6rem">Item two</div>
+          <div style="background:var(--off-white);border-radius:var(--radius);padding:.4rem .6rem">Item three</div>
+        </div>
+      </div>
+      <template class="react">&lt;Center minHeight={120}&gt;&lt;Loader /&gt;&lt;/Center&gt;
+&lt;Space direction="vertical" size={8}&gt;{items}&lt;/Space&gt;</template>
+    </article>
+  </div>
+</section>
